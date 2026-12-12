@@ -1,0 +1,45 @@
+PTBR + WIDESCREEN — pacote mesclado
+====================================
+
+Instalação (num jogo limpo/original):
+  Copie a pasta "www" daqui para dentro de "Fear & Hunger\" e aceite substituir.
+
+O que tem dentro:
+  js/    = JS do mod widescreen (1280x720) + plugins.js com os menus traduzidos
+           (Criação/crafting, Opções, Config. do Teclado, Status, ajuda de alvo em batalha)
+  data/  = textos da tradução PTBR
+  img/   = imagens do widescreen + imagens traduzidas da PTBR já criptografadas (.rpgmvp)
+           As que existiam nos dois (finais, aviso inicial, descrições de classe e 4 botões
+           do Hexen) foram refeitas no tamanho/posição do widescreen, mas com o texto em PT.
+
+--- Áudio ---
+* Incluído o "Audio Fix Mod By ADarkRaccoon" (só a parte de áudio): www/audio com 433 arquivos .rpgmvo
+  (bgm, bgs, me, se).
+* O mod original continha algumas imagens, como a da tela inicial com o símbolo de guaxinim do autor do mod,
+  mas acabei só trazendo os áudios por conta da compatibilidade com a tradução aplicada junto do mod de widescreen.
+
+--- Créditos ---
+* O mod de widescreen pode ser encontrado originalmente no site nexus (https://www.nexusmods.com/fearandhunger/mods/9).
+  Inclui neste patch pensando em trazer a melhor experiência e já traduzir as imagens conflituosas com a tradução.
+* O mod de tradução do áudio foi feito pelo ADarkRaccoon, e pode ser encontrado originalmento no site nexus
+  (https://www.nexusmods.com/fearandhunger/mods/60).
+* A tradução original foi feita/organizada por Emílio @insetonarrando. (Mais detalhes nos créditos estendidos, copiado do README original da tradução).
+* Meu trabalho foi juntar todos os 3 patches em um, e também traduzir imagens que não estavam traduzidas originalmente na tradução do Emílio.
+
+
+Abaixo deixo a seção de créditos estendidos do README original da tradução organizada pelo Emílio.
+A chave pix não tem nenhuma ligação comigo.
+
+
+--- Créditos estendidos ---
+
+- NetNick (@NETNICK5): por ser meu playtester número 1 e me ajudar desde o começo me ajudando a encontrar bugs
+- Renato Giorgio (@skullkiddoz): que me ajudou a revisar um monte de coisa e traduzir as imagens do jogo 
+- Xexerius (@xexerius): por jogar comigo minha tradução em live e também me ajudar muito encontrando bugs
+- Jonas (@j07390924): por ter feito um vídeo sobre minha tradução pra ajudar na divulgação
+-  amigos que foram muito importantes na jornada: moras, ivy, felipe, cina, joice, sofia e muito mais gente que agora não me recordo mas que amo muito e agradeço todo o apoio !!!!!!!
+
+aqui uma chave pix se vc quiser doar algo pela tradução: a288f63a-5810-430e-80be-25ce0ad19581
+--- Ferramentas ---
+* ferramentas/revisao de texto/: extrai todos os textos do jogo para uma página de revisão (revisao.html)
+  com alertas automáticos, original em inglês e aplicação das correções aprovadas. Veja o LEIA-ME de lá.

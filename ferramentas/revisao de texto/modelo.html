@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Revisão de texto — Fear & Hunger PTBR</title>
+<style>
+:root { --bg:#16171a; --pn:#1f2125; --pn2:#272a30; --bd:#353840; --tx:#e6e6e6; --mu:#9aa0a8; --ac:#5aa9e6; --ok:#4caf6a; --fx:#e0a030; --ig:#777; --er:#e05555; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--tx); font:14px/1.45 system-ui, "Segoe UI", sans-serif; }
+header { position:sticky; top:0; z-index:5; background:#101114; border-bottom:1px solid var(--bd); padding:8px 14px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:16px; margin:0; font-weight:600; }
+.stats { color:var(--mu); font-size:13px; }
+.stats b { color:var(--tx); }
+nav { display:flex; gap:4px; }
+nav button, .btn { background:var(--pn2); color:var(--tx); border:1px solid var(--bd); border-radius:6px; padding:5px 10px; cursor:pointer; font:inherit; font-size:13px; }
+nav button.on { background:var(--ac); border-color:var(--ac); color:#081018; }
+.btn:hover, nav button:hover { filter:brightness(1.2); }
+.btn.ok { border-color:var(--ok); } .btn.fx { border-color:var(--fx); } .btn.ig { border-color:var(--ig); }
+.btn.sel.ok { background:var(--ok); color:#06120a; } .btn.sel.fx { background:var(--fx); color:#1a1000; } .btn.sel.ig { background:var(--ig); color:#111; }
+.spacer { flex:1; }
+main { display:flex; min-height:calc(100vh - 50px); }
+aside { width:290px; flex:none; background:var(--pn); border-right:1px solid var(--bd); padding:12px; position:sticky; top:50px; height:calc(100vh - 50px); overflow:auto; }
+aside label { display:block; color:var(--mu); font-size:12px; margin:10px 0 3px; }
+aside input[type=text], aside select, textarea, .cfg input[type=text], .cfg input[type=number] { width:100%; background:#121316; color:var(--tx); border:1px solid var(--bd); border-radius:5px; padding:5px 7px; font:inherit; }
+.chk { display:flex; gap:6px; align-items:center; color:var(--tx); font-size:13px; margin:4px 0; }
+section.tab { flex:1; padding:12px 16px; min-width:0; }
+.pager { display:flex; gap:8px; align-items:center; margin:6px 0 12px; color:var(--mu); flex-wrap:wrap; }
+.card { background:var(--pn); border:1px solid var(--bd); border-left:4px solid var(--bd); border-radius:6px; margin-bottom:10px; padding:9px 12px; }
+.card.s-ok { border-left-color:var(--ok); } .card.s-fix { border-left-color:var(--fx); } .card.s-ign { border-left-color:var(--ig); opacity:.7; }
+.card.cur { outline:2px solid var(--ac); }
+.meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--mu); margin-bottom:6px; }
+.badge { background:var(--pn2); border:1px solid var(--bd); border-radius:10px; padding:0 7px; font-size:11px; color:var(--tx); }
+.flag { background:#3a1f1f; border:1px solid #6a3030; color:#ffb3b3; border-radius:10px; padding:0 7px; font-size:11px; cursor:help; }
+.flag.info { background:#1f2a3a; border-color:#30506a; color:#b3d4ff; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.cols.noen { grid-template-columns:1fr; }
+.txt { font-family:GameFontRev, Georgia, serif; font-size:17px; line-height:1.35; background:#0c0d10; border:1px solid #2a2d33; border-radius:4px; padding:6px 9px; white-space:pre-wrap; word-break:break-word; }
+.txt .ln { display:block; position:relative; min-height:1.35em; }
+.txt .ln.wide { background:linear-gradient(90deg, transparent 0, transparent calc(100% - 4px), var(--er) 0); box-shadow: inset 0 -2px 0 #e0555588; }
+.en { font-family:Georgia, serif; font-size:15px; color:#c9c9c9; }
+.lbl { font-size:11px; color:var(--mu); margin-bottom:2px; display:flex; justify-content:space-between; }
+.code { color:#6c7480; font-family:Consolas, monospace; font-size:12px; }
+.var { color:#c8a8ff; font-style:italic; }
+.icon { display:inline-block; width:1.1em; height:1.1em; border:1px solid #888; vertical-align:-2px; border-radius:2px; }
+.actions { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; }
+.edit { margin-top:8px; display:none; }
+.edit.open { display:block; }
+textarea { font-family:Consolas, monospace; font-size:13px; min-height:70px; resize:vertical; }
+.hint { color:var(--mu); font-size:12px; }
+.diff del { background:#5a2020; color:#ffb0b0; text-decoration:line-through; }
+.diff ins { background:#1f4a28; color:#b0ffbf; text-decoration:none; }
+table.lst { border-collapse:collapse; width:100%; font-size:13px; }
+table.lst td, table.lst th { border-bottom:1px solid var(--bd); padding:5px 8px; text-align:left; vertical-align:top; }
+table.lst th { color:var(--mu); font-weight:500; position:sticky; top:50px; background:var(--bg); }
+a.lk { color:var(--ac); cursor:pointer; text-decoration:none; }
+a.lk:hover { text-decoration:underline; }
+.cfg { max-width:900px; }
+.cfg h3 { margin:18px 0 6px; font-size:15px; }
+.modal { position:fixed; inset:0; background:#000a; z-index:10; display:none; }
+.modal.open { display:block; }
+.modal .box { position:absolute; inset:30px 6%; background:var(--bg); border:1px solid var(--bd); border-radius:8px; display:flex; flex-direction:column; }
+.modal .hd { padding:10px 14px; border-bottom:1px solid var(--bd); display:flex; gap:10px; align-items:center; }
+.modal .bd { padding:12px 14px; overflow:auto; flex:1; }
+.conv { display:grid; grid-template-columns:1fr 1fr; gap:6px 12px; margin-bottom:8px; padding:6px; border-radius:6px; }
+.conv.cur { background:#1d2a38; }
+.conv .who { grid-column:1/-1; font-size:11px; color:var(--mu); }
+.help p, .help li { color:#cfd3d8; }
+kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padding:0 4px; font-size:12px; }
+.small { font-size:12px; color:var(--mu); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Revisão de texto — Fear &amp; Hunger PTBR</h1>
+  <nav>
+    <button data-tab="textos" class="on">Textos</button>
+    <button data-tab="termos">Termos destacados</button>
+    <button data-tab="palavras">Palavras suspeitas</button>
+    <button data-tab="regras">Regras e ajustes</button>
+    <button data-tab="ajuda">Ajuda</button>
+  </nav>
+  <span class="spacer"></span>
+  <span class="stats" id="stats"></span>
+  <button class="btn" id="bExport" title="Salva um arquivo com tudo que você marcou e corrigiu. Use-o no aplicar-correcoes.bat.">Exportar progresso</button>
+  <label class="btn" title="Carrega um arquivo exportado antes">Importar<input type="file" id="fImport" accept=".json" hidden></label>
+</header>
+<main>
+  <aside id="side">
+    <label>Buscar</label>
+    <input type="text" id="qText" placeholder="texto ou expressão regular">
+    <div class="chk"><input type="checkbox" id="qRegex"><span>Expressão regular</span></div>
+    <div class="chk"><input type="checkbox" id="qCase"><span>Diferenciar maiúsculas</span></div>
+    <div class="chk"><input type="checkbox" id="qEn"><span>Buscar também no inglês</span></div>
+    <div class="chk"><input type="checkbox" id="qRaw"><span>Buscar no texto com códigos (\c[2]…)</span></div>
+    <div class="chk"><input type="checkbox" id="qGroup" checked><span>Agrupar textos repetidos</span></div>
+    <label>Alerta</label>
+    <select id="qFlag"></select>
+    <label>Status</label>
+    <select id="qStatus">
+      <option value="">Todos</option><option value="pend">Pendente</option><option value="ok">OK</option>
+      <option value="fix">Corrigir</option><option value="ign">Ignorar</option><option value="chg">Texto mudou desde a revisão</option>
+    </select>
+    <label>Tipo</label>
+    <select id="qKind"></select>
+    <label>Arquivo / local</label>
+    <select id="qFile"></select>
+    <label>Por página</label>
+    <select id="qPer"><option>25</option><option selected>50</option><option>100</option><option>250</option></select>
+    <div style="margin-top:14px; display:flex; gap:6px; flex-wrap:wrap">
+      <button class="btn" id="bClear">Limpar filtros</button>
+      <button class="btn ok" id="bPageOk" title="Marca como OK todos os textos PENDENTES desta página">Página pendente → OK</button>
+      <button class="btn" id="bTxt" title="Baixa os textos filtrados num .txt para ler fora daqui">Baixar filtro (.txt)</button>
+    </div>
+    <p class="small" style="margin-top:14px" id="sideInfo"></p>
+  </aside>
+
+  <section class="tab" id="t-textos">
+    <div class="pager" id="pagerTop"></div>
+    <div id="list"></div>
+    <div class="pager" id="pagerBot"></div>
+  </section>
+
+  <section class="tab" id="t-termos" hidden>
+    <p class="hint">Termos marcados com cor no jogo (<span class="code">\c[n]…\c[0]</span>). A primeira tabela mostra o mesmo termo em inglês traduzido de formas diferentes; a segunda, o mesmo termo em português escrito de jeitos diferentes (maiúsculas, acentos, plural). Clique num termo para ver os textos onde ele aparece.</p>
+    <div class="chk"><input type="checkbox" id="tOnlyVar" checked><span>Mostrar só termos com mais de uma forma</span></div>
+    <h3>Inglês → português</h3>
+    <div id="termsEn"></div>
+    <h3>Variações de escrita em português</h3>
+    <div id="termsPt"></div>
+  </section>
+
+  <section class="tab" id="t-palavras" hidden>
+    <p class="hint">Palavras que aparecem poucas vezes e são quase iguais (uma letra de diferença) a uma palavra comum do jogo. Podem ser erros de digitação — ou não. Clique para ver os textos.</p>
+    <div id="words"></div>
+  </section>
+
+  <section class="tab cfg" id="t-regras" hidden>
+    <h3>Alertas automáticos</h3>
+    <p class="hint">Os alertas só apontam lugares para você olhar; eles erram para os dois lados. Desligue os que estiverem atrapalhando.</p>
+    <div id="cfgChecks"></div>
+    <h3>Largura da caixa de mensagem</h3>
+    <p class="hint">Usado no alerta "linha larga demais". O texto é medido com a fonte do jogo (Eczar, 28 px). Com o widescreen a tela tem 1280 px; a área útil desconta as bordas (48 px) e o rosto do personagem (168 px), quando há rosto.</p>
+    <div style="display:flex; gap:12px; max-width:600px">
+      <div style="flex:1"><label class="small">Largura da tela (px)</label><input type="number" id="cBox"></div>
+      <div style="flex:1"><label class="small">Margens (px)</label><input type="number" id="cPad"></div>
+      <div style="flex:1"><label class="small">Rosto (px)</label><input type="number" id="cFace"></div>
+    </div>
+    <h3>Glossário (termos padronizados)</h3>
+    <p class="hint">Uma linha por termo: <span class="code">forma preferida = variante 1, variante 2</span>. Textos com uma variante recebem o alerta "fora do glossário". Ex.: <span class="code">Alma menor = alma inferior, almas inferiores</span></p>
+    <textarea id="cGloss" rows="6"></textarea>
+    <h3>Regras próprias</h3>
+    <p class="hint">Uma por linha: <span class="code">nome da regra = expressão regular</span> (sem diferenciar maiúsculas). Ex.: <span class="code">fazem tempo = \bfazem \d+ (anos|dias|meses)</span></p>
+    <textarea id="cRules" rows="6"></textarea>
+    <div style="margin-top:10px"><button class="btn" id="bApplyCfg">Aplicar ajustes</button> <span class="small" id="cfgMsg"></span></div>
+    <h3>Dados</h3>
+    <p class="small" id="dataInfo"></p>
+    <button class="btn" id="bReset" style="border-color:var(--er)">Apagar todo o progresso salvo neste navegador</button>
+  </section>
+
+  <section class="tab help" id="t-ajuda" hidden>
+    <h2>Como usar</h2>
+    <ol>
+      <li>Use os filtros à esquerda. Um bom começo: <b>Alerta → "qualquer alerta"</b> e <b>Status → Pendente</b>.</li>
+      <li>Em cada texto você vê o português (com a fonte do jogo e as cores dos destaques) e o original em inglês ao lado.</li>
+      <li>Decida: <b>OK</b> (está certo), <b>Corrigir</b> (abre um campo para editar) ou <b>Ignorar</b> (não é para mexer, ex.: falso alerta).</li>
+      <li>Ao corrigir, edite o texto <i>com</i> os códigos (<span class="code">\c[2]</span>, <span class="code">\N[1]</span>…). Cada linha do campo é uma linha da caixa de mensagem. A pré-visualização e os alertas são refeitos enquanto você digita.</li>
+      <li><b>Ver conversa</b> mostra o diálogo inteiro daquele evento em sequência — útil para checar coesão (quem fala, tratamento tu/você, tempos verbais, referências).</li>
+      <li>O progresso fica salvo neste navegador automaticamente, mas <b>exporte com frequência</b> (botão "Exportar progresso") — se o cache do navegador for limpo, o que não foi exportado se perde.</li>
+      <li>Para levar as correções para o jogo: arraste o arquivo exportado para <b>aplicar-correcoes.bat</b>. Ele mostra o que vai mudar, pede confirmação, faz backup e grava no jogo e no pacote.</li>
+      <li>Depois de aplicar, rode <b>gerar-revisao.bat</b> de novo para atualizar esta página. As correções aplicadas aparecem como OK.</li>
+    </ol>
+    <h3>Códigos que aparecem nos textos</h3>
+    <ul>
+      <li><span class="code">\c[n]</span> muda a cor (o <span class="code">\c[0]</span> volta ao branco). Destaques de nomes/termos.</li>
+      <li><span class="code">\N[n]</span> nome do ator n (mostrado em roxo itálico), <span class="code">\p[n]</span> membro do grupo, <span class="code">\v[n]</span> valor de variável, <span class="code">\i[n]</span> ícone.</li>
+      <li><span class="code">\|</span> pausa de 1 s, <span class="code">\.</span> pausa curta, <span class="code">\}</span>/<span class="code">\{</span> diminui/aumenta a fonte, <span class="code">\!</span> espera tecla.</li>
+    </ul>
+    <h3>Limitações</h3>
+    <ul>
+      <li>Não dá para mudar o número de opções de uma escolha, nem criar caixas de mensagem novas. Linhas a mais numa mensagem são adicionadas na mesma caixa (a caixa mostra 4 linhas por vez).</li>
+      <li>O inglês é emparelhado pela posição no evento; se a tradução mudou a estrutura de um evento, o inglês pode não corresponder (aparece aviso).</li>
+      <li>Textos dentro de plugins (menus em <span class="code">js/plugins.js</span>) e em imagens não estão aqui.</li>
+    </ul>
+  </section>
+</main>
+
+<div class="modal" id="modal"><div class="box"><div class="hd"><b id="mTitle"></b><span class="spacer"></span><button class="btn" id="mClose">Fechar (Esc)</button></div><div class="bd" id="mBody"></div></div></div>
+
+<script>
+const D = /*__DADOS__*/null;
+const E = D.entries;
+for (const e of E) { e.pt = D.TX[e.pt]; e.en = e.en == null ? null : D.TX[e.en]; }
+const byId = new Map(E.map(e => [e.id, e]));
+const grpCount = new Map(); for (const e of E) grpCount.set(e.grp, (grpCount.get(e.grp) || 0) + 1);
+// Unidades de revisão: textos idênticos (mesmo tipo, português, inglês e rosto) viram um grupo só.
+let U = [], byU = new Map(), entToU = new Map();
+function buildUnits() {
+  const grp = document.getElementById('qGroup').checked; const m = new Map(); U = [];
+  for (const e of E) {
+    const k = grp ? e.k + '\u0001' + e.pt.join('\n') + '\u0001' + (e.en ? e.en.join('\n') : '') + '\u0001' + (e.ctx.hasFace ? 1 : 0) : e.id;
+    let u = m.get(k); if (!u) { u = { id: e.id, e, m: [], fl: [] }; m.set(k, u); U.push(u); } u.m.push(e);
+  }
+  byU = new Map(U.map(u => [u.id, u])); entToU = new Map(); for (const u of U) for (const e of u.m) entToU.set(e.id, u);
+}
+const KIND = { msg:'Mensagem', choice:'Escolhas', scroll:'Texto rolante', db:'Banco de dados', actorname:'Mudar nome', nickname:'Mudar apelido', profile:'Mudar perfil' };
+const COLORS = ['#ffffff','#20a0d6','#ff784c','#66cc40','#99ccff','#ccc0ff','#ffffa0','#808080','#c0c0c0','#2080cc','#ff3810','#00a010','#3e9ade','#a098ff','#ffcc20','#000000','#84aaff','#ffff40','#ff2020','#202040','#e08040','#f0c040','#4080c0','#40c0f0','#80ff80','#c08080','#8080ff','#ff80ff','#00a040','#00e060','#a060e0','#c080ff'];
+const LS = 'fh-revisao-v1';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
+
+// ---------------- Estado ----------------
+const DEF_CFG = { off: { espBorda: 1 }, box: 1280, pad: 48, face: 168, gloss: '', rules: '' };
+let S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) };
+try { const s = JSON.parse(localStorage.getItem(LS)); if (s) { S.st = s.st || {}; S.cfg = Object.assign({}, DEF_CFG, s.cfg || {}); } } catch (e) {}
+let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar no navegador: ' + e.message + '\nExporte o progresso agora.'); } }, 200); };
+
+// status efetivo: pend | ok | fix | ign | chg
+function status(e) {
+  const r = S.st[e.id]; if (!r) return 'pend';
+  const h = hash(e.pt.join('\n'));
+  if (r.h === h) return r.s;
+  if (r.t && r.t.join('\n') === e.pt.join('\n')) return 'ok'; // correção já aplicada
+  return 'chg';
+}
+function setStatus(e, s) {
+  const r = S.st[e.id] || {}; r.h = hash(e.pt.join('\n')); r.s = s;
+  if (s !== 'fix') { delete r.t; }
+  S.st[e.id] = r; if (s === 'pend' && !r.nota) delete S.st[e.id]; save();
+}
+function editOf(e) { const r = S.st[e.id]; return r && r.t && status(e) === 'fix' ? r.t : null; }
+const uStatus = u => status(u.e);
+const uSet = (u, s) => u.m.forEach(e => setStatus(e, s));
+function uSaveFix(u, lines) { for (const e of u.m) { const r = S.st[e.id] || {}; r.h = hash(e.pt.join('\n')); r.s = 'fix'; r.t = lines; S.st[e.id] = r; } save(); }
+
+// ---------------- Texto ----------------
+const CODE_RE = /\\(?:[A-Za-z]+(?:\[[^\]]*\]|<[^>]*>)?|[{}.|!><^$])/g;
+function visible(line) { // texto visível aproximado
+  return line.replace(/\\N\[(\d+)\]/gi, (m, n) => D.actors[+n] || 'Nome').replace(/\\p\[(\d+)\]/gi, 'Fulano').replace(/\\v\[(\d+)\]/gi, '0').replace(/\\G/g, 'G').replace(/\\i\[\d+\]/gi, '\u25A1').replace(CODE_RE, '');
+}
+function render(line) { // HTML com cores e marcações
+  let out = '', col = null, i = 0; const open = c => { if (col !== null) out += '</span>'; col = c; if (c !== null && c !== 0) out += `<span style="color:${COLORS[c] || '#fff'}">`; else col = null; };
+  const re = /\\(?:([cC])\[(\d+)\]|([NnPpVv])\[(\d+)\]|([iI])\[(\d+)\]|(G)|([{}.|!><^$])|([A-Za-z]+(?:\[[^\]]*\]|<[^>]*>)?))/g; let m, last = 0;
+  while ((m = re.exec(line))) {
+    out += esc(line.slice(last, m.index)); last = re.lastIndex;
+    if (m[1]) open(+m[2]);
+    else if (m[3]) { const t = m[3].toUpperCase(); out += `<span class="var" title="${esc(m[0])}">${esc(t === 'N' ? (D.actors[+m[4]] || 'ator ' + m[4]) : t === 'P' ? 'grupo ' + m[4] : 'var ' + m[4])}</span>`; }
+    else if (m[5]) out += `<span class="icon" title="ícone ${m[6]}"></span>`;
+    else if (m[7]) out += 'G';
+    else out += `<span class="code" title="código ${esc(m[0])}">${esc(m[0])}</span>`;
+  }
+  out += esc(line.slice(last)); if (col !== null) out += '</span>'; return out;
+}
+
+// ---------------- Medição de largura ----------------
+let ctx = null;
+function lineWidth(line) {
+  if (!ctx) return 0;
+  const icons = (line.match(/\\i\[\d+\]/gi) || []).length;
+  return ctx.measureText(visible(line).replace(/\u25A1/g, '')).width + icons * 32;
+}
+function limitFor(e) { return S.cfg.box - S.cfg.pad - (e.ctx && e.ctx.hasFace ? S.cfg.face : 0); }
+
+// ---------------- Verificações ----------------
+const EN_WORDS = new Set('the and you your yours you\'re with is are was were have has had this that these those what where when which who whom whose will would should could can\'t don\'t won\'t it\'s i\'m i\'ll of to it my they them their there here from into just only some very been being know like something nothing anything everything please yes an at be by or if we he she his her him our not but out up down get got go going come came see look looks why how all any one two three over under again then than also too back off away'.split(' '));
+const ACENTO = { voce:'você', voces:'vocês', nao:'não', entao:'então', tambem:'também', ninguem:'ninguém', alguem:'alguém', porem:'porém', alem:'além', atraves:'através', ate:'até', ja:'já', sao:'são', mae:'mãe', irmao:'irmão', so:'só', apos:'após', tres:'três' };
+const COMUNS = [['derrepente','de repente'],['concerteza','com certeza'],['porisso','por isso'],['apartir','a partir'],['menas','menos'],['seje','seja'],['esteje','esteja'],['houveram','houve (impessoal)'],['mim fazer|mim ver|mim ir|mim dar|mim ter|mim usar|mim abrir','eu + verbo (para eu fazer)'],['a gente vamos','a gente vai'],['fazem \\d+ (anos|dias|meses|horas|semanas)','faz (impessoal)'],['ao meu ver','a meu ver'],['de menor','menor de idade'],['mais bom','melhor'],['mais ruim','pior'],['agente (vai|vamos|precisa|tem|pode|deve)','a gente'],['tem que(?= )','(ok) / tem de — só confira'],['vizinhança|vizinhanca','(ok)']].filter(x => !x[1].startsWith('(ok)'));
+const CHECKS = [
+  ['ingles', 'Palavra em inglês', 'Palavras comuns do inglês no texto em português.'],
+  ['igualEn', 'Igual ao inglês', 'O texto é idêntico ao original em inglês (pode não ter sido traduzido).'],
+  ['acento', 'Possível falta de acento', 'Palavras que quase sempre têm acento (voce, nao, tambem…) e terminações -cao/-coes.'],
+  ['comum', 'Erro comum', 'Construções que costumam estar erradas (derrepente, fazem 3 anos, para mim fazer…).'],
+  ['espDuplo', 'Espaço duplo', 'Dois ou mais espaços seguidos no meio do texto.'],
+  ['espBorda', 'Espaço no início/fim da linha', 'Espaço sobrando no começo ou no fim de uma linha. Não aparece no jogo; vem desligado.'],
+  ['espPont', 'Espaço antes de pontuação', 'Espaço antes de , ; : ! ? ou ponto final.'],
+  ['semEsp', 'Falta espaço após pontuação', 'Vírgula, ponto etc. colado na palavra seguinte.'],
+  ['repetida', 'Palavra repetida', 'A mesma palavra duas vezes seguidas ("de de").'],
+  ['minuscula', 'Minúscula após ponto', 'Frase começando com letra minúscula depois de . ! ?'],
+  ['inicioMin', 'Começa com minúscula', 'A mensagem começa com letra minúscula.'],
+  ['semFinal', 'Sem pontuação final', 'Mensagem que termina sem . ! ? … " ) etc.'],
+  ['reticencias', 'Reticências irregulares', 'Dois pontos ".." ou quatro ou mais "....".'],
+  ['par', 'Aspas/parênteses sem par', 'Número ímpar de aspas, ou parênteses que não fecham.'],
+  ['cor', 'Cor sem fechar', 'Um \\c[n] colorido que não volta ao \\c[0] até o fim do texto.'],
+  ['larga', 'Linha larga demais', 'A linha passa da largura da caixa de mensagem (medida com a fonte do jogo).'],
+  ['linhas', 'Mais de 4 linhas', 'A caixa mostra 4 linhas por vez; o resto vai para uma segunda página.'],
+  ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
+  ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
+  ['glossario', 'Fora do glossário', 'Usa uma variante que você marcou no glossário.'],
+  ['regra', 'Regra própria', 'Bateu numa das suas regras próprias.'],
+  ['semEn', 'Sem original em inglês', 'Não foi possível emparelhar com o inglês (informativo).'],
+];
+const CHECK_NAME = Object.fromEntries(CHECKS.map(c => [c[0], c[1]]));
+const INFO_CHECKS = new Set(['semEn', 'linhas']);
+const WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
+let typoSet = new Map(), glossRules = [], ownRules = [];
+
+function buildRules() {
+  glossRules = []; ownRules = [];
+  for (const ln of (S.cfg.gloss || '').split('\n')) { const m = ln.split('='); if (m.length < 2) continue; const pref = m[0].trim(); for (const v of m.slice(1).join('=').split(',').map(s => s.trim()).filter(Boolean)) { try { glossRules.push([new RegExp('(?<![\\wÀ-ÿ])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\wÀ-ÿ])', 'i'), v, pref]); } catch (e) {} } }
+  for (const ln of (S.cfg.rules || '').split('\n')) { const i = ln.indexOf('='); if (i < 1) continue; try { ownRules.push([ln.slice(0, i).trim(), new RegExp(ln.slice(i + 1).trim(), 'i')]); } catch (e) {} }
+}
+
+function runChecks(e, lines) {
+  const out = []; const on = id => !S.cfg.off[id]; const add = (id, msg) => { if (on(id)) out.push([id, msg]); };
+  const vis = lines.map(visible); const isSentence = e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''));
+  const joined = vis.join(e.k === 'choice' ? ' | ' : ' ');
+  const words = joined.match(WORD_RE) || [];
+  const enW = [...new Set(words.filter(w => EN_WORDS.has(w.toLowerCase())))];
+  if (enW.length) add('ingles', enW.join(', '));
+  if (e.en && lines.join('\n') === e.en.join('\n') && /[A-Za-z]{3}/.test(joined) && !(e.k === 'db' && /Nome/.test(e.ctx.field || '') && lines.join('').length < 25)) add('igualEn', 'idêntico ao inglês');
+  if (!e.en && e.k !== 'db') add('semEn', '');
+  const ac = [...new Set(words.filter(w => { const l = w.toLowerCase(); return (ACENTO[l] && w.length > 1) || /[a-z](cao|coes)$/.test(l); }))];
+  if (ac.length) add('acento', ac.map(w => w + (ACENTO[w.toLowerCase()] ? ' → ' + ACENTO[w.toLowerCase()] : '')).join(', '));
+  for (const [re, sug] of COMUNS) { const m = joined.match(new RegExp('(?<![\\wÀ-ÿ])(' + re + ')(?![\\wÀ-ÿ])', 'i')); if (m) add('comum', m[0] + ' → ' + sug); }
+  { const m = vis.map(l => l.match(/\S {2,}\S/)).find(Boolean); if (m) add('espDuplo', '"' + m[0] + '"'); }
+  if (vis.some(l => /^ +\S| +$/.test(l) && l.trim())) add('espBorda', '');
+  { const m = vis.map(l => l.match(/\S\s+([,;:!?]|\.(?!\.))/)).find(Boolean); if (m) add('espPont', '"' + m[0] + '"'); }
+  { const m = vis.map(l => l.match(/[A-Za-zÀ-ÿ][,;!?:][A-Za-zÀ-ÿ]|[a-zà-ÿ]{2}\.[A-ZÀ-Ý][a-zà-ÿ]/)).find(Boolean); if (m) add('semEsp', '"' + m[0] + '"'); }
+  { const m = joined.match(/(?<![\wÀ-ÿ])([\wÀ-ÿ]+)\s+\1(?![\wÀ-ÿ])/i); if (m && !/^(ha|he|hi|ho|hum|não|la|bla|blá|mais|muito|muitos|tic|tac)$/i.test(m[1]) && isNaN(m[1])) add('repetida', '"' + m[0] + '"'); }
+  if (isSentence) {
+    const m = joined.match(/(?<!\.)[.!?]["”')]*\s+["“(]*[a-zà-ÿ][a-zà-ÿ]/); if (m) add('minuscula', '"' + m[0] + '"');
+    const first = joined.replace(/^[\s"“'(\-—*….]+/, ''); if (/^[a-zà-ÿ]/.test(first) && !/^\.\.\./.test(joined.trim()) && e.k !== 'db') add('inicioMin', '');
+    const end = joined.trim().slice(-1); if (end && !/[.!?…"”'’)\]*~:\-—>»♪]/.test(end) && (e.k !== 'db' || /Descri|Perfil/.test(e.ctx.field || ''))) add('semFinal', '…' + joined.trim().slice(-15));
+  }
+  { const m = joined.match(/(?<!\.)\.\.(?!\.)|\.{4,}/); if (m) add('reticencias', '"' + m[0] + '"'); }
+  { const q = (joined.match(/"/g) || []).length, o = (joined.match(/\(/g) || []).length, c = (joined.match(/\)/g) || []).length, lq = (joined.match(/“/g) || []).length, rq = (joined.match(/”/g) || []).length; if (q % 2 || o !== c || lq !== rq) add('par', [q % 2 ? 'aspas ' + q : '', o !== c ? '( ' + o + ' / ) ' + c : '', lq !== rq ? '“ ' + lq + ' / ” ' + rq : ''].filter(Boolean).join(' · ')); }
+  { let col = 0; for (const m of lines.join(' ').matchAll(/\\c\[(\d+)\]/gi)) col = +m[1]; if (col !== 0) add('cor', 'termina em \\c[' + col + ']'); }
+  if (e.k === 'msg' && ctx) { const lim = limitFor(e); const w = lines.map(lineWidth); const over = w.map((x, i) => x > lim ? i + 1 : 0).filter(Boolean); if (over.length) add('larga', 'linha ' + over.join(', ') + ' (' + Math.round(Math.max(...w)) + ' de ' + lim + ' px)'); }
+  if (e.k === 'msg' && lines.length > 4) add('linhas', lines.length + ' linhas');
+  if (/(?<![\wÀ-ÿ])(tu|te|teu|tua|teus|tuas|contigo)(?![\wÀ-ÿ-])/i.test(joined) && /(?<![\wÀ-ÿ])(você|vocês)(?![\wÀ-ÿ])/i.test(joined)) add('tuVoce', '');
+  { const t = [...new Set(words.filter(w => typoSet.has(w.toLowerCase())))]; if (t.length) add('typo', t.map(w => w + ' ~ ' + typoSet.get(w.toLowerCase())).join(', ')); }
+  for (const [re, v, pref] of glossRules) if (re.test(joined)) add('glossario', v + ' → ' + pref);
+  for (const [name, re] of ownRules) { const m = joined.match(re); if (m) add('regra', name + ': "' + m[0] + '"'); }
+  return out;
+}
+
+// palavras suspeitas (erro de digitação provável)
+let wordFreq = new Map();
+function buildTypos() {
+  wordFreq = new Map();
+  for (const pt of new Set(E.map(e => e.pt))) for (const w of pt.map(visible).join(' ').match(WORD_RE) || []) { const l = w.toLowerCase(); wordFreq.set(l, (wordFreq.get(l) || 0) + 1); }
+  const common = new Map(); // assinatura de deleção -> palavra comum
+  for (const [w, n] of wordFreq) if (n >= 8 && w.length >= 4) { common.set(w, w); for (let i = 0; i < w.length; i++) { const k = w.slice(0, i) + w.slice(i + 1); if (!common.has(k)) common.set(k, w); } }
+  typoSet = new Map();
+  for (const [w, n] of wordFreq) {
+    if (n > 2 || w.length < 5 || EN_WORDS.has(w)) continue;
+    let hit = null; if (common.has(w) && common.get(w) !== w) hit = common.get(w);
+    for (let i = 0; !hit && i < w.length; i++) { const k = w.slice(0, i) + w.slice(i + 1); if (common.has(k) && common.get(k) !== w) hit = common.get(k); }
+    if (!hit || hit === w) continue;
+    let p = 0; while (p < w.length && w[p] === hit[p]) p++;
+    if (p >= Math.min(w.length, hit.length) - 2) continue; // diferença só no fim: plural, gênero, conjugação
+    if (w.length !== hit.length && (w.endsWith(hit) || hit.endsWith(w))) continue; // prefixo: a+fundo, m+achado
+    typoSet.set(w, hit);
+  }
+}
+
+// ---------------- Cálculo geral ----------------
+function computeAll() { buildRules(); for (const u of U) u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); }
+
+// ---------------- Filtros e lista ----------------
+const $ = id => document.getElementById(id);
+let filtered = [], page = 0;
+function fillSelects() {
+  const fl = $('qFlag'); fl.innerHTML = '<option value="">Todos os textos</option><option value="*">Qualquer alerta</option><option value="-">Sem alerta</option>' + CHECKS.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('');
+  const kinds = [...new Set(E.map(e => e.k))]; $('qKind').innerHTML = '<option value="">Todos</option>' + kinds.map(k => `<option value="${k}">${esc(KIND[k] || k)}</option>`).join('');
+  const locs = new Map(); for (const e of E) { const k = e.f; if (!locs.has(k)) locs.set(k, (e.ctx.map || e.f) + '  (' + e.f + ')'); }
+  $('qFile').innerHTML = '<option value="">Todos</option>' + [...locs].map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
+}
+function applyFilter(keepPage) {
+  const q = $('qText').value, rx = $('qRegex').checked, cs = $('qCase').checked, inEn = $('qEn').checked, raw = $('qRaw').checked;
+  let re = null; if (q) { try { re = new RegExp(rx ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), cs ? '' : 'i'); $('qText').style.borderColor = ''; } catch (err) { $('qText').style.borderColor = 'var(--er)'; return; } }
+  const fl = $('qFlag').value, st = $('qStatus').value, kd = $('qKind').value, fi = $('qFile').value;
+  filtered = U.filter(u => {
+    const e = u.e;
+    if (kd && e.k !== kd) return false; if (fi && !u.m.some(x => x.f === fi)) return false;
+    if (st && uStatus(u) !== st) return false;
+    if (fl === '*' && !u.fl.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl === '-' && u.fl.length) return false; if (fl && fl !== '*' && fl !== '-' && !u.fl.some(f => f[0] === fl)) return false;
+    if (re) { const t = (editOf(e) || e.pt).join('\n'); const hay = raw ? t : t.split('\n').map(visible).join('\n'); if (!re.test(hay) && !(inEn && e.en && re.test(e.en.join('\n')))) return false; }
+    return true;
+  });
+  if (!keepPage) page = 0; drawList(); stats();
+}
+function stats() {
+  const c = { pend: 0, ok: 0, fix: 0, ign: 0, chg: 0 }; for (const u of U) c[uStatus(u)]++;
+  $('stats').innerHTML = `<b>${U.length}</b> textos${U.length !== E.length ? ' únicos' : ''} · <b>${c.ok}</b> OK · <b>${c.fix}</b> corrigir · <b>${c.ign}</b> ignorar · <b>${c.pend}</b> pendentes` + (c.chg ? ` · <b>${c.chg}</b> mudaram` : '') + ` · filtro: <b>${filtered.length}</b>`;
+}
+function where(e) {
+  const c = e.ctx; const parts = [];
+  parts.push(esc(c.map || e.f));
+  if (c.evName !== undefined && e.k !== 'db') parts.push('evento ' + esc(c.ev) + (c.evName ? ' "' + esc(c.evName) + '"' : '') + (c.page ? ' · pág. ' + c.page : '') + (c.x !== undefined ? ' · (' + c.x + ',' + c.y + ')' : ''));
+  if (e.k === 'db') parts.push((c.evName ? esc(c.evName) + ' · ' : '') + esc(c.field || ''));
+  return parts.join(' — ');
+}
+function placesHTML(u) {
+  if (u.m.length < 2) return '';
+  const files = new Map(); for (const x of u.m) files.set(x.f, (files.get(x.f) || 0) + 1);
+  const rows = u.m.slice(0, 200).map(x => `<div class="small">• ${where(x)} ${grpCount.get(x.grp) > 1 ? `<a class="lk" data-a="conv" data-eid="${esc(x.id)}">ver conversa</a>` : ''}</div>`).join('');
+  return `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Este texto aparece em <b>${u.m.length}</b> lugares (${files.size} arquivo(s)) — a marcação e a correção valem para todos</summary>${rows}${u.m.length > 200 ? '<div class="small">… e mais ' + (u.m.length - 200) + '</div>' : ''}</details>`;
+}
+function cardHTML(u) {
+  const e = u.e, s = uStatus(u), ed = editOf(e), lines = ed || e.pt, lim = e.k === 'msg' ? limitFor(e) : 0;
+  const ptH = lines.map(l => `<span class="ln${lim && ctx && lineWidth(l) > lim ? ' wide' : ''}" title="${lim && ctx ? Math.round(lineWidth(l)) + ' / ' + lim + ' px' : ''}">${render(l) || '&nbsp;'}</span>`).join('');
+  const enH = e.en ? e.en.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('') : '';
+  const flags = u.fl.map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}" title="${esc(CHECKS.find(c => c[0] === f[0])[2])}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('');
+  const r = S.st[e.id] || {};
+  return `<div class="card s-${s}" data-id="${esc(u.id)}">
+    <div class="meta"><span class="badge">${esc(KIND[e.k] || e.k)}</span>${u.m.length > 1 ? `<span class="badge" style="border-color:var(--ac)">×${u.m.length}</span>` : ''}${e.ctx.face ? `<span class="badge" title="imagem do rosto (indica quem fala)">rosto: ${esc(e.ctx.face)}</span>` : ''}<span>${where(e)}</span>${s === 'chg' ? '<span class="flag">o texto mudou desde a sua revisão</span>' : ''}${flags}</div>
+    <div class="cols${D.temIngles ? '' : ' noen'}">
+      <div><div class="lbl"><span>Português${ed ? ' (com sua correção)' : ''}</span></div><div class="txt">${ptH}</div></div>
+      ${D.temIngles ? `<div><div class="lbl"><span>Inglês original</span></div><div class="txt en">${enH || '<span class="small">— não emparelhado —</span>'}</div></div>` : ''}
+    </div>
+    ${ed ? `<div class="hint diff" style="margin-top:6px">Original: ${diffHTML(e.pt.join(' ⏎ '), ed.join(' ⏎ '))}</div>` : ''}
+    ${r.nota ? `<div class="hint" style="margin-top:4px">Nota: ${esc(r.nota)}</div>` : ''}
+    ${placesHTML(u)}
+    <div class="actions">
+      <button class="btn ok${s === 'ok' ? ' sel' : ''}" data-a="ok">OK</button>
+      <button class="btn fx${s === 'fix' ? ' sel' : ''}" data-a="fix">Corrigir</button>
+      <button class="btn ig${s === 'ign' ? ' sel' : ''}" data-a="ign">Ignorar</button>
+      <button class="btn" data-a="pend">Desmarcar</button>
+      <span class="spacer"></span>
+      ${grpCount.get(e.grp) > 1 ? '<button class="btn" data-a="conv">Ver conversa</button>' : ''}
+      <button class="btn" data-a="nota">Nota</button>
+      <span class="small code" title="identificador interno">${esc(e.id)}</span>
+    </div>
+    <div class="edit" data-edit></div>
+  </div>`;
+}
+function editHTML(e) {
+  const ed = editOf(e) || e.pt;
+  const lim = e.k === 'choice' ? 'Uma opção por linha — mantenha ' + e.pt.length + ' linha(s).' : e.k === 'db' ? 'Use várias linhas só se o original também tiver.' : 'Cada linha = uma linha da caixa. Pode adicionar ou remover linhas.';
+  return `<textarea data-ta spellcheck="true" lang="pt-BR">${esc(ed.join('\n'))}</textarea>
+    <div class="hint">${lim} O corretor ortográfico do navegador sublinha palavras desconhecidas aqui. Os alertas abaixo são refeitos enquanto você digita.</div>
+    <div class="txt" data-prev style="margin-top:6px"></div><div class="meta" data-fl style="margin-top:4px"></div>
+    <div class="actions"><button class="btn fx" data-a="savefix">Salvar correção</button><button class="btn" data-a="cancel">Cancelar</button><button class="btn" data-a="restore">Voltar ao original</button></div>`;
+}
+function diffHTML(a, b) { // diff por palavras
+  const A = a.split(/(\s+)/), B = b.split(/(\s+)/); const n = A.length, m = B.length;
+  if (n * m > 400000) return '<del>' + esc(a) + '</del> <ins>' + esc(b) + '</ins>';
+  const L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, o = ''; while (i < n && j < m) { if (A[i] === B[j]) { o += esc(A[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) o += '<del>' + esc(A[i++]) + '</del>'; else o += '<ins>' + esc(B[j++]) + '</ins>'; }
+  while (i < n) o += '<del>' + esc(A[i++]) + '</del>'; while (j < m) o += '<ins>' + esc(B[j++]) + '</ins>'; return o;
+}
+function pagerHTML() {
+  const per = +$('qPer').value, pages = Math.max(1, Math.ceil(filtered.length / per));
+  return `<button class="btn" data-p="0">«</button><button class="btn" data-p="${page - 1}">‹</button><span>página <b>${page + 1}</b> de ${pages} (${filtered.length} textos)</span><button class="btn" data-p="${page + 1}">›</button><button class="btn" data-p="${pages - 1}">»</button>
+    <span>ir para <input type="number" min="1" max="${pages}" value="${page + 1}" style="width:70px" data-goto></span>`;
+}
+function drawList() {
+  const per = +$('qPer').value; const pages = Math.max(1, Math.ceil(filtered.length / per)); page = Math.min(Math.max(0, page), pages - 1);
+  $('list').innerHTML = filtered.slice(page * per, page * per + per).map(cardHTML).join('') || '<p class="hint">Nenhum texto com esses filtros.</p>';
+  $('pagerTop').innerHTML = $('pagerBot').innerHTML = pagerHTML();
+}
+function refreshCard(u) { const el = document.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`); u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(u); el.replaceWith(tmp.firstElementChild); } stats(); }
+
+document.addEventListener('click', ev => {
+  const p = ev.target.closest('[data-p]'); if (p) { page = +p.dataset.p; drawList(); window.scrollTo(0, 0); return; }
+  const b = ev.target.closest('[data-a]'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'jump') { const e = byId.get(b.closest('.conv').dataset.id); closeModal(); jumpTo(e); return; }
+  const card = b.closest('.card'); const u = card && byU.get(card.dataset.id); if (!u) return; const e = u.e;
+  if (a === 'ok' || a === 'ign' || a === 'pend') { uSet(u, a); refreshCard(u); }
+  else if (a === 'fix') { openEdit(card, e); }
+  else if (a === 'savefix') {
+    const ta = card.querySelector('[data-ta]'); let lines = ta.value.replace(/\r/g, '').split('\n');
+    if (e.k === 'choice' && lines.length !== e.pt.length) { alert('Uma escolha precisa manter ' + e.pt.length + ' opção(ões), uma por linha.'); return; }
+    while (lines.length > 1 && lines[lines.length - 1] === '' && e.k !== 'choice') lines.pop();
+    if (lines.join('\n') === e.pt.join('\n')) uSet(u, 'ok'); else uSaveFix(u, lines);
+    refreshCard(u);
+  }
+  else if (a === 'cancel') { card.querySelector('[data-edit]').classList.remove('open'); }
+  else if (a === 'restore') { const ta = card.querySelector('[data-ta]'); ta.value = e.pt.join('\n'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
+  else if (a === 'nota') { const r0 = S.st[e.id] || {}; const n = prompt('Nota para este texto (fica no arquivo exportado):', r0.nota || ''); if (n === null) return; for (const x of u.m) { const r = S.st[x.id] || { h: hash(x.pt.join('\n')), s: 'pend' }; r.nota = n.trim(); if (!r.nota) delete r.nota; S.st[x.id] = r; } save(); refreshCard(u); }
+  else if (a === 'conv') openConv(b.dataset.eid ? byId.get(b.dataset.eid) : e);
+});
+document.addEventListener('change', ev => { if (ev.target.matches('[data-goto]')) { page = (+ev.target.value || 1) - 1; drawList(); window.scrollTo(0, 0); } });
+function openEdit(card, e) {
+  const box = card.querySelector('[data-edit]'); box.innerHTML = editHTML(e); box.classList.add('open');
+  const ta = box.querySelector('[data-ta]'); const upd = () => {
+    const lines = ta.value.replace(/\r/g, '').split('\n'); const lim = e.k === 'msg' ? limitFor(e) : 0;
+    box.querySelector('[data-prev]').innerHTML = lines.map(l => `<span class="ln${lim && ctx && lineWidth(l) > lim ? ' wide' : ''}" title="${lim && ctx ? Math.round(lineWidth(l)) + ' / ' + lim + ' px' : ''}">${render(l) || '&nbsp;'}</span>`).join('');
+    box.querySelector('[data-fl]').innerHTML = runChecks(e, lines).map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('') || '<span class="small">sem alertas</span>';
+  };
+  ta.addEventListener('input', upd); upd(); ta.focus();
+}
+function jumpTo(e) {
+  const u = entToU.get(e.id);
+  $('qText').value = ''; $('qFlag').value = ''; $('qStatus').value = ''; $('qKind').value = ''; $('qFile').value = e.f; applyFilter();
+  const i = filtered.indexOf(u); page = Math.floor(Math.max(0, i) / +$('qPer').value); drawList();
+  const el = document.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`); if (el) { el.classList.add('cur'); el.scrollIntoView({ block: 'center' }); }
+}
+
+// ---------------- Conversa ----------------
+function openConv(cur) {
+  const list = E.filter(x => x.grp === cur.grp).sort((a, b) => a.ord - b.ord);
+  $('mTitle').textContent = 'Conversa — ' + where(cur).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
+  $('mBody').innerHTML = list.map(e => { const ed = editOf(e); return `<div class="conv${e === cur ? ' cur' : ''}" data-id="${esc(e.id)}">
+    <div class="who">${esc(KIND[e.k] || e.k)}${e.ctx.face ? ' · rosto: ' + esc(e.ctx.face) : ''}${e.ctx.field ? ' · ' + esc(e.ctx.field) : ''} · ${status(e)} <a class="lk" data-a="jump">ir para este texto</a></div>
+    <div class="txt">${(ed || e.pt).map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('')}</div>
+    <div class="txt en">${e.en ? e.en.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('') : '<span class="small">—</span>'}</div></div>`; }).join('');
+  $('modal').classList.add('open'); const c = $('mBody').querySelector('.conv.cur'); if (c) c.scrollIntoView({ block: 'center' });
+}
+const closeModal = () => $('modal').classList.remove('open');
+$('mClose').onclick = closeModal; $('modal').onclick = ev => { if (ev.target.id === 'modal') closeModal(); };
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeModal(); });
+
+// ---------------- Termos ----------------
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+function termsOf(lines) { const out = []; const t = lines.join(' '); const re = /\\c\[([1-9]\d*)\]([\s\S]*?)(?=\\c\[\d+\]|$)/gi; let m; while ((m = re.exec(t))) { const v = visible(m[2]).trim().replace(/[.,!?;:]+$/, ''); if (v) out.push(v); } return out; }
+function drawTerms() {
+  const only = $('tOnlyVar').checked;
+  const enMap = new Map(), ptMap = new Map();
+  for (const u of U) { const e = u.e;
+    const pt = termsOf(e.pt);
+    for (const t of pt) { const k = norm(t).replace(/s$/, ''); if (!k) continue; if (!ptMap.has(k)) ptMap.set(k, new Map()); const m = ptMap.get(k); m.set(t, (m.get(t) || 0) + 1); }
+    if (e.en) { const en = termsOf(e.en); if (en.length === pt.length) en.forEach((t, i) => { const k = t.toLowerCase(); if (!enMap.has(k)) enMap.set(k, { en: t, pt: new Map() }); const m = enMap.get(k).pt; m.set(pt[i], (m.get(pt[i]) || 0) + 1); }); }
+  }
+  const lk = t => `<a class="lk" data-term="${esc(t)}">${esc(t)}</a>`;
+  const enRows = [...enMap.values()].filter(x => !only || x.pt.size > 1).sort((a, b) => b.pt.size - a.pt.size || a.en.localeCompare(b.en));
+  $('termsEn').innerHTML = `<table class="lst"><tr><th>Inglês</th><th>Traduções encontradas (nº de textos)</th></tr>${enRows.map(x => `<tr><td>${lk(x.en)}</td><td>${[...x.pt].sort((a, b) => b[1] - a[1]).map(([t, n]) => lk(t) + ' <span class="small">(' + n + ')</span>').join(' · ')}</td></tr>`).join('')}</table>`;
+  const ptRows = [...ptMap.values()].filter(m => !only || m.size > 1).sort((a, b) => b.size - a.size);
+  $('termsPt').innerHTML = `<table class="lst"><tr><th>Formas encontradas (nº de textos)</th></tr>${ptRows.map(m => `<tr><td>${[...m].sort((a, b) => b[1] - a[1]).map(([t, n]) => lk(t) + ' <span class="small">(' + n + ')</span>').join(' · ')}</td></tr>`).join('')}</table>`;
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('[data-term]'); if (t) { showTab('textos'); $('qText').value = t.dataset.term; $('qRegex').checked = false; $('qCase').checked = true; $('qEn').checked = true; $('qRaw').checked = false; $('qFlag').value = ''; $('qStatus').value = ''; $('qKind').value = ''; $('qFile').value = ''; applyFilter(); return; }
+  const w = ev.target.closest('[data-word]'); if (w) { showTab('textos'); $('qText').value = '(?<![\\wÀ-ÿ])' + w.dataset.word + '(?![\\wÀ-ÿ])'; $('qRegex').checked = true; $('qCase').checked = false; $('qEn').checked = false; $('qFlag').value = ''; $('qStatus').value = ''; $('qKind').value = ''; $('qFile').value = ''; applyFilter(); }
+});
+function drawWords() {
+  const rows = [...typoSet].sort((a, b) => a[0].localeCompare(b[0]));
+  $('words').innerHTML = `<p class="small">${rows.length} palavras.</p><table class="lst"><tr><th>Palavra</th><th>Vezes</th><th>Parecida com</th><th>Vezes</th></tr>${rows.map(([w, c]) => `<tr><td><a class="lk" data-word="${esc(w)}">${esc(w)}</a></td><td>${wordFreq.get(w)}</td><td><a class="lk" data-word="${esc(c)}">${esc(c)}</a></td><td>${wordFreq.get(c)}</td></tr>`).join('')}</table>`;
+}
+
+// ---------------- Regras / ajustes ----------------
+function drawCfg() {
+  $('cfgChecks').innerHTML = CHECKS.map(c => `<div class="chk"><input type="checkbox" data-chk="${c[0]}" ${S.cfg.off[c[0]] ? '' : 'checked'}><span><b>${esc(c[1])}</b> <span class="small">— ${esc(c[2])}</span></span></div>`).join('');
+  $('cBox').value = S.cfg.box; $('cPad').value = S.cfg.pad; $('cFace').value = S.cfg.face; $('cGloss').value = S.cfg.gloss; $('cRules').value = S.cfg.rules;
+  $('dataInfo').textContent = `Textos extraídos em ${new Date(D.geradoEm).toLocaleString('pt-BR')} de ${D.www}. ${D.temIngles ? 'Original em inglês disponível.' : 'Sem original em inglês.'}`;
+}
+$('bApplyCfg').onclick = () => {
+  document.querySelectorAll('[data-chk]').forEach(c => { if (c.checked) delete S.cfg.off[c.dataset.chk]; else S.cfg.off[c.dataset.chk] = 1; });
+  S.cfg.box = +$('cBox').value || 1280; S.cfg.pad = +$('cPad').value || 0; S.cfg.face = +$('cFace').value || 0; S.cfg.gloss = $('cGloss').value; S.cfg.rules = $('cRules').value;
+  save(); computeAll(); applyFilter(true); $('cfgMsg').textContent = 'Ajustes aplicados.';
+};
+$('bReset').onclick = () => { if (confirm('Apagar TODO o progresso salvo neste navegador? (o que você exportou em arquivo não é afetado)')) { S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) }; save(); computeAll(); drawCfg(); applyFilter(); } };
+
+// ---------------- Exportar / importar ----------------
+function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+$('bExport').onclick = () => {
+  const correcoes = E.filter(e => status(e) === 'fix' && editOf(e)).map(e => ({ id: e.id, f: e.f, k: e.k, lp: e.lp, i: e.i, n: e.n, fp: e.fp, original: e.pt, novo: editOf(e), nota: (S.st[e.id] || {}).nota || '' }));
+  const d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
+  download('revisao-progresso_' + stamp + '.json', JSON.stringify({ versao: 1, exportadoEm: d.toISOString(), cfg: S.cfg, st: S.st, correcoes }, null, 1), 'application/json');
+};
+$('fImport').onchange = async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d.st) throw new Error('arquivo sem progresso');
+    const n = Object.keys(d.st).length; if (!confirm(`Importar ${n} marcações de ${f.name}?\nOK = juntar com o que já está aqui (o arquivo vence em caso de conflito).`)) return;
+    Object.assign(S.st, d.st); if (d.cfg) S.cfg = Object.assign({}, DEF_CFG, d.cfg); save(); computeAll(); drawCfg(); applyFilter(true);
+  } catch (err) { alert('Não consegui importar: ' + err.message); }
+  ev.target.value = '';
+};
+$('bTxt').onclick = () => {
+  const out = filtered.map(u => { const e = u.e; const ed = editOf(e); return `[${e.id}]${u.m.length > 1 ? ' (×' + u.m.length + ')' : ''} ${where(e).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"')}\n${u.fl.length ? 'Alertas: ' + u.fl.map(f => CHECK_NAME[f[0]] + (f[1] ? ' (' + f[1] + ')' : '')).join('; ') + '\n' : ''}PT: ${(ed || e.pt).join('\n    ')}\n${e.en ? 'EN: ' + e.en.join('\n    ') + '\n' : ''}`; }).join('\n');
+  download('textos-filtrados.txt', '\ufeff' + out, 'text/plain;charset=utf-8');
+};
+$('bPageOk').onclick = () => { const per = +$('qPer').value; const pg = filtered.slice(page * per, page * per + per).filter(u => uStatus(u) === 'pend'); if (!pg.length) return; if (!confirm(`Marcar ${pg.length} texto(s) pendente(s) desta página como OK?`)) return; pg.forEach(u => uSet(u, 'ok')); applyFilter(true); };
+$('bClear').onclick = () => { ['qText'].forEach(i => $(i).value = ''); ['qFlag', 'qStatus', 'qKind', 'qFile'].forEach(i => $(i).value = ''); ['qRegex', 'qCase', 'qEn', 'qRaw'].forEach(i => $(i).checked = false); applyFilter(); };
+
+// ---------------- Abas ----------------
+function showTab(t) { document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t)); document.querySelectorAll('section.tab').forEach(s => s.hidden = s.id !== 't-' + t); $('side').style.display = t === 'textos' ? '' : 'none'; if (t === 'termos') drawTerms(); if (t === 'palavras') drawWords(); if (t === 'regras') drawCfg(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => showTab(b.dataset.tab));
+let ft; ['qText'].forEach(i => $(i).addEventListener('input', () => { clearTimeout(ft); ft = setTimeout(() => applyFilter(), 250); }));
+['qRegex', 'qCase', 'qEn', 'qRaw', 'qFlag', 'qStatus', 'qKind', 'qFile'].forEach(i => $(i).addEventListener('change', () => applyFilter()));
+$('qPer').addEventListener('change', () => { page = 0; drawList(); });
+$('qGroup').addEventListener('change', () => { buildUnits(); computeAll(); applyFilter(); });
+$('tOnlyVar').addEventListener('change', drawTerms);
+
+// ---------------- Início ----------------
+(async function init() {
+  $('list').innerHTML = '<p class="hint">Carregando fonte e analisando textos…</p>';
+  try { const ff = new FontFace('GameFontRev', 'url(data:font/ttf;base64,__FONTE_BASE64__)'); await ff.load(); document.fonts.add(ff); const c = document.createElement('canvas').getContext('2d'); c.font = '28px GameFontRev'; ctx = c; } catch (err) { ctx = null; S.cfg.off.larga = 1; }
+  buildUnits(); buildTypos(); computeAll(); fillSelects();
+  $('qFlag').value = '*'; $('qStatus').value = 'pend';
+  $('sideInfo').textContent = `${E.length} textos extraídos (${new Set(E.map(e => e.pt)).size} diferentes). ${E.filter(e => e.en).length} com inglês emparelhado. Com "agrupar" ligado, textos idênticos aparecem uma vez só e a marcação vale para todas as cópias.`;
+  applyFilter();
+})();
+</script>
+</body>
+</html>

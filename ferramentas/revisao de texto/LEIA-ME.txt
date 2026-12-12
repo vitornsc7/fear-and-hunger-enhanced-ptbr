@@ -1,0 +1,91 @@
+REVISÃO DE TEXTO — Fear & Hunger PTBR
+======================================
+
+Ferramenta para você revisar a gramática e a coesão de todos os textos do jogo e decidir
+o que corrigir. Ela NÃO corrige nada sozinha: só reúne os textos, aponta lugares suspeitos e
+grava no jogo apenas o que você aprovar.
+
+Precisa do Node.js instalado (https://nodejs.org).
+
+
+PASSO A PASSO
+-------------
+1. Dê dois cliques em  gerar-revisao.bat
+   Ele lê os textos do jogo instalado e abre a página  revisao.html  no navegador
+   (Chrome ou Edge). A página demora uns segundos para abrir: são 88 mil textos.
+
+2. Revise na página. Para cada texto:  OK  /  Corrigir  /  Ignorar.
+   O progresso fica salvo no navegador, mas use "Exportar progresso" com frequência:
+   ele baixa um arquivo  revisao-progresso_DATA.json  para a pasta Downloads.
+
+3. Para levar as correções para o jogo: arraste o arquivo exportado para cima de
+   aplicar-correcoes.bat  (ou só dê dois cliques: ele pega o export mais recente da
+   pasta Downloads). Ele mostra antes/depois de cada texto e pergunta se pode gravar.
+   Grava no jogo instalado E no pacote (www/data), com backup na pasta  backups\.
+
+4. Rode o  gerar-revisao.bat  de novo para atualizar a página. O que você já tinha
+   marcado continua marcado; as correções aplicadas aparecem como OK.
+
+
+O QUE A PÁGINA TEM
+------------------
+* Textos: todos os diálogos, escolhas, nomes e descrições (itens, habilidades, armas,
+  armaduras, estados, inimigos, atores), termos do sistema e mudanças de nome.
+  - Português com a fonte do jogo e as cores dos destaques (\c[n]), e o original em
+    inglês ao lado.
+  - "Agrupar textos repetidos" (ligado): o jogo repete muitos textos (portas, pedras da
+    alma, Sim/Não...). Cada texto idêntico aparece uma vez só; marcar ou corrigir vale
+    para todas as cópias. São ~10 mil textos únicos.
+  - "Ver conversa": mostra o diálogo inteiro do evento em ordem, com o inglês ao lado,
+    para checar coesão (quem fala, tu/você, tempos verbais, referências).
+  - Filtros por alerta, status, tipo, mapa/arquivo e busca (aceita expressão regular,
+    pode buscar no inglês e no texto com códigos).
+  - "Baixar filtro (.txt)": exporta os textos filtrados para ler fora da página.
+
+* Alertas automáticos (só apontam; erram para os dois lados — você decide):
+  palavra em inglês, igual ao inglês, possível falta de acento, erros comuns
+  (derrepente, fazem 3 anos, para mim fazer...), espaço duplo, espaço antes de
+  pontuação, falta de espaço depois de pontuação, palavra repetida, minúscula depois de
+  ponto, começa com minúscula, sem pontuação final, reticências irregulares, aspas ou
+  parênteses sem par, cor (\c[n]) sem fechar, linha larga demais para a caixa (medida
+  com a fonte do jogo), mais de 4 linhas, mistura de tu/você, palavra suspeita de erro
+  de digitação, termos fora do seu glossário e regras próprias.
+  Na aba "Regras e ajustes" dá para ligar/desligar cada alerta, montar um glossário
+  (forma preferida = variantes) e criar regras próprias com expressões regulares.
+
+* Termos destacados: o mesmo termo em inglês traduzido de formas diferentes
+  (ex.: Bone shears → Tesoura óssea / Tesoura de osso / Tesoura ossuda) e o mesmo termo
+  em português escrito de jeitos diferentes. Bom para padronizar nomes.
+
+* Palavras suspeitas: palavras raras quase iguais a palavras comuns do jogo.
+
+
+CORRIGINDO
+----------
+* Edite o texto COM os códigos (\c[2], \N[1], \| ...). Cada linha do campo é uma linha
+  da caixa de mensagem. A pré-visualização e os alertas são refeitos enquanto você digita,
+  e o corretor ortográfico do navegador sublinha palavras desconhecidas.
+* Mensagens: pode tirar ou acrescentar linhas (a caixa mostra 4 por vez; o resto vira
+  uma segunda página da mesma mensagem).
+* Escolhas: mantenha o mesmo número de opções. O rótulo interno "Quando ..." é
+  atualizado junto.
+* Se o texto do jogo mudar depois que você marcou (por outra correção, por exemplo),
+  ele aparece como "o texto mudou desde a sua revisão", e o aplicar-correcoes pula esse
+  texto em vez de sobrescrever.
+
+
+ARQUIVOS
+--------
+gerar-revisao.bat     extrai os textos e abre a página
+aplicar-correcoes.bat aplica um export no jogo e no pacote (pede confirmação)
+extrair.js            o extrator  (node extrair.js [pasta www] [pasta data em inglês])
+modelo.html           o modelo da página (o revisao.html é gerado a partir dele)
+aplicar.js            o aplicador (node aplicar.js export.json [--so-jogo|--so-pacote]
+                      [--simular] [--sim] [--pasta=<pasta data>])
+revisao.html          a página gerada (pode apagar; o gerar-revisao.bat recria)
+backups\              cópias dos arquivos antes de cada aplicação + relatório
+
+O inglês vem de  PATCHES\_BACKUP original (antes do PTBR+Widescreen)\www\data.
+Textos de menus dentro de plugins (js/plugins.js) e textos em imagens não entram aqui.
+O progresso salvo no navegador fica ligado a este arquivo revisao.html neste caminho:
+se mover a pasta, importe o último export pelo botão "Importar".
