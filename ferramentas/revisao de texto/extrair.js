@@ -5,8 +5,10 @@ const fs = require('fs'), path = require('path');
 
 const HERE = __dirname;
 const WWW = path.resolve(process.argv[2] || path.join(HERE, '../../../../www'));
-const EN_DEFAULT = path.join(HERE, '../../../_BACKUP original (antes do PTBR+Widescreen)/www/data');
-const EN = process.argv[3] ? path.resolve(process.argv[3]) : (fs.existsSync(EN_DEFAULT) ? EN_DEFAULT : null);
+
+const EN_DIRS = ['../../../', '../../'].map(r => path.join(HERE, r, '_BACKUP original (antes do PTBR+Widescreen)/www/data'));
+const EN_DEFAULT = EN_DIRS.find(d => fs.existsSync(d));
+const EN = process.argv[3] ? path.resolve(process.argv[3]) : (EN_DEFAULT || null);
 const DATA = path.join(WWW, 'data');
 if (!fs.existsSync(DATA)) { console.error('Pasta de dados não encontrada: ' + DATA); process.exit(1); }
 
@@ -17,8 +19,6 @@ const entries = [];
 let seq = 0;
 function add(e) { e.ord = seq++; entries.push(e); }
 
-// ---------- Listas de comandos de evento ----------
-// Blocos: 101+401* (mensagem), 105+405* (rolagem), 102 (escolhas), 320/324/325 (nome/apelido/perfil)
 function blocks(list) {
   const out = [];
   if (!Array.isArray(list)) return out;
@@ -72,7 +72,6 @@ const enOf = f => { if (!EN) return null; if (!(f in enCache)) enCache[f] = load
 
 const mapInfos = load.cache['MapInfos.json'] || [];
 
-// Mapas
 for (const f of files.filter(f => /^Map\d+\.json$/.test(f)).sort()) {
   const m = load.cache[f]; if (!m) continue;
   const id = parseInt(f.slice(3)); const info = mapInfos[id];
@@ -84,12 +83,10 @@ for (const f of files.filter(f => /^Map\d+\.json$/.test(f)).sort()) {
     ev.pages.forEach((pg, pi) => addList(f, ['events', ei, 'pages', pi, 'list'], { map: mapName, ev: ev.id, evName: ev.name, page: pi + 1, x: ev.x, y: ev.y }, en));
   });
 }
-// Eventos comuns
 {
   const f = 'CommonEvents.json', ce = load.cache[f] || [], en = enOf(f);
   ce.forEach((c, ci) => { if (c) addList(f, [ci, 'list'], { map: 'Evento comum', ev: c.id, evName: c.name }, en); });
 }
-// Tropas (eventos de batalha)
 {
   const f = 'Troops.json', tr = load.cache[f] || [], en = enOf(f);
   tr.forEach((t, ti) => { if (t) t.pages.forEach((pg, pi) => addList(f, [ti, 'pages', pi, 'list'], { map: 'Tropa (batalha)', ev: t.id, evName: t.name, page: pi + 1 }, en)); });
@@ -118,7 +115,6 @@ for (const [f, fields] of Object.entries(DB)) {
     }
   });
 }
-// Sistema
 {
   const f = 'System.json', s = load.cache[f], en = enOf(f);
   if (s) {
@@ -130,10 +126,8 @@ for (const [f, fields] of Object.entries(DB)) {
   }
 }
 
-// Nomes dos atores para pré-visualizar \N[n]
 const actors = (load.cache['Actors.json'] || []).map(a => (a ? a.name : ''));
 
-// deduplica os textos para o arquivo ficar menor
 const TX = [], txIdx = new Map();
 const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); if (!txIdx.has(k)) { txIdx.set(k, TX.length); TX.push(lines); } return txIdx.get(k); };
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
