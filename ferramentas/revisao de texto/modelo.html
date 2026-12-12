@@ -310,6 +310,7 @@ const CHECKS = [
   ['par', 'Aspas/parênteses sem par', 'Número ímpar de aspas, ou parênteses que não fecham.'],
   ['cor', 'Cor sem fechar', 'Um \\c[n] colorido que não volta ao \\c[0] até o fim do texto.'],
   ['larga', 'Linha larga demais', 'A linha passa da largura da caixa de mensagem (medida com a fonte do jogo).'],
+  ['linhasEn', 'Nº de linhas diferente do inglês', 'O texto traduzido tem uma quantidade de linhas diferente do original em inglês (linhas vazias no fim não contam).'],
   ['linhas', 'Linhas demais no balão', 'O balão passa do máximo de linhas (padrão 3, ajustável em Regras e ajustes).'],
   ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
   ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
@@ -354,6 +355,7 @@ function runChecks(e, lines) {
   { const q = (joined.match(/"/g) || []).length, o = (joined.match(/\(/g) || []).length, c = (joined.match(/\)/g) || []).length, lq = (joined.match(/“/g) || []).length, rq = (joined.match(/”/g) || []).length; if (q % 2 || o !== c || lq !== rq) add('par', [q % 2 ? 'aspas ' + q : '', o !== c ? '( ' + o + ' / ) ' + c : '', lq !== rq ? '“ ' + lq + ' / ” ' + rq : ''].filter(Boolean).join(' · ')); }
   { let col = 0; for (const m of lines.join(' ').matchAll(/\\c\[(\d+)\]/gi)) col = +m[1]; if (col !== 0) add('cor', 'termina em \\c[' + col + ']'); }
   if (e.k === 'msg' && ctx) { const lim = limitFor(e); const w = lines.map(lineWidth); const over = w.map((x, i) => x > lim ? i + 1 : 0).filter(Boolean); if (over.length) add('larga', 'linha ' + over.join(', ') + ' (' + Math.round(Math.max(...w)) + ' de ' + lim + ' px)'); }
+  if (e.en && (e.k === 'msg' || e.k === 'scroll' || e.k === 'db')) { const cnt = L => { let n = L.length; while (n > 0 && !L[n - 1].trim()) n--; return n; }; const a = cnt(lines), b = cnt(e.en); if (a !== b) add('linhasEn', a + ' linha(s) · inglês ' + b); }
   if (e.k === 'msg') { let n = lines.length; while (n > 0 && !lines[n - 1].trim()) n--; if (n > (S.cfg.maxLin || 3)) add('linhas', n + ' linhas (máx. ' + (S.cfg.maxLin || 3) + ')'); }
   if (/(?<![\wÀ-ÿ])(tu|te|teu|tua|teus|tuas|contigo)(?![\wÀ-ÿ-])/i.test(joined) && /(?<![\wÀ-ÿ])(você|vocês)(?![\wÀ-ÿ])/i.test(joined)) add('tuVoce', '');
   { const t = [...new Set(words.filter(w => typoSet.has(w.toLowerCase())))]; if (t.length) add('typo', t.map(w => w + ' ~ ' + typoSet.get(w.toLowerCase())).join(', ')); }
