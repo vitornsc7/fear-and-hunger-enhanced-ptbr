@@ -27,6 +27,11 @@ section.tab { flex:1; padding:12px 16px; min-width:0; }
 .pager { display:flex; gap:8px; align-items:center; margin:6px 0 12px; color:var(--mu); flex-wrap:wrap; }
 .card { background:var(--pn); border:1px solid var(--bd); border-left:4px solid var(--bd); border-radius:6px; margin-bottom:10px; padding:9px 12px; }
 .card.s-ok { border-left-color:var(--ok); } .card.s-fix { border-left-color:var(--fx); } .card.s-ign { border-left-color:var(--ig); opacity:.7; }
+.card.s-del { border-left-color:var(--er); } .card.s-del .txt { text-decoration:line-through; opacity:.6; }
+.cbox { background:var(--pn); border:1px solid var(--bd); border-radius:6px; padding:6px 8px; margin-bottom:8px; }
+.cbox.cur { outline:2px solid var(--ac); } .cbox.del .txt, .cbox.del textarea { text-decoration:line-through; opacity:.55; }
+.ccols { display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:start; }
+.warn { color:#ffcf80; font-size:12px; }
 .card.cur { outline:2px solid var(--ac); }
 .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--mu); margin-bottom:6px; }
 .badge { background:var(--pn2); border:1px solid var(--bd); border-radius:10px; padding:0 7px; font-size:11px; color:var(--tx); }
@@ -98,7 +103,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
     <label>Status</label>
     <select id="qStatus">
       <option value="">Todos</option><option value="pend">Pendente</option><option value="ok">OK</option>
-      <option value="fix">Corrigir</option><option value="ign">Ignorar</option><option value="chg">Texto mudou desde a revisão</option>
+      <option value="fix">Corrigir</option><option value="ign">Ignorar</option><option value="del">Excluir balão</option><option value="chg">Texto mudou desde a revisão</option>
     </select>
     <label>Tipo</label>
     <select id="qKind"></select>
@@ -144,6 +149,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
       <div style="flex:1"><label class="small">Largura da tela (px)</label><input type="number" id="cBox"></div>
       <div style="flex:1"><label class="small">Margens (px)</label><input type="number" id="cPad"></div>
       <div style="flex:1"><label class="small">Rosto (px)</label><input type="number" id="cFace"></div>
+      <div style="flex:1"><label class="small">Máx. de linhas por balão</label><input type="number" id="cMaxLin"></div>
     </div>
     <h3>Glossário (termos padronizados)</h3>
     <p class="hint">Uma linha por termo: <span class="code">forma preferida = variante 1, variante 2</span>. Textos com uma variante recebem o alerta "fora do glossário". Ex.: <span class="code">Alma menor = alma inferior, almas inferiores</span></p>
@@ -164,7 +170,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
       <li>Em cada texto você vê o português (com a fonte do jogo e as cores dos destaques) e o original em inglês ao lado.</li>
       <li>Decida: <b>OK</b> (está certo), <b>Corrigir</b> (abre um campo para editar) ou <b>Ignorar</b> (não é para mexer, ex.: falso alerta).</li>
       <li>Ao corrigir, edite o texto <i>com</i> os códigos (<span class="code">\c[2]</span>, <span class="code">\N[1]</span>…). Cada linha do campo é uma linha da caixa de mensagem. A pré-visualização e os alertas são refeitos enquanto você digita.</li>
-      <li><b>Ver conversa</b> mostra o diálogo inteiro daquele evento em sequência — útil para checar coesão (quem fala, tratamento tu/você, tempos verbais, referências).</li>
+      <li><b>Conversa / sequência</b> mostra o diálogo inteiro daquele evento, com a sequência em inglês ao lado (dá para ver quando o português tem balões a mais). Em <b>Editar sequência</b> você edita todos os balões de uma vez e pode marcar balões para <b>excluir</b> — por padrão vale para essa conversa e para as cópias idênticas dela em outros mapas.</li>
       <li>O progresso fica salvo neste navegador automaticamente, mas <b>exporte com frequência</b> (botão "Exportar progresso") — se o cache do navegador for limpo, o que não foi exportado se perde.</li>
       <li>Para levar as correções para o jogo: arraste o arquivo exportado para <b>aplicar-correcoes.bat</b>. Ele mostra o que vai mudar, pede confirmação, faz backup e grava no jogo e no pacote.</li>
       <li>Depois de aplicar, rode <b>gerar-revisao.bat</b> de novo para atualizar esta página. As correções aplicadas aparecem como OK.</li>
@@ -177,7 +183,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
     </ul>
     <h3>Limitações</h3>
     <ul>
-      <li>Não dá para mudar o número de opções de uma escolha, nem criar caixas de mensagem novas. Linhas a mais numa mensagem são adicionadas na mesma caixa (a caixa mostra 4 linhas por vez).</li>
+      <li>Não dá para mudar o número de opções de uma escolha, nem criar balões novos. Dá para <b>excluir balões</b> (em "Conversa / sequência" → "Editar sequência") e redistribuir o texto entre os que ficam.</li>
       <li>O inglês é emparelhado pela posição no evento; se a tradução mudou a estrutura de um evento, o inglês pode não corresponder (aparece aviso).</li>
       <li>Textos dentro de plugins (menus em <span class="code">js/plugins.js</span>) e em imagens não estão aqui.</li>
     </ul>
@@ -192,12 +198,18 @@ const E = D.entries;
 for (const e of E) { e.pt = D.TX[e.pt]; e.en = e.en == null ? null : D.TX[e.en]; }
 const byId = new Map(E.map(e => [e.id, e]));
 const grpCount = new Map(); for (const e of E) grpCount.set(e.grp, (grpCount.get(e.grp) || 0) + 1);
+// Conversas: entradas de cada lista de comandos, em ordem; e cópias idênticas da mesma conversa.
+const convOf = new Map(); for (const e of E) if (e.lp) { if (!convOf.has(e.grp)) convOf.set(e.grp, []); convOf.get(e.grp).push(e); }
+const convKey = new Map(), convByKey = new Map();
+for (const [g, l] of convOf) { const k = l.map(e => e.k + '\u0002' + e.pt.join('\n')).join('\u0003'); convKey.set(g, k); if (!convByKey.has(k)) convByKey.set(k, []); convByKey.get(k).push(g); }
+const convCopies = g => (convByKey.get(convKey.get(g)) || [g]).map(x => convOf.get(x));
+function nbSig(e) { const l = convOf.get(e.grp); if (!l) return ''; const i = l.indexOf(e); const t = x => x ? x.pt.join('\n') : '-'; return hash(t(l[i - 1]) + '\u0004' + t(l[i + 1])); }
 // Unidades de revisão: textos idênticos (mesmo tipo, português, inglês e rosto) viram um grupo só.
 let U = [], byU = new Map(), entToU = new Map();
 function buildUnits() {
   const grp = document.getElementById('qGroup').checked; const m = new Map(); U = [];
   for (const e of E) {
-    const k = grp ? e.k + '\u0001' + e.pt.join('\n') + '\u0001' + (e.en ? e.en.join('\n') : '') + '\u0001' + (e.ctx.hasFace ? 1 : 0) : e.id;
+    const k = grp ? e.k + '\u0001' + e.pt.join('\n') + '\u0001' + (e.en ? e.en.join('\n') : '') + '\u0001' + (e.ctx.hasFace ? 1 : 0) + '\u0001' + status(e) + '\u0001' + (editOf(e) || []).join('\n') : e.id;
     let u = m.get(k); if (!u) { u = { id: e.id, e, m: [], fl: [] }; m.set(k, u); U.push(u); } u.m.push(e);
   }
   byU = new Map(U.map(u => [u.id, u])); entToU = new Map(); for (const u of U) for (const e of u.m) entToU.set(e.id, u);
@@ -209,12 +221,28 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 
 // ---------------- Estado ----------------
-const DEF_CFG = { off: { espBorda: 1 }, box: 1280, pad: 48, face: 168, gloss: '', rules: '' };
+const DEF_CFG = { off: { espBorda: 1 }, box: 1280, pad: 48, face: 168, maxLin: 3, gloss: '', rules: '' };
 let S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) };
 try { const s = JSON.parse(localStorage.getItem(LS)); if (s) { S.st = s.st || {}; S.cfg = Object.assign({}, DEF_CFG, s.cfg || {}); } } catch (e) {}
 let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar no navegador: ' + e.message + '\nExporte o progresso agora.'); } }, 200); };
 
-// status efetivo: pend | ok | fix | ign | chg
+// Reencaixa marcações quando as posições mudaram (ex.: depois de aplicar correções que tiraram/puseram linhas ou balões).
+function reconcile() {
+  const grpOf = id => id.slice(0, id.lastIndexOf(':'));
+  const valid = {}, orphans = [];
+  for (const [id, r] of Object.entries(S.st)) {
+    const e = byId.get(id); const h = e && hash(e.pt.join('\n'));
+    if (e && r.s === 'del') { if (r.h === h && r.nb === nbSig(e)) valid[id] = r; continue; } // exclusão: só vale no lugar exato
+    if (e && (r.h === h || (r.t && r.t.join('\n') === e.pt.join('\n')))) valid[id] = r; else orphans.push([id, r]);
+  }
+  const idx = new Map();
+  for (const [id, r] of orphans) { const g = grpOf(id); for (const hh of [r.h, r.t ? hash(r.t.join('\n')) : null]) if (hh) { const k = g + '|' + hh; if (!idx.has(k)) idx.set(k, []); idx.get(k).push([id, r]); } }
+  const used = new Set(); let moved = 0;
+  for (const e of E) { if (valid[e.id]) continue; const c = (idx.get(e.grp + '|' + hash(e.pt.join('\n'))) || []).find(([id]) => !used.has(id)); if (c) { used.add(c[0]); valid[e.id] = c[1]; moved++; } }
+  for (const [id, r] of orphans) if (!used.has(id) && !valid[id] && byId.has(id)) valid[id] = r;
+  const changed = Object.keys(valid).length !== Object.keys(S.st).length || moved; S.st = valid; if (changed) save();
+}
+// status efetivo: pend | ok | fix | ign | chg | del
 function status(e) {
   const r = S.st[e.id]; if (!r) return 'pend';
   const h = hash(e.pt.join('\n'));
@@ -225,6 +253,7 @@ function status(e) {
 function setStatus(e, s) {
   const r = S.st[e.id] || {}; r.h = hash(e.pt.join('\n')); r.s = s;
   if (s !== 'fix') { delete r.t; }
+  if (s === 'del') r.nb = nbSig(e); else delete r.nb;
   S.st[e.id] = r; if (s === 'pend' && !r.nota) delete S.st[e.id]; save();
 }
 function editOf(e) { const r = S.st[e.id]; return r && r.t && status(e) === 'fix' ? r.t : null; }
@@ -281,7 +310,7 @@ const CHECKS = [
   ['par', 'Aspas/parênteses sem par', 'Número ímpar de aspas, ou parênteses que não fecham.'],
   ['cor', 'Cor sem fechar', 'Um \\c[n] colorido que não volta ao \\c[0] até o fim do texto.'],
   ['larga', 'Linha larga demais', 'A linha passa da largura da caixa de mensagem (medida com a fonte do jogo).'],
-  ['linhas', 'Mais de 4 linhas', 'A caixa mostra 4 linhas por vez; o resto vai para uma segunda página.'],
+  ['linhas', 'Linhas demais no balão', 'O balão passa do máximo de linhas (padrão 3, ajustável em Regras e ajustes).'],
   ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
   ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
   ['glossario', 'Fora do glossário', 'Usa uma variante que você marcou no glossário.'],
@@ -289,7 +318,7 @@ const CHECKS = [
   ['semEn', 'Sem original em inglês', 'Não foi possível emparelhar com o inglês (informativo).'],
 ];
 const CHECK_NAME = Object.fromEntries(CHECKS.map(c => [c[0], c[1]]));
-const INFO_CHECKS = new Set(['semEn', 'linhas']);
+const INFO_CHECKS = new Set(['semEn']);
 const WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
 let typoSet = new Map(), glossRules = [], ownRules = [];
 
@@ -325,7 +354,7 @@ function runChecks(e, lines) {
   { const q = (joined.match(/"/g) || []).length, o = (joined.match(/\(/g) || []).length, c = (joined.match(/\)/g) || []).length, lq = (joined.match(/“/g) || []).length, rq = (joined.match(/”/g) || []).length; if (q % 2 || o !== c || lq !== rq) add('par', [q % 2 ? 'aspas ' + q : '', o !== c ? '( ' + o + ' / ) ' + c : '', lq !== rq ? '“ ' + lq + ' / ” ' + rq : ''].filter(Boolean).join(' · ')); }
   { let col = 0; for (const m of lines.join(' ').matchAll(/\\c\[(\d+)\]/gi)) col = +m[1]; if (col !== 0) add('cor', 'termina em \\c[' + col + ']'); }
   if (e.k === 'msg' && ctx) { const lim = limitFor(e); const w = lines.map(lineWidth); const over = w.map((x, i) => x > lim ? i + 1 : 0).filter(Boolean); if (over.length) add('larga', 'linha ' + over.join(', ') + ' (' + Math.round(Math.max(...w)) + ' de ' + lim + ' px)'); }
-  if (e.k === 'msg' && lines.length > 4) add('linhas', lines.length + ' linhas');
+  if (e.k === 'msg') { let n = lines.length; while (n > 0 && !lines[n - 1].trim()) n--; if (n > (S.cfg.maxLin || 3)) add('linhas', n + ' linhas (máx. ' + (S.cfg.maxLin || 3) + ')'); }
   if (/(?<![\wÀ-ÿ])(tu|te|teu|tua|teus|tuas|contigo)(?![\wÀ-ÿ-])/i.test(joined) && /(?<![\wÀ-ÿ])(você|vocês)(?![\wÀ-ÿ])/i.test(joined)) add('tuVoce', '');
   { const t = [...new Set(words.filter(w => typoSet.has(w.toLowerCase())))]; if (t.length) add('typo', t.map(w => w + ' ~ ' + typoSet.get(w.toLowerCase())).join(', ')); }
   for (const [re, v, pref] of glossRules) if (re.test(joined)) add('glossario', v + ' → ' + pref);
@@ -380,8 +409,8 @@ function applyFilter(keepPage) {
   if (!keepPage) page = 0; drawList(); stats();
 }
 function stats() {
-  const c = { pend: 0, ok: 0, fix: 0, ign: 0, chg: 0 }; for (const u of U) c[uStatus(u)]++;
-  $('stats').innerHTML = `<b>${U.length}</b> textos${U.length !== E.length ? ' únicos' : ''} · <b>${c.ok}</b> OK · <b>${c.fix}</b> corrigir · <b>${c.ign}</b> ignorar · <b>${c.pend}</b> pendentes` + (c.chg ? ` · <b>${c.chg}</b> mudaram` : '') + ` · filtro: <b>${filtered.length}</b>`;
+  const c = { pend: 0, ok: 0, fix: 0, ign: 0, chg: 0, del: 0 }; for (const u of U) c[uStatus(u)]++;
+  $('stats').innerHTML = `<b>${U.length}</b> textos${U.length !== E.length ? ' únicos' : ''} · <b>${c.ok}</b> OK · <b>${c.fix}</b> corrigir · <b>${c.ign}</b> ignorar · <b>${c.pend}</b> pendentes` + (c.del ? ` · <b>${c.del}</b> balões a excluir` : '') + (c.chg ? ` · <b>${c.chg}</b> mudaram` : '') + ` · filtro: <b>${filtered.length}</b>`;
 }
 function where(e) {
   const c = e.ctx; const parts = [];
@@ -393,7 +422,7 @@ function where(e) {
 function placesHTML(u) {
   if (u.m.length < 2) return '';
   const files = new Map(); for (const x of u.m) files.set(x.f, (files.get(x.f) || 0) + 1);
-  const rows = u.m.slice(0, 200).map(x => `<div class="small">• ${where(x)} ${grpCount.get(x.grp) > 1 ? `<a class="lk" data-a="conv" data-eid="${esc(x.id)}">ver conversa</a>` : ''}</div>`).join('');
+  const rows = u.m.slice(0, 200).map(x => `<div class="small">• ${where(x)} ${x.lp ? `<a class="lk" data-a="conv" data-eid="${esc(x.id)}">ver conversa</a>` : ''}</div>`).join('');
   return `<details style="margin-top:6px"><summary class="small" style="cursor:pointer">Este texto aparece em <b>${u.m.length}</b> lugares (${files.size} arquivo(s)) — a marcação e a correção valem para todos</summary>${rows}${u.m.length > 200 ? '<div class="small">… e mais ' + (u.m.length - 200) + '</div>' : ''}</details>`;
 }
 function cardHTML(u) {
@@ -403,7 +432,7 @@ function cardHTML(u) {
   const flags = u.fl.map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}" title="${esc(CHECKS.find(c => c[0] === f[0])[2])}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('');
   const r = S.st[e.id] || {};
   return `<div class="card s-${s}" data-id="${esc(u.id)}">
-    <div class="meta"><span class="badge">${esc(KIND[e.k] || e.k)}</span>${u.m.length > 1 ? `<span class="badge" style="border-color:var(--ac)">×${u.m.length}</span>` : ''}${e.ctx.face ? `<span class="badge" title="imagem do rosto (indica quem fala)">rosto: ${esc(e.ctx.face)}</span>` : ''}<span>${where(e)}</span>${s === 'chg' ? '<span class="flag">o texto mudou desde a sua revisão</span>' : ''}${flags}</div>
+    <div class="meta"><span class="badge">${esc(KIND[e.k] || e.k)}</span>${u.m.length > 1 ? `<span class="badge" style="border-color:var(--ac)">×${u.m.length}</span>` : ''}${e.ctx.face ? `<span class="badge" title="imagem do rosto (indica quem fala)">rosto: ${esc(e.ctx.face)}</span>` : ''}<span>${where(e)}</span>${s === 'chg' ? '<span class="flag">o texto mudou desde a sua revisão</span>' : ''}${s === 'del' ? '<span class="flag">balão marcado para EXCLUIR</span>' : ''}${flags}</div>
     <div class="cols${D.temIngles ? '' : ' noen'}">
       <div><div class="lbl"><span>Português${ed ? ' (com sua correção)' : ''}</span></div><div class="txt">${ptH}</div></div>
       ${D.temIngles ? `<div><div class="lbl"><span>Inglês original</span></div><div class="txt en">${enH || '<span class="small">— não emparelhado —</span>'}</div></div>` : ''}
@@ -417,7 +446,7 @@ function cardHTML(u) {
       <button class="btn ig${s === 'ign' ? ' sel' : ''}" data-a="ign">Ignorar</button>
       <button class="btn" data-a="pend">Desmarcar</button>
       <span class="spacer"></span>
-      ${grpCount.get(e.grp) > 1 ? '<button class="btn" data-a="conv">Ver conversa</button>' : ''}
+      ${e.lp ? '<button class="btn" data-a="conv" title="Mostra o diálogo inteiro do evento e permite editar a sequência de balões">Conversa / sequência</button>' : ''}
       <button class="btn" data-a="nota">Nota</button>
       <span class="small code" title="identificador interno">${esc(e.id)}</span>
     </div>
@@ -489,15 +518,84 @@ function jumpTo(e) {
   const el = document.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`); if (el) { el.classList.add('cur'); el.scrollIntoView({ block: 'center' }); }
 }
 
-// ---------------- Conversa ----------------
-function openConv(cur) {
-  const list = E.filter(x => x.grp === cur.grp).sort((a, b) => a.ord - b.ord);
+// ---------------- Conversa / sequência ----------------
+const ST_NAME = { pend: 'pendente', ok: 'OK', fix: 'corrigir', ign: 'ignorar', chg: 'mudou', del: 'EXCLUIR' };
+let convCur = null, convEdit = false;
+function boxLines(lines) { return lines.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join(''); }
+function openConv(cur, edit) {
+  convCur = cur; convEdit = !!edit;
+  const list = convOf.get(cur.grp) || [cur];
+  const copies = convCopies(cur.grp).length;
+  const en = (D.enConv && D.enConv[cur.grp]) || [];
+  const nPt = list.filter(e => e.k === 'msg').length, nEn = en.filter(b => b[0] === 'msg').length;
   $('mTitle').textContent = 'Conversa — ' + where(cur).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"');
-  $('mBody').innerHTML = list.map(e => { const ed = editOf(e); return `<div class="conv${e === cur ? ' cur' : ''}" data-id="${esc(e.id)}">
-    <div class="who">${esc(KIND[e.k] || e.k)}${e.ctx.face ? ' · rosto: ' + esc(e.ctx.face) : ''}${e.ctx.field ? ' · ' + esc(e.ctx.field) : ''} · ${status(e)} <a class="lk" data-a="jump">ir para este texto</a></div>
-    <div class="txt">${(ed || e.pt).map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('')}</div>
-    <div class="txt en">${e.en ? e.en.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('') : '<span class="small">—</span>'}</div></div>`; }).join('');
-  $('modal').classList.add('open'); const c = $('mBody').querySelector('.conv.cur'); if (c) c.scrollIntoView({ block: 'center' });
+  const head = `<div class="meta" style="margin-bottom:10px">
+      <span class="badge">Português: ${nPt} balão(ões)</span><span class="badge">Inglês: ${nEn} balão(ões)</span>
+      ${nPt !== nEn ? `<span class="flag">quantidade de balões diferente do inglês</span>` : ''}
+      ${copies > 1 ? `<span class="badge" style="border-color:var(--ac)">esta conversa existe em ${copies} lugares idênticos</span>` : ''}
+      <span class="spacer"></span>
+      ${convEdit ? '' : '<button class="btn fx" data-c="edit">Editar sequência</button>'}
+    </div>`;
+  const ptCol = list.map((e, j) => {
+    const s = status(e), lines = editOf(e) || e.pt;
+    const next = list[j + 1]; const choiceAfter = e.k === 'msg' && next && next.k === 'choice' && next.i === e.i + e.n;
+    const info = `<div class="who small">${j + 1}. ${esc(KIND[e.k] || e.k)}${e.ctx.face ? ' · rosto: ' + esc(e.ctx.face) : ''} · ${ST_NAME[s] || s}${convEdit ? '' : ` · <a class="lk" data-a="jump">ir para este texto</a>`}</div>`;
+    if (!convEdit) return `<div class="cbox conv${e === cur ? ' cur' : ''}${s === 'del' ? ' del' : ''}" data-id="${esc(e.id)}">${info}<div class="txt">${boxLines(lines)}</div></div>`;
+    const canDel = e.k === 'msg';
+    return `<div class="cbox conv${e === cur ? ' cur' : ''}${s === 'del' ? ' del' : ''}" data-id="${esc(e.id)}" data-j="${j}">${info}
+      <textarea data-cta spellcheck="true" lang="pt-BR" rows="${Math.max(2, lines.length)}">${esc(lines.join('\n'))}</textarea>
+      <div class="meta" data-cfl style="margin-top:3px"></div>
+      ${canDel ? `<div class="chk"><input type="checkbox" data-cdel ${s === 'del' ? 'checked' : ''}><span>Excluir este balão</span></div>${choiceAfter ? '<div class="warn">Este balão vem logo antes de uma escolha: se excluir, as opções aparecem sem esse texto acima.</div>' : ''}` : e.k === 'choice' ? '<div class="small">Escolha: mantenha ' + e.pt.length + ' opção(ões), uma por linha.</div>' : ''}
+    </div>`;
+  }).join('');
+  const enCol = en.length ? en.map((b, j) => `<div class="cbox"><div class="who small">${j + 1}. ${esc(KIND[b[0]] || b[0])}${b[2] ? ' · rosto: ' + esc(b[2]) : ''}</div><div class="txt en">${boxLines(D.TX[b[1]])}</div></div>`).join('') : '<p class="small">Sem original em inglês para esta lista.</p>';
+  const foot = convEdit ? `<div class="cbox" style="position:sticky; bottom:0; background:#14161a">
+      <div class="chk"><input type="radio" name="cscope" value="conv" checked><span>Aplicar nesta conversa${copies > 1 ? ' e nas outras ' + (copies - 1) + ' cópia(s) idêntica(s)' : ''}</span></div>
+      <div class="chk"><input type="radio" name="cscope" value="all"><span>Aplicar as edições de texto também em todos os balões iguais do jogo (exclusões continuam só nesta conversa e cópias)</span></div>
+      <div class="actions"><button class="btn fx" data-c="save">Salvar sequência</button><button class="btn" data-c="cancel">Cancelar</button>
+      <span class="small">Dica: para juntar dois balões, passe o texto para um deles e marque o outro para excluir.</span></div></div>` : '';
+  $('mBody').innerHTML = head + `<div class="ccols"><div><div class="lbl">Português (como vai ficar)</div>${ptCol}</div><div><div class="lbl">Inglês original (sequência completa)</div>${enCol}</div></div>` + foot;
+  $('modal').classList.add('open');
+  if (convEdit) $('mBody').querySelectorAll('.cbox[data-j]').forEach(updConvBox);
+  const c = $('mBody').querySelector('.cbox.cur'); if (c) c.scrollIntoView({ block: 'center' });
+}
+function updConvBox(box) {
+  const e = byId.get(box.dataset.id); const ta = box.querySelector('[data-cta]'); const del = box.querySelector('[data-cdel]');
+  const lines = ta.value.replace(/\r/g, '').split('\n'); box.classList.toggle('del', !!(del && del.checked));
+  box.querySelector('[data-cfl]').innerHTML = del && del.checked ? '<span class="flag">será excluído</span>' : (runChecks(e, lines).map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('') || '<span class="small">sem alertas</span>');
+}
+$('mBody').addEventListener('input', ev => { const b = ev.target.closest('.cbox[data-j]'); if (b) updConvBox(b); });
+$('mBody').addEventListener('change', ev => { const b = ev.target.closest('.cbox[data-j]'); if (b) updConvBox(b); });
+$('mBody').addEventListener('click', ev => {
+  const c = ev.target.closest('[data-c]'); if (!c) return;
+  if (c.dataset.c === 'edit') openConv(convCur, true);
+  else if (c.dataset.c === 'cancel') openConv(convCur, false);
+  else if (c.dataset.c === 'save') saveConv();
+});
+function saveConv() {
+  const list = convOf.get(convCur.grp); const copies = convCopies(convCur.grp);
+  const scope = ($('mBody').querySelector('input[name=cscope]:checked') || {}).value || 'conv';
+  const boxes = [...$('mBody').querySelectorAll('.cbox[data-j]')];
+  // valida antes de gravar
+  for (const box of boxes) { const e = list[+box.dataset.j]; const lines = box.querySelector('[data-cta]').value.replace(/\r/g, '').split('\n'); if (e.k === 'choice' && lines.length !== e.pt.length) { alert('A escolha nº ' + (+box.dataset.j + 1) + ' precisa manter ' + e.pt.length + ' opção(ões).'); return; } }
+  if (boxes.every(b => { const d = b.querySelector('[data-cdel]'); return d && d.checked; }) && !confirm('Todos os balões desta conversa estão marcados para excluir. Continuar?')) return;
+  let nChg = 0;
+  for (const box of boxes) {
+    const j = +box.dataset.j, e = list[j];
+    let lines = box.querySelector('[data-cta]').value.replace(/\r/g, '').split('\n');
+    if (e.k !== 'choice') while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
+    const delBox = box.querySelector('[data-cdel]'); const del = !!(delBox && delBox.checked);
+    const same = copies.map(l => l[j]).filter(Boolean);
+    const wasDel = status(e) === 'del'; const curLines = editOf(e) || e.pt;
+    if (del) { if (!wasDel) { same.forEach(x => setStatus(x, 'del')); nChg++; } continue; }
+    if (wasDel) { same.forEach(x => setStatus(x, 'pend')); nChg++; }
+    if (lines.join('\n') === curLines.join('\n') && !wasDel) continue;
+    const tg = scope === 'all' ? E.filter(x => x.k === e.k && x.pt.join('\n') === e.pt.join('\n') && status(x) !== 'del') : same;
+    for (const x of tg) { if (lines.join('\n') === x.pt.join('\n')) setStatus(x, 'ok'); else { const r = S.st[x.id] || {}; r.h = hash(x.pt.join('\n')); r.s = 'fix'; r.t = lines; delete r.nb; S.st[x.id] = r; } }
+    nChg++;
+  }
+  save(); buildUnits(); computeAll(); applyFilter(true);
+  openConv(convCur, false);
 }
 const closeModal = () => $('modal').classList.remove('open');
 $('mClose').onclick = closeModal; $('modal').onclick = ev => { if (ev.target.id === 'modal') closeModal(); };
@@ -532,20 +630,20 @@ function drawWords() {
 // ---------------- Regras / ajustes ----------------
 function drawCfg() {
   $('cfgChecks').innerHTML = CHECKS.map(c => `<div class="chk"><input type="checkbox" data-chk="${c[0]}" ${S.cfg.off[c[0]] ? '' : 'checked'}><span><b>${esc(c[1])}</b> <span class="small">— ${esc(c[2])}</span></span></div>`).join('');
-  $('cBox').value = S.cfg.box; $('cPad').value = S.cfg.pad; $('cFace').value = S.cfg.face; $('cGloss').value = S.cfg.gloss; $('cRules').value = S.cfg.rules;
+  $('cBox').value = S.cfg.box; $('cPad').value = S.cfg.pad; $('cFace').value = S.cfg.face; $('cMaxLin').value = S.cfg.maxLin; $('cGloss').value = S.cfg.gloss; $('cRules').value = S.cfg.rules;
   $('dataInfo').textContent = `Textos extraídos em ${new Date(D.geradoEm).toLocaleString('pt-BR')} de ${D.www}. ${D.temIngles ? 'Original em inglês disponível.' : 'Sem original em inglês.'}`;
 }
 $('bApplyCfg').onclick = () => {
   document.querySelectorAll('[data-chk]').forEach(c => { if (c.checked) delete S.cfg.off[c.dataset.chk]; else S.cfg.off[c.dataset.chk] = 1; });
-  S.cfg.box = +$('cBox').value || 1280; S.cfg.pad = +$('cPad').value || 0; S.cfg.face = +$('cFace').value || 0; S.cfg.gloss = $('cGloss').value; S.cfg.rules = $('cRules').value;
+  S.cfg.box = +$('cBox').value || 1280; S.cfg.pad = +$('cPad').value || 0; S.cfg.face = +$('cFace').value || 0; S.cfg.maxLin = +$('cMaxLin').value || 3; S.cfg.gloss = $('cGloss').value; S.cfg.rules = $('cRules').value;
   save(); computeAll(); applyFilter(true); $('cfgMsg').textContent = 'Ajustes aplicados.';
 };
-$('bReset').onclick = () => { if (confirm('Apagar TODO o progresso salvo neste navegador? (o que você exportou em arquivo não é afetado)')) { S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) }; save(); computeAll(); drawCfg(); applyFilter(); } };
+$('bReset').onclick = () => { if (confirm('Apagar TODO o progresso salvo neste navegador? (o que você exportou em arquivo não é afetado)')) { S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) }; save(); buildUnits(); computeAll(); drawCfg(); applyFilter(); } };
 
 // ---------------- Exportar / importar ----------------
 function download(name, text, type) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 $('bExport').onclick = () => {
-  const correcoes = E.filter(e => status(e) === 'fix' && editOf(e)).map(e => ({ id: e.id, f: e.f, k: e.k, lp: e.lp, i: e.i, n: e.n, fp: e.fp, original: e.pt, novo: editOf(e), nota: (S.st[e.id] || {}).nota || '' }));
+  const correcoes = E.filter(e => (status(e) === 'fix' && editOf(e)) || status(e) === 'del').map(e => ({ id: e.id, f: e.f, k: e.k, lp: e.lp, i: e.i, n: e.n, fp: e.fp, original: e.pt, novo: status(e) === 'del' ? [] : editOf(e), del: status(e) === 'del' || undefined, nota: (S.st[e.id] || {}).nota || '' }));
   const d = new Date(), stamp = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') + '_' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0');
   download('revisao-progresso_' + stamp + '.json', JSON.stringify({ versao: 1, exportadoEm: d.toISOString(), cfg: S.cfg, st: S.st, correcoes }, null, 1), 'application/json');
 };
@@ -553,7 +651,7 @@ $('fImport').onchange = async ev => {
   const f = ev.target.files[0]; if (!f) return;
   try { const d = JSON.parse(await f.text()); if (!d.st) throw new Error('arquivo sem progresso');
     const n = Object.keys(d.st).length; if (!confirm(`Importar ${n} marcações de ${f.name}?\nOK = juntar com o que já está aqui (o arquivo vence em caso de conflito).`)) return;
-    Object.assign(S.st, d.st); if (d.cfg) S.cfg = Object.assign({}, DEF_CFG, d.cfg); save(); computeAll(); drawCfg(); applyFilter(true);
+    Object.assign(S.st, d.st); if (d.cfg) S.cfg = Object.assign({}, DEF_CFG, d.cfg); save(); reconcile(); buildUnits(); computeAll(); drawCfg(); applyFilter(true);
   } catch (err) { alert('Não consegui importar: ' + err.message); }
   ev.target.value = '';
 };
@@ -577,7 +675,7 @@ $('tOnlyVar').addEventListener('change', drawTerms);
 (async function init() {
   $('list').innerHTML = '<p class="hint">Carregando fonte e analisando textos…</p>';
   try { const ff = new FontFace('GameFontRev', 'url(data:font/ttf;base64,__FONTE_BASE64__)'); await ff.load(); document.fonts.add(ff); const c = document.createElement('canvas').getContext('2d'); c.font = '28px GameFontRev'; ctx = c; } catch (err) { ctx = null; S.cfg.off.larga = 1; }
-  buildUnits(); buildTypos(); computeAll(); fillSelects();
+  reconcile(); buildUnits(); buildTypos(); computeAll(); fillSelects();
   $('qFlag').value = '*'; $('qStatus').value = 'pend';
   $('sideInfo').textContent = `${E.length} textos extraídos (${new Set(E.map(e => e.pt)).size} diferentes). ${E.filter(e => e.en).length} com inglês emparelhado. Com "agrupar" ligado, textos idênticos aparecem uma vez só e a marcação vale para todas as cópias.`;
   applyFilter();

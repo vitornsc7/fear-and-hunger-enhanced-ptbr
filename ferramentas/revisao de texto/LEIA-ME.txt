@@ -36,8 +36,13 @@ O QUE A PÁGINA TEM
   - "Agrupar textos repetidos" (ligado): o jogo repete muitos textos (portas, pedras da
     alma, Sim/Não...). Cada texto idêntico aparece uma vez só; marcar ou corrigir vale
     para todas as cópias. São ~10 mil textos únicos.
-  - "Ver conversa": mostra o diálogo inteiro do evento em ordem, com o inglês ao lado,
-    para checar coesão (quem fala, tu/você, tempos verbais, referências).
+  - "Conversa / sequência": mostra o diálogo inteiro do evento em ordem, com a sequência
+    completa em inglês ao lado (mostra quando o português tem balões a mais).
+    Em "Editar sequência" você edita todos os balões da conversa de uma vez e pode marcar
+    balões para EXCLUIR. Para juntar dois balões: passe o texto para um e exclua o outro.
+    Por padrão vale para essa conversa e para as cópias idênticas dela em outros mapas;
+    dá para escolher aplicar as edições de texto em todos os balões iguais do jogo
+    (exclusões sempre ficam só na conversa e nas cópias dela).
   - Filtros por alerta, status, tipo, mapa/arquivo e busca (aceita expressão regular,
     pode buscar no inglês e no texto com códigos).
   - "Baixar filtro (.txt)": exporta os textos filtrados para ler fora da página.
@@ -46,7 +51,7 @@ O QUE A PÁGINA TEM
   palavra em inglês, igual ao inglês, possível falta de acento, erros comuns
   (derrepente, fazem 3 anos, para mim fazer...), espaço duplo, espaço antes de
   pontuação, falta de espaço depois de pontuação, palavra repetida, minúscula depois de
-  ponto, começa com minúscula, sem pontuação final, reticências irregulares, aspas ou
+  ponto, linhas demais no balão (padrão: mais de 3; ajustável), começa com minúscula, sem pontuação final, reticências irregulares, aspas ou
   parênteses sem par, cor (\c[n]) sem fechar, linha larga demais para a caixa (medida
   com a fonte do jogo), mais de 4 linhas, mistura de tu/você, palavra suspeita de erro
   de digitação, termos fora do seu glossário e regras próprias.
@@ -65,8 +70,11 @@ CORRIGINDO
 * Edite o texto COM os códigos (\c[2], \N[1], \| ...). Cada linha do campo é uma linha
   da caixa de mensagem. A pré-visualização e os alertas são refeitos enquanto você digita,
   e o corretor ortográfico do navegador sublinha palavras desconhecidas.
-* Mensagens: pode tirar ou acrescentar linhas (a caixa mostra 4 por vez; o resto vira
-  uma segunda página da mesma mensagem).
+* Mensagens: pode tirar ou acrescentar linhas. O alerta "linhas demais no balão" avisa
+  quando passar do máximo (3 por padrão; mude em Regras e ajustes).
+* Balões excluídos somem do evento inteiro (o comando de mensagem e as linhas dele).
+  Se o balão vem logo antes de uma escolha, a página avisa: as opções passam a aparecer
+  sem aquele texto em cima.
 * Escolhas: mantenha o mesmo número de opções. O rótulo interno "Quando ..." é
   atualizado junto.
 * Se o texto do jogo mudar depois que você marcou (por outra correção, por exemplo),

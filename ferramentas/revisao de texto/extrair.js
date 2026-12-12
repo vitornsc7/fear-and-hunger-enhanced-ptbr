@@ -44,6 +44,8 @@ function addList(file, listPath, ctx, enRoot) {
   const ptList = get(load.cache[file], listPath);
   const enList = enRoot ? get(enRoot, listPath) : null;
   const pb = blocks(ptList), eb = blocks(enList);
+  const grpKey = file + ':' + listPath.join('.');
+  if (enList) enConv[grpKey] = eb.filter(b => b.lines.some(l => /\S/.test(l))).map(b => [b.kind, b.lines, b.head && b.head[0] ? b.head[0] + ' #' + b.head[1] : '']);
   const ordByKind = {};
   for (const b of pb) {
     const k = b.kind; ordByKind[k] = (ordByKind[k] || 0);
@@ -61,6 +63,7 @@ function addList(file, listPath, ctx, enRoot) {
   }
 }
 load.cache = {};
+const enConv = {};
 
 const files = fs.readdirSync(DATA).filter(f => f.endsWith('.json'));
 for (const f of files) load.cache[f] = load(DATA, f);
@@ -134,7 +137,8 @@ const actors = (load.cache['Actors.json'] || []).map(a => (a ? a.name : ''));
 const TX = [], txIdx = new Map();
 const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); if (!txIdx.has(k)) { txIdx.set(k, TX.length); TX.push(lines); } return txIdx.get(k); };
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
-const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, TX, entries: packed };
+const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
+const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, TX, entries: packed, enConv: enPacked };
 const tpl = fs.readFileSync(path.join(HERE, 'modelo.html'), 'utf8');
 const font = fs.existsSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')) ? fs.readFileSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')).toString('base64') : '';
 const json = JSON.stringify(data).replace(/</g, '\\u003c');

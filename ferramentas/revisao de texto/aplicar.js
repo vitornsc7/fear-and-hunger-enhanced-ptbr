@@ -56,6 +56,11 @@ function planFile(raw, list) {
       const cur = get(obj, c.fp);
       if (cur !== orig.join('\n')) { log.push(['pulado', c, 'o texto atual não é mais o original']); continue; }
       wanted.add(K(c.fp)); ops.push({ c, t: 'set', key: K(c.fp), text: novo.join('\n') });
+    } else if (c.del) {
+      const lst = get(obj, c.lp); const cur = lst && lst.slice(c.i, c.i + c.n); const head = lst && lst[c.i - 1];
+      if (c.k !== 'msg' || !head || head.code !== 101 || !cur || cur.length !== c.n || cur.some(x => x.code !== 401) || !same(cur.map(x => x.parameters[0]), orig) || (lst[c.i + c.n] && lst[c.i + c.n].code === 401)) { log.push(['pulado', c, 'o balão atual não é mais o original']); continue; }
+      if (c.i - 1 > 0) { const a = K([...c.lp, c.i - 2]), b = K([...c.lp, c.i + c.n - 1]); wanted.add(a); wanted.add(b); ops.push({ c, t: 'cut', from: a, to: b }); }
+      else { const a = K([...c.lp, 0]), b = K([...c.lp, c.i + c.n]); wanted.add(a); wanted.add(b); ops.push({ c, t: 'cutStart', from: a, to: b }); }
     } else if (c.k === 'msg' || c.k === 'scroll') {
       const lst = get(obj, c.lp); const code = c.k === 'msg' ? 401 : 405;
       const cur = lst && lst.slice(c.i, c.i + c.n);
@@ -91,26 +96,33 @@ function planFile(raw, list) {
   for (const o of ops) {
     if (o.t === 'set') { const s = sp.get(o.key); edits.push([s[0], s[1], enc(o.text)]); }
     else if (o.t === 'cut') { const a = sp.get(o.from), b = sp.get(o.to); edits.push([a[1], b[1], '']); }
+    else if (o.t === 'cutStart') { const a = sp.get(o.from), b = sp.get(o.to); edits.push([a[0], b[0], '']); }
     else if (o.t === 'after') { const a = sp.get(o.key); edits.push([a[1], a[1], o.text]); }
   }
   edits.sort((x, y) => y[0] - x[0] || y[1] - x[1]);
   for (let k = 1; k < edits.length; k++) if (edits[k][1] > edits[k - 1][0]) throw new Error('edições sobrepostas');
   let out = raw; for (const [a, b, t] of edits) out = out.slice(0, a) + t + out.slice(b);
   const check = JSON.parse(out); // garante JSON válido
-  // confere se cada texto ficou como pedido
-  for (const [st, c] of log) if (st === 'ok') {
-    let got;
-    if (c.k === 'db') got = get(check, c.fp).split('\n');
-    else if (c.k === 'msg' || c.k === 'scroll') got = get(check, c.lp).slice(c.i, c.i + c.novo.length).map(x => x.parameters[0]);
-    else if (c.k === 'choice') got = get(check, [...c.lp, c.i]).parameters[0];
-    else got = String(get(check, [...c.lp, c.i]).parameters[1]).split('\n');
-    if (!same(got, c.novo)) throw new Error('verificação falhou em ' + c.id);
+  // confere: aplica as mesmas mudanças na estrutura (objeto) e compara com o arquivo gerado
+  const exp = JSON.parse(raw); const okList = log.filter(l => l[0] === 'ok').map(l => l[1]);
+  const listOps = okList.filter(c => c.lp).sort((x, y) => y.i - x.i); // de trás para frente em cada lista
+  for (const c of okList.filter(c => c.k === 'db')) { const p = get(exp, c.fp.slice(0, -1)); p[c.fp[c.fp.length - 1]] = c.novo.join('\n'); }
+  for (const c of listOps) {
+    const lst = get(exp, c.lp);
+    if (c.del) lst.splice(c.i - 1, c.n + 1);
+    else if (c.k === 'msg' || c.k === 'scroll') { const code = c.k === 'msg' ? 401 : 405, ind = lst[c.i + c.n - 1].indent; lst.splice(c.i, c.n, ...c.novo.map((l, k) => k < c.n ? Object.assign({}, lst[c.i + k], { parameters: [l] }) : { code, indent: ind, parameters: [l] })); }
+    else if (c.k === 'choice') { const cmd = lst[c.i]; const orig = cmd.parameters[0].slice(); cmd.parameters[0] = c.novo.slice();
+      for (let x = c.i + 1; x < lst.length; x++) { const y = lst[x]; if (y.code === 404 && y.indent === cmd.indent) break; if (y.code === 402 && y.indent === cmd.indent && orig[y.parameters[0]] === y.parameters[1] && c.novo[y.parameters[0]] !== orig[y.parameters[0]]) y.parameters[1] = c.novo[y.parameters[0]]; } }
+    else lst[c.i].parameters[1] = c.novo.join('\n');
   }
+  if (JSON.stringify(exp) !== JSON.stringify(check)) throw new Error('verificação falhou: o resultado não bate com o esperado');
   return { out, log };
 }
 
 // ---------- execução ----------
-const byFile = new Map(); for (const c of corr) { if (!byFile.has(c.f)) byFile.set(c.f, []); byFile.get(c.f).push(c); }
+const dupSkip = []; { const seen = new Map(); for (const c of corr) { const o = seen.get(c.id); if (!o) seen.set(c.id, c); else { const keep = c.del ? c : o, drop = c.del ? o : c; seen.set(c.id, keep); dupSkip.push(drop); } } corr.splice(0, corr.length, ...seen.values()); }
+for (const d of dupSkip) console.log('Aviso: ' + d.id + ' aparece duas vezes (excluir e editar); fica a exclusão.');
+const byFile = new Map(); for (const c of corr) { if (c.del) c.novo = []; if (!byFile.has(c.f)) byFile.set(c.f, []); byFile.get(c.f).push(c); }
 const plans = [];
 for (const [name, dir] of TARGETS) {
   if (!fs.existsSync(dir)) { console.log(`[${name}] pasta não encontrada, ignorando: ${dir}`); continue; }
@@ -123,7 +135,7 @@ for (const [name, dir] of TARGETS) {
 }
 let nOk = 0, nSkip = 0; const lines = [];
 for (const pl of plans) for (const [st, c, why] of pl.log) {
-  if (st === 'ok') { nOk++; lines.push(`[${pl.name}] ${c.id}\n   antes: ${c.original.join(' / ')}\n   depois: ${c.novo.join(' / ')}`); }
+  if (st === 'ok') { nOk++; lines.push(c.del ? `[${pl.name}] ${c.id}\n   EXCLUIR BALÃO: ${c.original.join(' / ')}` : `[${pl.name}] ${c.id}\n   antes: ${c.original.join(' / ')}\n   depois: ${c.novo.join(' / ')}`); }
   else { nSkip++; lines.push(`[${pl.name}] PULADO ${c.id}: ${why}`); }
 }
 console.log(lines.join('\n'));
