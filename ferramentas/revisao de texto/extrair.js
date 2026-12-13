@@ -22,22 +22,66 @@ function add(e) { e.ord = seq++; entries.push(e); }
 function blocks(list) {
   const out = [];
   if (!Array.isArray(list)) return out;
+  let seg = 0;
   for (let i = 0; i < list.length; i++) {
     const c = list[i];
     if (!c) continue;
+    if (c.code !== 101 && c.code !== 105 && c.code !== 401 && c.code !== 405) seg++;
     if (c.code === 101 || c.code === 105) {
       const lineCode = c.code === 101 ? 401 : 405;
       let j = i + 1; const lines = [];
       while (j < list.length && list[j] && list[j].code === lineCode) { lines.push(String(list[j].parameters[0] ?? '')); j++; }
-      out.push({ kind: c.code === 101 ? 'msg' : 'scroll', i: i + 1, n: lines.length, lines, head: c.parameters, indent: c.indent });
+      out.push({ kind: c.code === 101 ? 'msg' : 'scroll', i: i + 1, n: lines.length, lines, head: c.parameters, indent: c.indent, seg });
       i = j - 1;
     } else if (c.code === 102) {
-      out.push({ kind: 'choice', i, n: 1, lines: (c.parameters[0] || []).map(String), indent: c.indent });
+      out.push({ kind: 'choice', i, n: 1, lines: (c.parameters[0] || []).map(String), indent: c.indent, seg });
     } else if (c.code === 320 || c.code === 324 || c.code === 325) {
-      out.push({ kind: { 320: 'actorname', 324: 'nickname', 325: 'profile' }[c.code], i, n: 1, lines: String(c.parameters[1] ?? '').split('\n'), actor: c.parameters[0] });
+      out.push({ kind: { 320: 'actorname', 324: 'nickname', 325: 'profile' }[c.code], i, n: 1, lines: String(c.parameters[1] ?? '').split('\n'), actor: c.parameters[0], seg });
     }
   }
   return out;
+}
+
+// Emparelha os blocos PT com os EN. A estrutura dos eventos (tudo que não é mensagem) é igual
+// nas duas línguas; só a quantidade de balões pode mudar. Então pareia trecho a trecho (seg) e,
+// onde a quantidade difere, agrupa balões vizinhos pelo tamanho do texto (2:1, 3:1, 1:2, 1:3).
+function alinhar(pb, eb) {
+  const res = new Map();
+  const bySeg = arr => { const m = new Map(); for (const b of arr) { const k = b.seg + '|' + b.kind; if (!m.has(k)) m.set(k, []); m.get(k).push(b); } return m; };
+  const P = bySeg(pb), E = bySeg(eb);
+  const len = b => b.lines.join(' ').replace(/\\[A-Za-z]+\[\d+\]|\\./g, '').length + 1;
+  for (const [k, ps] of P) {
+    const es = E.get(k) || [];
+    if (!es.length) continue;
+    if (ps.length === es.length || ps[0].kind !== 'msg' && ps[0].kind !== 'scroll') { ps.forEach((b, i) => { if (es[i]) res.set(b, { en: es[i].lines }); }); continue; }
+    const lp = ps.map(len), le = es.map(len);
+    // balão que continua o anterior: começa com minúscula ou o anterior não termina a frase
+    const txt = b => b.lines.join(' ').replace(/\\[A-Za-z]+\[\d+\]|\\./g, '').trim();
+    const cont = ps.map((b, i) => i > 0 && (/^[a-zà-ú]/.test(txt(b)) || !/[.!?…"”)\]]$/.test(txt(ps[i - 1]))));
+    const r = lp.reduce((a, x) => a + x, 0) / le.reduce((a, x) => a + x, 0);
+    const MOV = [[1, 1, 0], [2, 1, .25], [1, 2, .25], [3, 1, .5], [1, 3, .5], [1, 0, 2], [0, 1, 2]];
+    const n = ps.length, m = es.length, INF = 1e18;
+    const C = Array.from({ length: n + 1 }, () => new Float64Array(m + 1).fill(INF)), B = Array.from({ length: n + 1 }, () => new Array(m + 1));
+    C[0][0] = 0;
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= m; j++) {
+      if (C[i][j] === INF) continue;
+      for (const [a, b, pen] of MOV) {
+        if (i + a > n || j + b > m) continue;
+        let sp = 0, se = 0; for (let x = i; x < i + a; x++) sp += lp[x]; for (let y = j; y < j + b; y++) se += le[y] * r;
+        let c = C[i][j] + pen + Math.abs(sp - se) / Math.max(sp, se, 1);
+        if (a && cont[i]) c += 1;                                  // não começar um grupo numa continuação
+        for (let x = i + 1; x < i + a; x++) c -= cont[x] ? .2 : 0; // juntar continuações ao balão anterior
+        if (c < C[i + a][j + b]) { C[i + a][j + b] = c; B[i + a][j + b] = [a, b]; }
+      }
+    }
+    for (let i = n, j = m; i > 0 || j > 0;) {
+      const [a, b] = B[i][j]; i -= a; j -= b;
+      if (!a || !b) continue;
+      const en = es.slice(j, j + b).flatMap(x => x.lines);
+      for (let x = 0; x < a; x++) res.set(ps[i + x], Object.assign({ en }, a > 1 ? { parte: [x + 1, a] } : {}, b > 1 ? { junta: b } : {}));
+    }
+  }
+  return res;
 }
 
 function addList(file, listPath, ctx, enRoot) {
@@ -46,17 +90,18 @@ function addList(file, listPath, ctx, enRoot) {
   const pb = blocks(ptList), eb = blocks(enList);
   const grpKey = file + ':' + listPath.join('.');
   if (enList) enConv[grpKey] = eb.filter(b => b.lines.some(l => /\S/.test(l))).map(b => [b.kind, b.lines, b.head && b.head[0] ? b.head[0] + ' #' + b.head[1] : '']);
-  const ordByKind = {};
+  const pair = alinhar(pb, eb);
   for (const b of pb) {
-    const k = b.kind; ordByKind[k] = (ordByKind[k] || 0);
-    const enB = eb.filter(x => x.kind === k)[ordByKind[k]];
-    ordByKind[k]++;
+    const k = b.kind;
+    const pr = pair.get(b);
     if (!b.lines.some(l => /\S/.test(l))) continue;
     const e = {
       id: file + ':' + listPath.join('.') + ':' + b.i,
-      f: file, k, lp: listPath, i: b.i, n: b.n, pt: b.lines, en: enB ? enB.lines : null,
+      f: file, k, lp: listPath, i: b.i, n: b.n, pt: b.lines, en: pr ? pr.en : null,
       grp: file + ':' + listPath.join('.'), ctx: Object.assign({}, ctx)
     };
+    if (pr && pr.parte) e.enParte = pr.parte;   // [k, n]: este balão é a parte k de n balões PT que traduzem UM balão EN
+    if (pr && pr.junta) e.enJunta = pr.junta;   // n: este balão PT traduz n balões EN juntos
     if (k === 'msg' && b.head) { e.ctx.face = b.head[0] ? b.head[0] + ' #' + b.head[1] : ''; e.ctx.hasFace = !!b.head[0]; }
     if (b.actor) e.ctx.actor = b.actor;
     add(e);
