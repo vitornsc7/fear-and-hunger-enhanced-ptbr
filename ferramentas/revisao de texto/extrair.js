@@ -42,9 +42,6 @@ function blocks(list) {
   return out;
 }
 
-// Emparelha os blocos PT com os EN. A estrutura dos eventos (tudo que não é mensagem) é igual
-// nas duas línguas; só a quantidade de balões pode mudar. Então pareia trecho a trecho (seg) e,
-// onde a quantidade difere, agrupa balões vizinhos pelo tamanho do texto (2:1, 3:1, 1:2, 1:3).
 function alinhar(pb, eb) {
   const res = new Map();
   const bySeg = arr => { const m = new Map(); for (const b of arr) { const k = b.seg + '|' + b.kind; if (!m.has(k)) m.set(k, []); m.get(k).push(b); } return m; };
@@ -78,7 +75,8 @@ function alinhar(pb, eb) {
       const [a, b] = B[i][j]; i -= a; j -= b;
       if (!a || !b) continue;
       const en = es.slice(j, j + b).flatMap(x => x.lines);
-      for (let x = 0; x < a; x++) res.set(ps[i + x], Object.assign({ en }, a > 1 ? { parte: [x + 1, a] } : {}, b > 1 ? { junta: b } : {}));
+      { const cheios = []; for (let x = 0; x < a; x++) if (ps[i + x].lines.some(l => /\S/.test(l))) cheios.push(ps[i + x]); // balões vazios não contam como parte
+        for (let x = 0; x < a; x++) { const q = cheios.indexOf(ps[i + x]); res.set(ps[i + x], Object.assign({ en }, cheios.length > 1 && q >= 0 ? { parte: [q + 1, cheios.length] } : {}, b > 1 ? { junta: b } : {})); } }
     }
   }
   return res;
@@ -171,13 +169,33 @@ for (const [f, fields] of Object.entries(DB)) {
   }
 }
 
+// Termos do banco de dados (nome em inglês -> nome(s) em português) para o alerta "termo diferente do banco de dados"
+const termos = [];
+{
+  const fonte = { 'Skills.json': 'habilidade', 'Items.json': 'item', 'Weapons.json': 'arma', 'Armors.json': 'armadura', 'States.json': 'estado', 'Enemies.json': 'inimigo' };
+  const nrm = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
+  const mapa = new Map();
+  for (const [f, tipo] of Object.entries(fonte)) {
+    const pt = load.cache[f], en = enOf(f); if (!pt || !en) continue;
+    pt.forEach((o, i) => {
+      if (!o || !en[i]) return;
+      const a = String(en[i].name || '').trim(), b = String(o.name || '').trim();
+      if (a.length < 3 || !b || /^[-\d\s]+$/.test(a) || /\.\.\.|[.!?]$/.test(a) || a.split(' ').length > 5) return; // pula mensagens de batalha
+      if (nrm(a) === nrm(b)) return;                    // nome igual nas duas línguas (nome próprio)
+      const k = nrm(a); if (!mapa.has(k)) mapa.set(k, { en: a, pt: [], de: [], ids: [] });
+      const t = mapa.get(k); t.ids.push(f + ':' + i + '.name'); if (!t.pt.includes(b)) { t.pt.push(b); t.de.push(tipo + ' ' + i); }
+    });
+  }
+  for (const t of mapa.values()) termos.push([t.en, t.pt, t.de.join(', '), t.ids]);
+}
+
 const actors = (load.cache['Actors.json'] || []).map(a => (a ? a.name : ''));
 
 const TX = [], txIdx = new Map();
 const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); if (!txIdx.has(k)) { txIdx.set(k, TX.length); TX.push(lines); } return txIdx.get(k); };
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
 const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
-const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, TX, entries: packed, enConv: enPacked };
+const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked };
 const tpl = fs.readFileSync(path.join(HERE, 'modelo.html'), 'utf8');
 const font = fs.existsSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')) ? fs.readFileSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')).toString('base64') : '';
 const json = JSON.stringify(data).replace(/</g, '\\u003c');

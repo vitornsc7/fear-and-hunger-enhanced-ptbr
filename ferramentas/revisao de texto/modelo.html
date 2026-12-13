@@ -36,6 +36,7 @@ section.tab { flex:1; padding:12px 16px; min-width:0; }
 .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--mu); margin-bottom:6px; }
 .badge { background:var(--pn2); border:1px solid var(--bd); border-radius:10px; padding:0 7px; font-size:11px; color:var(--tx); }
 .flag { background:#3a1f1f; border:1px solid #6a3030; color:#ffb3b3; border-radius:10px; padding:0 7px; font-size:11px; cursor:help; }
+.ignbox { font-size:13px; } .ignbox summary { cursor:pointer; } .ignbox > div { max-height:260px; overflow:auto; padding:4px 0; } .ignbox label { display:flex; gap:6px; align-items:center; margin:2px 0; font-weight:normal; } .flag.ignf { opacity:.45; }
 .flag.info { background:#1f2a3a; border-color:#30506a; color:#b3d4ff; }
 .cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
 .cols.noen { grid-template-columns:1fr; }
@@ -100,6 +101,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
     <div class="chk"><input type="checkbox" id="qGroup" checked><span>Agrupar textos repetidos</span></div>
     <label>Alerta</label>
     <select id="qFlag"></select>
+    <details id="qIgnBox" class="ignbox"><summary title="Alertas marcados aqui não contam para o filtro de alerta (continuam aparecendo nos cartões)">Ignorar no filtro: <span id="qIgnN">nenhum</span></summary><div id="qIgn"></div></details>
     <label>Status</label>
     <select id="qStatus">
       <option value="">Todos</option><option value="pend">Pendente</option><option value="ok">OK</option>
@@ -221,7 +223,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 
 // ---------------- Estado ----------------
-const DEF_CFG = { off: { espBorda: 1 }, box: 1280, pad: 48, face: 168, maxLin: 3, gloss: '', rules: '' };
+const DEF_CFG = { off: { espBorda: 1 }, ign: {}, box: 1280, pad: 48, face: 168, maxLin: 3, gloss: '', rules: '' };
 let S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) };
 try { const s = JSON.parse(localStorage.getItem(LS)); if (s) { S.st = s.st || {}; S.cfg = Object.assign({}, DEF_CFG, s.cfg || {}); } } catch (e) {}
 let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar no navegador: ' + e.message + '\nExporte o progresso agora.'); } }, 200); };
@@ -292,6 +294,7 @@ function limitFor(e) { return S.cfg.box - S.cfg.pad - (e.ctx && e.ctx.hasFace ? 
 // ---------------- Verificações ----------------
 const EN_WORDS = new Set('the and you your yours you\'re with is are was were have has had this that these those what where when which who whom whose will would should could can\'t don\'t won\'t it\'s i\'m i\'ll of to it my they them their there here from into just only some very been being know like something nothing anything everything please yes an at be by or if we he she his her him our not but out up down get got go going come came see look looks why how all any one two three over under again then than also too back off away'.split(' '));
 const ACENTO = { voce:'você', voces:'vocês', nao:'não', entao:'então', tambem:'também', ninguem:'ninguém', alguem:'alguém', porem:'porém', alem:'além', atraves:'através', ate:'até', ja:'já', sao:'são', mae:'mãe', irmao:'irmão', so:'só', apos:'após', tres:'três' };
+const DECALQUES = [['eventualmente', 'finalmente / por fim (eventually)'], ['realiz(?:ar|ou|ei|a|amos|aram|e) que', 'perceber que (realize)'], ['em ordem (?:de|para)', 'para (in order to)'], ['tom(?:ar|ou|a|aram) lugar', 'acontecer (take place)'], ['aplic(?:ar|ou|a) para', 'candidatar-se (apply for)'], ['pretend(?:er|eu|e|ia) ser', 'fingir ser (pretend)'], ['no final do dia', 'afinal (at the end of the day)'], ['parece como (?!se)', 'parece (seems like)'], ['fazer (?:o )?seu caminho', 'seguir / abrir caminho (make your way)'], ['isso é porque', 'é que / isso porque (that\'s because)'], ['dar (?:um )?olhar', 'olhar / dar uma olhada (give a look)'], ['sendo honesto', 'para ser sincero (being honest)'], ['em adição', 'além disso (in addition)'], ['por agora', 'por enquanto (for now)']];
 const COMUNS = [['derrepente','de repente'],['concerteza','com certeza'],['porisso','por isso'],['apartir','a partir'],['menas','menos'],['seje','seja'],['esteje','esteja'],['houveram','houve (impessoal)'],['mim fazer|mim ver|mim ir|mim dar|mim ter|mim usar|mim abrir','eu + verbo (para eu fazer)'],['a gente vamos','a gente vai'],['fazem \\d+ (anos|dias|meses|horas|semanas)','faz (impessoal)'],['ao meu ver','a meu ver'],['de menor','menor de idade'],['mais bom','melhor'],['mais ruim','pior'],['agente (vai|vamos|precisa|tem|pode|deve)','a gente'],['tem que(?= )','(ok) / tem de — só confira'],['vizinhança|vizinhanca','(ok)']].filter(x => !x[1].startsWith('(ok)'));
 const CHECKS = [
   ['ingles', 'Palavra em inglês', 'Palavras comuns do inglês no texto em português.'],
@@ -311,18 +314,99 @@ const CHECKS = [
   ['cor', 'Cor sem fechar', 'Um \\c[n] colorido que não volta ao \\c[0] até o fim do texto.'],
   ['larga', 'Linha larga demais', 'A linha passa da largura da caixa de mensagem (medida com a fonte do jogo).'],
   ['linhasEn', 'Nº de linhas diferente do inglês', 'O texto traduzido tem uma quantidade de linhas diferente do original em inglês (linhas vazias no fim não contam).'],
+  ['dividido', 'Balão dividido', 'Informativo: os tradutores quebraram um balão do inglês em vários. Cada parte aparece com este aviso; o inglês ao lado é o balão inteiro.'],
+  ['juntado', 'Balões juntados', 'Informativo: este balão junta vários balões do inglês num só.'],
+  ['vazio', 'Balão vazio', 'A correção deixou o balão sem texto: no jogo aparece uma caixa de mensagem vazia. Use "Excluir balão".'],
   ['linhas', 'Linhas demais no balão', 'O balão passa do máximo de linhas (padrão 3, ajustável em Regras e ajustes).'],
   ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
   ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
+  ['termoDb', 'Termo diferente do banco de dados', 'Um nome de habilidade, item, arma, armadura, estado ou inimigo aparece no inglês, mas o português usa outro nome (ou o deixou em inglês). Compara os trechos coloridos um a um e, fora deles, nomes de duas palavras ou mais.'],
+  ['vocêDemais', 'Excesso de "você"/possessivos', 'Três ou mais "você", "seu/sua" ou "eu" no mesmo balão: costuma ser tradução palavra por palavra do inglês (em português o sujeito e o possessivo podem ficar implícitos).'],
+  ['decalque', 'Decalque do inglês', 'Construções copiadas do inglês que soam estranhas em português (eventualmente = finalmente, realizar que = perceber, em ordem de = para, tomar lugar = acontecer...).'],
+  ['infinitivo', 'Escolha fora do infinitivo', 'Opção de escolha que não é fala (sem aspas) deve começar com verbo no infinitivo impessoal: Usar, Falar, Deixá-lo, Não fazer nada.'],
+  ['fraseLonga', 'Frase longa demais', 'Uma frase com mais de 35 palavras sem ponto final: costuma ficar confusa.'],
   ['glossario', 'Fora do glossário', 'Usa uma variante que você marcou no glossário.'],
   ['regra', 'Regra própria', 'Bateu numa das suas regras próprias.'],
   ['semEn', 'Sem original em inglês', 'Não foi possível emparelhar com o inglês (informativo).'],
 ];
 const CHECK_NAME = Object.fromEntries(CHECKS.map(c => [c[0], c[1]]));
-const INFO_CHECKS = new Set(['semEn']);
+const INFO_CHECKS = new Set(['semEn', 'dividido', 'juntado']);
 const WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
 let typoSet = new Map(), glossRules = [], ownRules = [];
 
+// termos do banco de dados: nome inglês normalizado -> [inglês, [português...], origem]
+const nrmT = t => visible(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[.,!?;:"“”()]+/g, ' ').replace(/\s+/g, ' ').trim();
+const TERMOS = new Map((D.termos || []).map(t => [nrmT(t[0]), t]));
+const TERMOS_IDS = new Set((D.termos || []).flatMap(t => t[3] || []));
+const TERMOS_MULTI = [...TERMOS.values()].filter(t => t[0].split(' ').length >= 2 && t[0].length >= 8 && !/^the /i.test(t[0]) && /habilidade|item|arma|armadura/.test(t[2])).map(t => [new RegExp('(?<![A-Za-z])' + t[0].replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![A-Za-z])', 'i'), t]);
+// nome(s) em português do termo: usa a sua correção pendente do banco de dados, se houver
+function nomesPt(t) {
+  if (!t[3]) return t[1];
+  const out = []; for (const id of t[3]) { const x = byId.get(id); const n = x ? (editOf(x) || x.pt).join(' ').trim() : null; if (n && !out.includes(n)) out.push(n); }
+  return out.length ? out : t[1];
+}
+// ---- Escolhas: verbo no infinitivo impessoal ----
+const INF_IRREG = { 'dê': 'dar', 'faça': 'fazer', 'faz': 'fazer', 'seja': 'ser', 'vá': 'ir', 'vai': 'ir', 'diga': 'dizer', 'diz': 'dizer', 'peça': 'pedir', 'traga': 'trazer', 'ponha': 'pôr', 'põe': 'pôr', 'veja': 'ver', 'vê': 'ver', 'saia': 'sair', 'sai': 'sair', 'siga': 'seguir', 'durma': 'dormir', 'fuja': 'fugir', 'ouça': 'ouvir', 'venha': 'vir', 'vem': 'vir', 'tenha': 'ter', 'tem': 'ter', 'fique': 'ficar', 'esteja': 'estar', 'dá': 'dar', 'sirva': 'servir', 'minta': 'mentir', 'sinta': 'sentir', 'leia': 'ler', 'creia': 'crer', 'perca': 'perder', 'caia': 'cair', 'suba': 'subir', 'cuspa': 'cuspir' };
+const INF_PARA = new Set('para pra pela pelo nada sem com de do da em no na o a os as um uma ainda que onde quem como quando mas e ou só apenas talvez sim não nunca'.split(' '));
+const INF_NAO = new Set('lugar mulher altar colar par mar lar bar ar pior melhor senhor maior menor flor dor cor amor calor favor interior exterior anterior superior inferior qualquer prazer poder dever jantar olhar'.split(' '));
+let INF_SET = null;
+function infSet() {
+  if (INF_SET) return INF_SET; INF_SET = new Set(['pôr', 'dar', 'ir', 'ser', 'ver', 'ter', 'ler', 'vir', 'rir', 'beber', 'comer', 'golpear', 'liderar', 'dançar', 'transar', 'correr', 'lutar', 'atacar', 'rezar', 'orar', 'gritar', 'esperar', 'fugir']);
+  for (const e of E) for (const l of e.pt) for (const w of (visible(l).toLowerCase().match(WORD_RE) || [])) if (w.length >= 4 && /^[a-zà-ÿ]+(?:ar|er|ir)$/.test(w)) INF_SET.add(w);
+  return INF_SET;
+}
+function ehInfinitivo(w) {
+  const l = w.toLowerCase(); const m = l.match(/^([a-zà-ÿ]+)-(se|me|te|nos|vos|lhe|lhes|lo|la|los|las)$/);
+  if (m) return /-l[oa]s?$/.test(l) ? /(á|ê|i|ô)$/.test(m[1]) : /(ar|er|ir|or)$/.test(m[1]);
+  return /^[a-zà-ÿ]+(?:ar|er|ir)$/.test(l) && (!INF_NAO.has(l) || infSet().has(l)) || l === 'pôr';
+}
+// Se a palavra parece um verbo conjugado (imperativo, presente, passado, gerúndio), devolve o infinitivo provável.
+function infDe(w) {
+  const l = w.toLowerCase(); const m = l.match(/^([a-zà-ÿ]+)-(o|a|os|as|se|me|te|lhe|lhes|nos)$/); const b = m ? m[1] : l; const S = infSet();
+  if (INF_IRREG[b]) return INF_IRREG[b];
+  const c = [];
+  const tr = (suf, novos) => { if (b.endsWith(suf) && b.length > suf.length + 1) for (const n of novos) c.push(b.slice(0, -suf.length) + n); };
+  tr('gue', ['gar']); tr('que', ['car']); tr('ce', ['çar']); tr('eie', ['ear']); tr('ge', ['jar']);
+  tr('ça', ['cer', 'çar']); tr('ja', ['gir', 'jar']); tr('ga', ['gar', 'guir', 'zer']); tr('e', ['ar', 'er', 'ir']); tr('a', ['ar', 'er', 'ir']);
+  tr('ando', ['ar']); tr('endo', ['er']); tr('indo', ['ir']); tr('ou', ['ar']); tr('eu', ['er']); tr('iu', ['ir']); tr('am', ['ar']); tr('em', ['er', 'ir']);
+  const hit = c.find(x => S.has(x)); if (hit) return hit;
+  return m ? '' : null; // tem pronome grudado: com certeza é verbo, mesmo sem achar o infinitivo
+}
+function sugInf(inf, pron) { // deixar + o → deixá-lo
+  if (!pron) return inf; if (!/^(o|a|os|as)$/.test(pron)) return inf + '-' + pron;
+  const base = inf === 'pôr' ? 'pô' : inf.replace(/ar$/, 'á').replace(/er$/, 'ê').replace(/ir$/, 'i'); return base + '-l' + pron;
+}
+function checkInfinitivo(e, lines, add) {
+  const ruins = [];
+  for (const op of lines) {
+    if (/^\s*\\[iI]\[/.test(op) || /^\s*\\c\[\d+\]/.test(op)) continue; // itens da loja / nome de item sozinho
+    const t = visible(op).trim().replace(/^\*\s*/, '');
+    if (!t || /["“”]/.test(t) || /^(?:\.\.\.|…|\()/.test(t) || /\?\s*$/.test(t)) continue; // fala, reticências, pergunta
+    const ws = t.match(WORD_RE) || []; if (!ws.length || !/[a-zà-ÿ]/.test(t)) continue;
+    let i = 0; const w0 = ws[0].toLowerCase();
+    if (/^(não|nao|se|me|te|nos|lhe|o|a)$/.test(w0) && ws[1] && ehInfinitivo(ws[1])) continue; // Não fazer / Se esconder
+    if (ehInfinitivo(ws[0])) continue;
+    if (INF_PARA.has(w0)) continue;
+    const inf = infDe(ws[0]); if (!inf) continue;
+    const pron = (w0.match(/-(o|a|os|as|se|me|te|lhe|lhes|nos)$/) || [])[1];
+    if (!inf) { ruins.push(ws[0] + ' → infinitivo'); continue; }
+    const s = sugInf(inf, pron); ruins.push(ws[0] + ' → ' + s.charAt(0).toUpperCase() + s.slice(1));
+  }
+  if (ruins.length) add('infinitivo', [...new Set(ruins)].join(', '));
+}
+function checkTermos(e, lines, add) {
+  if (!e.en) return;
+  if (e.k === 'db' && TERMOS_IDS.has(e.id)) return; // o próprio nome no banco de dados
+  const enT = termsOf(e.en), ptT = termsOf(lines), ptAll = nrmT(lines.join(' ')), vistos = new Set();
+  const temPt = ns => ns.some(p => ptAll.includes(nrmT(p)));
+  if (enT.length === ptT.length) enT.forEach((x, i) => {
+    const t = TERMOS.get(nrmT(x)); if (!t) return; vistos.add(t[0]); const ns = nomesPt(t);
+    if (!ns.some(p => nrmT(p) === nrmT(ptT[i]))) add('termoDb', `${t[0]} → ${ns.join(' / ')} (aqui: ${ptT[i]})`);
+  });
+  else enT.forEach(x => { const t = TERMOS.get(nrmT(x)); if (t && !vistos.has(t[0])) { vistos.add(t[0]); const ns = nomesPt(t); if (!temPt(ns)) add('termoDb', `${t[0]} → ${ns.join(' / ')}`); } });
+  const enTxt = e.en.join(' ').replace(/\\c\[\d+\]/g, '');
+  for (const [re, t] of TERMOS_MULTI) if (!vistos.has(t[0]) && re.test(enTxt)) { vistos.add(t[0]); const ns = nomesPt(t); if (!temPt(ns)) add('termoDb', `${t[0]} → ${ns.join(' / ')} (texto corrido)`); }
+}
 function buildRules() {
   glossRules = []; ownRules = [];
   for (const ln of (S.cfg.gloss || '').split('\n')) { const m = ln.split('='); if (m.length < 2) continue; const pref = m[0].trim(); for (const v of m.slice(1).join('=').split(',').map(s => s.trim()).filter(Boolean)) { try { glossRules.push([new RegExp('(?<![\\wÀ-ÿ])' + v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\wÀ-ÿ])', 'i'), v, pref]); } catch (e) {} } }
@@ -331,6 +415,9 @@ function buildRules() {
 
 function runChecks(e, lines) {
   const out = []; const on = id => !S.cfg.off[id]; const add = (id, msg) => { if (on(id)) out.push([id, msg]); };
+  if ((e.k === 'msg' || e.k === 'scroll') && !lines.some(l => l.trim())) { add('vazio', ''); return out; }
+  if (e.enParte) add('dividido', 'parte ' + e.enParte[0] + ' de ' + e.enParte[1]);
+  if (e.enJunta) add('juntado', e.enJunta + ' balões do inglês');
   const vis = lines.map(visible); const isSentence = e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''));
   const joined = vis.join(e.k === 'choice' ? ' | ' : ' ');
   const words = joined.match(WORD_RE) || [];
@@ -340,6 +427,17 @@ function runChecks(e, lines) {
   if (!e.en && e.k !== 'db') add('semEn', '');
   const ac = [...new Set(words.filter(w => { const l = w.toLowerCase(); return (ACENTO[l] && w.length > 1) || /[a-z](cao|coes)$/.test(l); }))];
   if (ac.length) add('acento', ac.map(w => w + (ACENTO[w.toLowerCase()] ? ' → ' + ACENTO[w.toLowerCase()] : '')).join(', '));
+  if (isSentence) {
+    const cnt = re => (joined.match(re) || []).length;
+    const nv = cnt(/(?<![\wÀ-ÿ])vocês?(?![\wÀ-ÿ])/gi), np = cnt(/(?<![\wÀ-ÿ])(?:seu|sua|seus|suas)(?![\wÀ-ÿ])/gi), ne = cnt(/(?<![\wÀ-ÿ])eu(?![\wÀ-ÿ])/gi);
+    const partes = [nv >= 3 && nv + '× você', np >= 3 && np + '× seu/sua', ne >= 3 && ne + '× eu'].filter(Boolean);
+    if (partes.length) add('vocêDemais', partes.join(', '));
+    for (const [re, sug] of DECALQUES) { const m = joined.match(new RegExp('(?<![\\wÀ-ÿ])(' + re + ')(?![\\wÀ-ÿ])', 'i')); if (m) add('decalque', m[0] + ' → ' + sug); }
+    const longa = joined.split(/[.!?…]+/).map(f => (f.match(WORD_RE) || []).length).reduce((a, b) => Math.max(a, b), 0);
+    if (longa > 35) add('fraseLonga', longa + ' palavras');
+  }
+  if (e.k !== 'db' || /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) checkTermos(e, lines, add);
+  if (e.k === 'choice') checkInfinitivo(e, lines, add);
   for (const [re, sug] of COMUNS) { const m = joined.match(new RegExp('(?<![\\wÀ-ÿ])(' + re + ')(?![\\wÀ-ÿ])', 'i')); if (m) add('comum', m[0] + ' → ' + sug); }
   { const m = vis.map(l => l.match(/\S {2,}\S/)).find(Boolean); if (m) add('espDuplo', '"' + m[0] + '"'); }
   if (vis.some(l => /^ +\S| +$/.test(l) && l.trim())) add('espBorda', '');
@@ -392,10 +490,15 @@ const $ = id => document.getElementById(id);
 let filtered = [], page = 0;
 function fillSelects() {
   const fl = $('qFlag'); fl.innerHTML = '<option value="">Todos os textos</option><option value="*">Qualquer alerta</option><option value="-">Sem alerta</option>' + CHECKS.map(c => `<option value="${c[0]}">${esc(c[1])}</option>`).join('');
+  S.cfg.ign = S.cfg.ign || {};
+  $('qIgn').innerHTML = CHECKS.map(c => `<label><input type="checkbox" data-ign="${c[0]}" ${S.cfg.ign[c[0]] ? 'checked' : ''}>${esc(c[1])}</label>`).join('');
+  ignLabel();
   const kinds = [...new Set(E.map(e => e.k))]; $('qKind').innerHTML = '<option value="">Todos</option>' + kinds.map(k => `<option value="${k}">${esc(KIND[k] || k)}</option>`).join('');
   const locs = new Map(); for (const e of E) { const k = e.f; if (!locs.has(k)) locs.set(k, (e.ctx.map || e.f) + '  (' + e.f + ')'); }
   $('qFile').innerHTML = '<option value="">Todos</option>' + [...locs].map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
 }
+function ignLabel() { const n = CHECKS.filter(c => S.cfg.ign && S.cfg.ign[c[0]]).map(c => c[1]); $('qIgnN').textContent = n.length ? (n.length > 2 ? n.length + ' alertas' : n.join(', ')) : 'nenhum'; }
+document.addEventListener('change', ev => { const c = ev.target.closest('[data-ign]'); if (!c) return; S.cfg.ign = S.cfg.ign || {}; if (c.checked) S.cfg.ign[c.dataset.ign] = 1; else delete S.cfg.ign[c.dataset.ign]; save(); ignLabel(); applyFilter(); });
 function applyFilter(keepPage) {
   const q = $('qText').value, rx = $('qRegex').checked, cs = $('qCase').checked, inEn = $('qEn').checked, raw = $('qRaw').checked;
   let re = null; if (q) { try { re = new RegExp(rx ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), cs ? '' : 'i'); $('qText').style.borderColor = ''; } catch (err) { $('qText').style.borderColor = 'var(--er)'; return; } }
@@ -404,7 +507,8 @@ function applyFilter(keepPage) {
     const e = u.e;
     if (kd && e.k !== kd) return false; if (fi && !u.m.some(x => x.f === fi)) return false;
     if (st && uStatus(u) !== st) return false;
-    if (fl === '*' && !u.fl.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl === '-' && u.fl.length) return false; if (fl && fl !== '*' && fl !== '-' && !u.fl.some(f => f[0] === fl)) return false;
+    const fls = u.fl.filter(f => !(S.cfg.ign && S.cfg.ign[f[0]])); // alertas que contam para o filtro
+    if (fl === '*' && !fls.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl === '-' && fls.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl && fl !== '*' && fl !== '-' && !u.fl.some(f => f[0] === fl)) return false;
     if (re) { const t = (editOf(e) || e.pt).join('\n'); const hay = raw ? t : t.split('\n').map(visible).join('\n'); if (!re.test(hay) && !(inEn && e.en && re.test(e.en.join('\n')))) return false; }
     return true;
   });
@@ -431,7 +535,7 @@ function cardHTML(u) {
   const e = u.e, s = uStatus(u), ed = editOf(e), lines = ed || e.pt, lim = e.k === 'msg' ? limitFor(e) : 0;
   const ptH = lines.map(l => `<span class="ln${lim && ctx && lineWidth(l) > lim ? ' wide' : ''}" title="${lim && ctx ? Math.round(lineWidth(l)) + ' / ' + lim + ' px' : ''}">${render(l) || '&nbsp;'}</span>`).join('');
   const enH = e.en ? e.en.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('') : '';
-  const flags = u.fl.map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}" title="${esc(CHECKS.find(c => c[0] === f[0])[2])}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('');
+  const flags = u.fl.map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}${S.cfg.ign && S.cfg.ign[f[0]] ? ' ignf' : ''}" title="${esc(CHECKS.find(c => c[0] === f[0])[2])}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('');
   const r = S.st[e.id] || {};
   return `<div class="card s-${s}" data-id="${esc(u.id)}">
     <div class="meta"><span class="badge">${esc(KIND[e.k] || e.k)}</span>${u.m.length > 1 ? `<span class="badge" style="border-color:var(--ac)">×${u.m.length}</span>` : ''}${e.ctx.face ? `<span class="badge" title="imagem do rosto (indica quem fala)">rosto: ${esc(e.ctx.face)}</span>` : ''}<span>${where(e)}</span>${s === 'chg' ? '<span class="flag">o texto mudou desde a sua revisão</span>' : ''}${s === 'del' ? '<span class="flag">balão marcado para EXCLUIR</span>' : ''}${flags}</div>
@@ -447,6 +551,7 @@ function cardHTML(u) {
       <button class="btn fx${s === 'fix' ? ' sel' : ''}" data-a="fix">Corrigir</button>
       <button class="btn ig${s === 'ign' ? ' sel' : ''}" data-a="ign">Ignorar</button>
       <button class="btn" data-a="pend">Desmarcar</button>
+      ${e.k === 'msg' && e.lp ? (s === 'del' ? '<button class="btn" data-a="undel">Desfazer exclusão</button>' : '<button class="btn" data-a="del" title="Tira este balão do evento (nesta conversa e nas cópias idênticas dela)">Excluir balão</button>') : ''}
       <span class="spacer"></span>
       ${e.lp ? '<button class="btn" data-a="conv" title="Mostra o diálogo inteiro do evento e permite editar a sequência de balões">Conversa / sequência</button>' : ''}
       <button class="btn" data-a="nota">Nota</button>
@@ -490,12 +595,17 @@ document.addEventListener('click', ev => {
   if (a === 'jump') { const e = byId.get(b.closest('.conv').dataset.id); closeModal(); jumpTo(e); return; }
   const card = b.closest('.card'); const u = card && byU.get(card.dataset.id); if (!u) return; const e = u.e;
   if (a === 'ok' || a === 'ign' || a === 'pend') { uSet(u, a); refreshCard(u); }
+  else if (a === 'del' || a === 'undel') { if (a === 'undel' || confirmDel(e)) delBalao(e, a === 'del'); }
   else if (a === 'fix') { openEdit(card, e); }
   else if (a === 'savefix') {
     const ta = card.querySelector('[data-ta]'); let lines = ta.value.replace(/\r/g, '').split('\n');
     if (e.k === 'choice' && lines.length !== e.pt.length) { alert('Uma escolha precisa manter ' + e.pt.length + ' opção(ões), uma por linha.'); return; }
     while (lines.length > 1 && lines[lines.length - 1] === '' && e.k !== 'choice') lines.pop();
+    if (e.k === 'msg' && e.lp && !lines.some(l => l.trim())) {
+      if (confirm('O balão ficou vazio. No jogo isso aparece como uma caixa de mensagem vazia.\n\nExcluir o balão do evento?')) { delBalao(e, true); return; }
+    }
     if (lines.join('\n') === e.pt.join('\n')) uSet(u, 'ok'); else uSaveFix(u, lines);
+    if (TERMOS_IDS.has(e.id)) { computeAll(); applyFilter(true); } // nome do banco de dados mudou: refaz o alerta de termos
     refreshCard(u);
   }
   else if (a === 'cancel') { card.querySelector('[data-edit]').classList.remove('open'); }
@@ -504,6 +614,18 @@ document.addEventListener('click', ev => {
   else if (a === 'conv') openConv(b.dataset.eid ? byId.get(b.dataset.eid) : e);
 });
 document.addEventListener('change', ev => { if (ev.target.matches('[data-goto]')) { page = (+ev.target.value || 1) - 1; drawList(); window.scrollTo(0, 0); } });
+// Exclui (ou restaura) um balão nesta conversa e nas cópias idênticas dela, como em "Editar sequência".
+function confirmDel(e) {
+  const list = convOf.get(e.grp) || [], j = list.indexOf(e), next = list[j + 1];
+  if (e.k === 'msg' && next && next.k === 'choice' && next.i === e.i + e.n) return confirm('Este balão vem logo antes de uma escolha: se excluir, as opções aparecem sem esse texto acima.\n\nExcluir mesmo assim?');
+  return true;
+}
+function delBalao(e, on) {
+  const list = convOf.get(e.grp) || [e], j = list.indexOf(e);
+  const same = j < 0 ? [e] : convCopies(e.grp).map(l => l && l[j]).filter(x => x && x.k === e.k);
+  for (const x of same) setStatus(x, on ? 'del' : 'pend');
+  save(); buildUnits(); computeAll(); applyFilter(true);
+}
 function openEdit(card, e) {
   const box = card.querySelector('[data-edit]'); box.innerHTML = editHTML(e); box.classList.add('open');
   const ta = box.querySelector('[data-ta]'); const upd = () => {

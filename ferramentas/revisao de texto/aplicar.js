@@ -122,6 +122,8 @@ function planFile(raw, list) {
 // ---------- execução ----------
 const dupSkip = []; { const seen = new Map(); for (const c of corr) { const o = seen.get(c.id); if (!o) seen.set(c.id, c); else { const keep = c.del ? c : o, drop = c.del ? o : c; seen.set(c.id, keep); dupSkip.push(drop); } } corr.splice(0, corr.length, ...seen.values()); }
 for (const d of dupSkip) console.log('Aviso: ' + d.id + ' aparece duas vezes (excluir e editar); fica a exclusão.');
+// correção que deixou um balão sem texto: vira exclusão (senão o jogo mostra uma caixa vazia)
+for (const c of corr) if (!c.del && c.k === 'msg' && Array.isArray(c.novo) && !c.novo.some(l => String(l).trim())) { c.del = true; console.log('Aviso: ' + c.id + ' ficou vazio; o balão será excluído.'); }
 const byFile = new Map(); for (const c of corr) { if (c.del) c.novo = []; if (!byFile.has(c.f)) byFile.set(c.f, []); byFile.get(c.f).push(c); }
 const plans = [];
 for (const [name, dir] of TARGETS) {
