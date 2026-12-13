@@ -1,0 +1,50 @@
+PERGAMINHO VAZIO E "PERGUNTE O QUE QUISER" EM PORTUGUÊS
+=======================================================
+
+O jogo compara o que o jogador digita com palavras fixas em inglês ("O LORD" / "TEACH" / "HURTING").
+Estes scripts acrescentam UM comando de Script nos eventos comuns 84 (Pergaminho vazio) e 188
+(Pergunte o que quiser), logo antes das comparações. Ele converte o que foi digitado em português
+para a palavra em inglês que o evento espera. As comparações em inglês não são tocadas:
+digitar em inglês continua funcionando, e maiúsculas/acentos deixam de importar.
+
+Precisa do Node.js.
+
+
+PASSO A PASSO
+-------------
+1. node gerar-dicionario.js
+   Cria dicionario.json com todas as palavras que o jogo aceita e um rascunho em português, tirado do
+   próprio jogo (o item/habilidade que cada palavra dá e o nome que a mensagem mostra).
+   Rodar de novo não apaga o que você editou.
+
+2. Edite dicionario.json. Para cada palavra em inglês, a lista "pt" tem as formas que o jogador pode
+   digitar. Pode pôr várias (ex.: "FLAGELO", "FLAGELAR"). "revisar": true = ainda não conferido;
+   mude para false quando conferir (é só um lembrete).
+   Grupos: verso1 (O LORD), verso2 (GIVE/TEACH), dar (3ª palavra depois de GIVE),
+   ensinar (3ª depois de TEACH), perguntas (Novos deuses).
+   A digitação aceita no máximo 16 letras: nomes longos precisam de uma forma curta também
+   (ex.: "ENXAME DE GAFANHOTOS" e "GAFANHOTOS").
+
+3. node verificar.js        (ou  node verificar.js --tudo  para listar tudo)
+   Confere conflitos (uma forma apontando para duas palavras), palavras longas demais, e se cada
+   dica escrita no jogo ("O LORD / TEACH / HURTING" nos mapas) leva a uma palavra que funciona.
+   Também roda o código que vai para o jogo com alguns exemplos.
+
+4. Traduza as 13 dicas pela ferramenta de revisão de texto (busque por O LORD), usando formas do
+   dicionário, e rode o verificar.js de novo: elas devem aparecer como "ok".
+
+5. node aplicar.js            → só simula
+   node aplicar.js --gravar   → grava no jogo e no pacote (www/data/CommonEvents.json), com backup
+                                em backups\. Rodar de novo substitui o bloco anterior.
+   --limite=N aumenta o máximo de letras da digitação (teste se a janela comporta).
+
+6. Teste no jogo: com um Pergaminho vazio e uma pena, escreva uma dica em português.
+
+
+ARQUIVOS
+--------
+comum.js            caminhos, normalização e o código que vai para o jogo
+gerar-dicionario.js gera/atualiza dicionario.json
+dicionario.json     o dicionário (o arquivo que você edita)
+verificar.js        confere tudo, não grava nada
+aplicar.js          grava o script nos eventos 84 e 188
