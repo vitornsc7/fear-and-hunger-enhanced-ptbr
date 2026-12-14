@@ -201,7 +201,9 @@ const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en
 const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
 let gram = null; try { gram = JSON.parse(fs.readFileSync(path.join(HERE, 'gramatica.json'), 'utf8')).textos; } catch (e) { }
 let glossario = ''; try { glossario = fs.readFileSync(path.join(HERE, 'glossario.txt'), 'utf8'); } catch (e) {}
-const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram, glossario };
+// Sugestões de melhoria (sugestoes.json): cada uma aponta o texto em português atual e a nova versão.
+let sugestoes = []; try { sugestoes = JSON.parse(fs.readFileSync(path.join(HERE, 'sugestoes.json'), 'utf8')).sugestoes || []; } catch (e) { if (e.code !== 'ENOENT') console.log('Aviso: sugestoes.json inválido (' + e.message + ')'); }
+const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram, glossario, sugestoes };
 const tpl = fs.readFileSync(path.join(HERE, 'modelo.html'), 'utf8');
 
 let skin = '';

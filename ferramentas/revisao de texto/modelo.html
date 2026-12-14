@@ -74,7 +74,7 @@ a.lk:hover { text-decoration:underline; }
 kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padding:0 4px; font-size:12px; }
 .small { font-size:12px; color:var(--mu); }
 .gprev { display:block; width:100%; max-width:960px; margin-top:6px; border-radius:4px; background:#000; }
-.gram { margin-top:6px; display:flex; flex-direction:column; gap:4px; } .gsug { border-left:3px solid var(--wa, #d9a400); padding:3px 8px; background:rgba(255,200,0,.06); } .gsug.est { border-left-color:#6b8cae; background:rgba(100,140,180,.06); } .gsug .btn { padding:1px 8px; margin-left:4px; }
+.gram { margin-top:6px; display:flex; flex-direction:column; gap:4px; } .gsug { border-left:3px solid var(--wa, #d9a400); padding:3px 8px; background:rgba(255,200,0,.06); } .gsug.est { border-left-color:#6b8cae; background:rgba(100,140,180,.06); } .gsug.sg { border-left-color:#5fae6b; background:rgba(95,174,107,.07); } .gsug .btn { padding:1px 8px; margin-left:4px; }
 </style>
 </head>
 <body>
@@ -361,6 +361,7 @@ const CHECKS = [
   ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
   ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
   ['termoPadrao', 'Termo fora do padrão (glossário)', 'Um termo do glossario.txt aparece no inglês, mas o português não usa a tradução padrão dele (no mesmo número: singular ou plural). Edite o glossario.txt e rode o gerar-revisao.bat para mudar a lista.'],
+  ['sugestao', 'Sugestão de melhoria', 'Sugestão de tradução (do arquivo sugestoes.json): sentido diferente do inglês, frase travada ou literal, inconsistência com outros textos. Use "Usar sugestão" para salvar como correção (dá para ajustar depois em Corrigir), ou marque OK para manter o texto atual.'],
   ['termoDb', 'Termo diferente do banco de dados', 'Um nome de habilidade, item, arma, armadura, estado ou inimigo aparece no inglês, mas o português usa outro nome (ou o deixou em inglês). Compara os trechos coloridos um a um e, fora deles, nomes de duas palavras ou mais.'],
   ['vocêDemais', 'Excesso de "você"/possessivos', 'Três ou mais "você", "seu/sua" ou "eu" no mesmo balão: costuma ser tradução palavra por palavra do inglês (em português o sujeito e o possessivo podem ficar implícitos).'],
   ['decalque', 'Decalque do inglês', 'Construções copiadas do inglês que soam estranhas em português (eventualmente = finalmente, realizar que = perceber, em ordem de = para, tomar lugar = acontecer...).'],
@@ -435,6 +436,21 @@ function checkInfinitivo(e, lines, add) {
   }
   if (ruins.length) add('infinitivo', [...new Set(ruins)].join(', '));
 }
+// ---------------- Sugestões de melhoria (sugestoes.json) ----------------
+// Cada sugestão aponta o português atual (linhas) e a versão sugerida; vale para todas as cópias idênticas do texto.
+// Sugestões com "en" só valem quando o inglês também bate (o mesmo português pode ter originais diferentes).
+const SUG = new Map(); for (const g of (D.sugestoes || [])) if (g && Array.isArray(g.pt) && Array.isArray(g.sug)) { const k = g.pt.join('\n'); if (!SUG.has(k)) SUG.set(k, []); SUG.get(k).push(g); }
+const sugDe = e => (SUG.get(e.pt.join('\n')) || []).find(g => (!g.k || g.k === e.k) && (!g.en || (e.en || []).join('\n') === g.en.join('\n')) && (e.k !== 'choice' || g.sug.length === e.pt.length)) || null;
+function sugHTML(e, lines) {
+  const g = sugDe(e); if (!g || S.cfg.off.sugestao) return '';
+  const cur = lines.join('\n');
+  if (cur === g.sug.join('\n')) return '<div class="gram"><div class="gsug sg"><span class="small">Sugestão aplicada.</span></div></div>';
+  if (cur !== e.pt.join('\n')) return '';
+  return `<div class="gram"><div class="gsug sg"><span class="small">Sugestão${g.tipo ? ' · ' + esc(g.tipo) : ''}:</span> <span class="small">${esc(g.motivo || '')}</span>
+    <div class="txt" style="margin:4px 0">${g.sug.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('')}</div>
+    <div class="hint diff">${diffHTML(e.pt.join(' ⏎ '), g.sug.join(' ⏎ '))}</div>
+    <button class="btn fx" data-a="sugapply" title="Salva a sugestão como correção (dá para ajustar depois em Corrigir)">Usar sugestão</button> <button class="btn" data-a="sugedit" title="Abre a edição já com a sugestão, para ajustar antes de salvar">Editar a partir da sugestão</button></div></div>`;
+}
 // ---------------- Glossário de termos (glossario.txt): tradução padrão de cada termo ----------------
 const nrmG = t => ' ' + visible(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’]/g, "'").replace(/'s(?![a-z])/g, '').replace(/s'(?![a-z])/g, 's').replace(/[^a-z0-9']+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
 const GLOS = (() => {
@@ -506,6 +522,7 @@ function runChecks(e, lines) {
   if (e.k !== 'db' || /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) checkTermos(e, lines, add);
   if (e.k !== 'db' || /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) checkGlossario(e, lines, add);
   if (e.k === 'choice') checkInfinitivo(e, lines, add);
+  { const sg = sugDe(e); if (sg && lines.join('\n') === e.pt.join('\n')) add('sugestao', (sg.tipo ? sg.tipo + ': ' : '') + sg.motivo); }
   for (const [re, sug] of COMUNS) { const m = joined.match(new RegExp('(?<![\\wÀ-ÿ])(' + re + ')(?![\\wÀ-ÿ])', 'i')); if (m) add('comum', m[0] + ' → ' + sug); }
   { const m = vis.map(l => l.match(/\S {2,}\S/)).find(Boolean); if (m) add('espDuplo', '"' + m[0] + '"'); }
   if (vis.some(l => /^ +\S| +$/.test(l) && l.trim())) add('espBorda', '');
@@ -629,6 +646,7 @@ function cardHTML(u) {
       ${D.temIngles ? `<div><div class="lbl"><span>Inglês original${e.enParte ? ` <span class="flag info" title="Os tradutores dividiram um balão do inglês em ${e.enParte[1]}. O inglês ao lado é o balão inteiro.">balão dividido: parte ${e.enParte[0]} de ${e.enParte[1]}</span>` : ''}${e.enJunta ? ` <span class="flag info" title="Este balão em português junta ${e.enJunta} balões do inglês.">junta ${e.enJunta} balões do inglês</span>` : ''}</span></div><div class="txt en">${enH || '<span class="small">— não emparelhado —</span>'}</div></div>` : ''}
     </div>
     ${gramHTML(e, lines)}
+    ${sugHTML(e, lines)}
     ${S.cfg.prev && e.k === 'msg' ? '<canvas class="gprev" data-gp></canvas>' : ''}
     ${ed ? `<div class="hint diff" style="margin-top:6px">Original: ${diffHTML(e.pt.join(' ⏎ '), ed.join(' ⏎ '))}</div>` : ''}
     ${r.nota ? `<div class="hint" style="margin-top:4px">Nota: ${esc(r.nota)}</div>` : ''}
@@ -702,6 +720,11 @@ document.addEventListener('click', ev => {
     let nl; if (g.parte >= 0) { const r = gramAplica([cur[g.parte]], g.m, rep); if (!r) return; nl = cur.slice(); nl[g.parte] = r.join(' '); } else { nl = gramAplica(cur, g.m, rep); if (!nl) return; }
     if (nl.join('\n') === e.pt.join('\n')) uSet(u, 'ok'); else uSaveFix(u, nl);
     u.fl = runChecks(e, nl); refreshCard(u);
+  }
+  else if (a === 'sugapply' || a === 'sugedit') {
+    const g = sugDe(e); if (!g) return;
+    if (a === 'sugedit') { openEdit(card, e); const ta = card.querySelector('[data-ta]'); if (ta) { ta.value = g.sug.join('\n'); ta.dispatchEvent(new Event('input', { bubbles: true })); } return; }
+    uSaveFix(u, g.sug.slice()); refreshCard(u);
   }
   else if (a === 'cancel') { card.querySelector('[data-edit]').classList.remove('open'); }
   else if (a === 'restore') { const ta = card.querySelector('[data-ta]'); ta.value = e.pt.join('\n'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
