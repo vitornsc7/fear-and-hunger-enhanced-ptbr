@@ -1,6 +1,6 @@
 # Fear & Hunger — Enhanced PT-BR
 
-Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **áudio corrigido** e uma série de **correções de bugs** do jogo original.
+Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **nivelamento de áudio corrigido** e uma série de **correções de bugs** do jogo original.
 
 A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em português de maneira fácil e de simples instalação.
 
@@ -41,7 +41,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | Parte | O que é |
 |---|---|
 | **Tradução PT-BR** | Todos os diálogos, escolhas, itens, habilidades, armas, armaduras, estados, inimigos, menus e termos do sistema. |
-| **Revisão completa** | Cerca de 96 mil textos revisados por mim (incluindo as caixas pretas de mensagens rápidas), com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
+| **Revisão completa** | Cerca de 96 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
 | **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português. |
 | **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. |
