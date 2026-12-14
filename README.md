@@ -49,7 +49,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
 | **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
-| **Corrida** | Segurar Shift faz o personagem andar (no original ele corria o tempo todo) e os personagens principais ganharam animação de corrida. Veja [Corrida e tocha](#corrida-e-tocha). |
+| **Corrida e tocha** | Segurar Shift faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
 ---
@@ -163,14 +163,10 @@ Dois plugins novos, pequenos, que respeitam as regras do jogo original:
 1. **Corrida** (`PTBR_Corrida.js`)
    - Segurar **Shift** (ou **X** no controle) faz o personagem **andar**. No original ele corria o tempo todo e não havia como andar devagar.
    - Quem decide se dá para correr continua sendo o jogo: sem a habilidade **Corrida**, ou com uma perna faltando, o personagem só anda. A velocidade de corrida é a mesma do original.
-   - **Animação de corrida** para o Mercenário, a Cavaleira, o Sacerdote, o Forasteiro e o Le'garde: com e sem tocha, com braços faltando e também nos seguidores. Com roupa especial (trajes, vestes, armadura de penitência), perna faltando ou outros personagens, fica o sprite de andar.
-   - A troca de sprite é só visual: não mexe no personagem, nos eventos de roupa do jogo nem no save. Pode instalar ou tirar no meio de um jogo salvo.
 2. **Tocha sem braços** (`PTBR_TochaSemBracos.js`)
    - No original, perder os dois braços não apagava a tocha (a luz continuava até o tempo acabar) e dava para acender uma tocha nova mesmo sem braços.
    - Agora a tocha **apaga** quando o personagem principal perde os dois braços (com o som e a mensagem do próprio jogo), e o item **Tocha** fica indisponível enquanto ele estiver sem braços.
    - Perder só um braço não muda nada: ele segura a tocha na outra mão.
-
-As folhas de sprite de corrida vêm do *Dash Rebalance Mod* (ver [Créditos](#créditos)). Do mod foi usada **só a arte**: ele também mudava o funcionamento da corrida (estamina, corrida em 8 direções, pausa nos eventos de roupa), e isso foi deixado de fora para manter o jogo fiel ao original.
 
 Detalhes em [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha).
 
@@ -223,7 +219,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
-| [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida e da tocha sem braços e as folhas de sprite de corrida. |
+| [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida (Shift para andar) e da tocha sem braços. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas. |
 | [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo três teclas. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. Não vai no patch. |
@@ -241,7 +237,7 @@ ferramentas/                 ferramenta de revisão de texto (e glossário de te
 scripts de montagem/         scripts que montam e corrigem o pacote
   pergaminho/                dicionário do Pergaminho vazio em português
   widescreen/                correções de posição do widescreen
-  corrida e tocha/           corrida com Shift para andar, animação de corrida e tocha sem braços
+  corrida e tocha/           Shift para andar e tocha sem braços
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
   correcoes de mapa/         correções de colisão dos mapas
   depuracao/                 teclas de teste F7/F8/F9 (não vai no patch)
@@ -261,7 +257,6 @@ O pacote pronto (pasta `www`) não fica no repositório: ele é publicado em [Re
 **Mods integrados**
 - **Tradução PT-BR original**: feita e organizada por **Emílio** (@insetonarrando). Créditos estendidos abaixo.
 - **Fear & Hunger Widescreen Mod**: [Nexus Mods #9](https://www.nexusmods.com/fearandhunger/mods/9).
-- **Dash Rebalance Mod**: [Nexus Mods #122](https://www.nexusmods.com/fearandhunger/mods/122). Só as folhas de sprite de corrida foram usadas; o código da corrida é deste patch.
 - **Audio Fix Mod**, de **ADarkRaccoon**: [Nexus Mods #60](https://www.nexusmods.com/fearandhunger/mods/60). Só a parte de áudio foi incluída, para manter a compatibilidade com a tradução e o widescreen.
 - **Fear & Hunger Bug Fix Mod**, de **Frapollo94**: [itch.io](https://frapollo94.itch.io/fear-hunger-bug-fix-mod). Só as correções que não mexem em texto.
 - Plugins do RPG Maker usados pelo jogo e pelas correções: **Yanfly** (YEP, incluindo `YEP_AutoPassiveStates`), **Galv** (`Galv_ExAgiTurn` v1.1) e os demais autores listados no `plugins.js`.

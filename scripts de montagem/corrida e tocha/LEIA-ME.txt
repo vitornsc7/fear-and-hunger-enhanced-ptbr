@@ -8,10 +8,6 @@ Dois plugins pequenos, fiéis às regras do jogo original:
        tempo todo e não tinha como andar devagar.
      - Quem decide se dá para correr continua sendo o jogo: sem a habilidade Corrida, ou com
        uma perna faltando, o personagem só anda. A velocidade de corrida é a do original.
-     - Animação de corrida para o Mercenário, a Cavaleira, o Sacerdote sombrio, o Forasteiro
-       e o Capitão (com e sem tocha, com braços faltando), também nos seguidores.
-       Com roupa especial, perna faltando ou outros personagens, fica o sprite de andar.
-     - A troca de sprite é só visual: não mexe no personagem, nos eventos de roupa nem no save.
 
   2. PTBR_TochaSemBracos.js
      - No original, perder os dois braços não apagava a tocha e dava para acender uma nova sem
@@ -19,15 +15,11 @@ Dois plugins pequenos, fiéis às regras do jogo original:
        indisponível enquanto o personagem principal estiver sem os dois braços.
      - Perder só um braço não muda nada: ele segura a tocha na outra mão.
 
-Créditos
---------
-As folhas de sprite de corrida (sprites/DR_*_dash.rpgmvp) vêm do "Dash Rebalance Mod"
-(Nexus Mods, Fear & Hunger, mod #122): https://www.nexusmods.com/fearandhunger/mods/122
-Deste mod foram usadas só as folhas de sprite; o código dos plugins é outro.
-
 Como usar
 ---------
   node corrigir.js            simula e mostra o que mudaria
   node corrigir.js --gravar   grava no jogo instalado e no pacote (www/), com backup em backups/
 
 Pode rodar de novo quando quiser: o que já está instalado não muda.
+(Uma versão anterior instalava folhas de sprite de corrida, img/characters/DR_*_dash.rpgmvp;
+o corrigir.js remove esses arquivos se ainda estiverem lá.)
