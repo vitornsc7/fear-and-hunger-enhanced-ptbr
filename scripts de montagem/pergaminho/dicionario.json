@@ -1380,10 +1380,11 @@
     },
     "DASH": {
       "pt": [
-        "ESQUIVA"
+        "CORRIDA",
+        "DASH"
       ],
       "revisar": true,
-      "obs": "habilidade 71 \"Esquiva\" · mensagem do jogo: \"Esquiva\""
+      "obs": "habilidade 71 \"Corrida\" · mensagem do jogo: \"Corrida\""
     },
     "LOCKPICKING": {
       "pt": [
