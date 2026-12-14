@@ -73,6 +73,8 @@ a.lk:hover { text-decoration:underline; }
 .help p, .help li { color:#cfd3d8; }
 kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padding:0 4px; font-size:12px; }
 .small { font-size:12px; color:var(--mu); }
+.gprev { display:block; width:100%; max-width:960px; margin-top:6px; border-radius:4px; background:#000; }
+.gram { margin-top:6px; display:flex; flex-direction:column; gap:4px; } .gsug { border-left:3px solid var(--wa, #d9a400); padding:3px 8px; background:rgba(255,200,0,.06); } .gsug.est { border-left-color:#6b8cae; background:rgba(100,140,180,.06); } .gsug .btn { padding:1px 8px; margin-left:4px; }
 </style>
 </head>
 <body>
@@ -99,6 +101,7 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
     <div class="chk"><input type="checkbox" id="qEn"><span>Buscar também no inglês</span></div>
     <div class="chk"><input type="checkbox" id="qRaw"><span>Buscar no texto com códigos (\c[2]…)</span></div>
     <div class="chk"><input type="checkbox" id="qGroup" checked><span>Agrupar textos repetidos</span></div>
+    <div class="chk"><input type="checkbox" id="qPrev"><span>Mostrar prévia do jogo nos balões</span></div>
     <label>Alerta</label>
     <select id="qFlag"></select>
     <details id="qIgnBox" class="ignbox"><summary title="Alertas marcados aqui não contam para o filtro de alerta (continuam aparecendo nos cartões)">Ignorar no filtro: <span id="qIgnN">nenhum</span></summary><div id="qIgn"></div></details>
@@ -160,6 +163,11 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
     <p class="hint">Uma por linha: <span class="code">nome da regra = expressão regular</span> (sem diferenciar maiúsculas). Ex.: <span class="code">fazem tempo = \bfazem \d+ (anos|dias|meses)</span></p>
     <textarea id="cRules" rows="6"></textarea>
     <div style="margin-top:10px"><button class="btn" id="bApplyCfg">Aplicar ajustes</button> <span class="small" id="cfgMsg"></span></div>
+    <h3>Reorganizar quebras de linha (widescreen)</h3>
+    <p class="hint">As mensagens foram quebradas para a tela antiga (816 px). Isto junta as linhas de cada balão e quebra de novo, até o limite de letras abaixo (e nunca passando da largura da caixa). Quebras de propósito ficam: a linha com o nome de quem fala, listas, falas separadas e linhas curtas que terminam uma frase. Balões com mudança de tamanho de fonte ou recuo são pulados. O resultado vira correção pendente, que você revisa pelo filtro de alerta "Quebra reorganizada".</p>
+    <div style="display:flex; gap:8px; align-items:end; flex-wrap:wrap"><div><label class="small">Máx. de letras por linha</label><input type="number" id="qbMax" value="75" style="width:90px"></div>
+      <button class="btn" id="bQbSim">Simular (amostra)</button><button class="btn fx" id="bQbApply">Aplicar em todos os balões</button><button class="btn" id="bQbUndo">Desfazer reorganização</button></div>
+    <div id="qbOut" style="margin-top:8px"></div>
     <h3>Dados</h3>
     <p class="small" id="dataInfo"></p>
     <button class="btn" id="bReset" style="border-color:var(--er)">Apagar todo o progresso salvo neste navegador</button>
@@ -223,10 +231,35 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '
 const hash = s => { let h = 5381; for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return h.toString(36); };
 
 // ---------------- Estado ----------------
-const DEF_CFG = { off: { espBorda: 1 }, ign: {}, box: 1280, pad: 48, face: 168, maxLin: 3, gloss: '', rules: '' };
+const DEF_CFG = { off: { espBorda: 1, estiloLT: 1 }, ign: {}, box: 1280, pad: 48, face: 168, maxLin: 3, gloss: '', rules: '' };
 let S = { st: {}, cfg: JSON.parse(JSON.stringify(DEF_CFG)) };
 try { const s = JSON.parse(localStorage.getItem(LS)); if (s) { S.st = s.st || {}; S.cfg = Object.assign({}, DEF_CFG, s.cfg || {}); } } catch (e) {}
-let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) { alert('Não consegui salvar no navegador: ' + e.message + '\nExporte o progresso agora.'); } }, 200); };
+// O progresso fica no IndexedDB (sem o limite de ~5 MB do localStorage). O localStorage só é lido uma vez, para migrar.
+const IDB = {
+  db: null,
+  open() { return new Promise((res, rej) => { const q = indexedDB.open('fh-revisao', 1); q.onupgradeneeded = () => q.result.createObjectStore('kv'); q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error); }); },
+  req(mode, fn) { return new Promise((res, rej) => { const tx = this.db.transaction('kv', mode); const q = fn(tx.objectStore('kv')); tx.oncomplete = () => res(q.result); tx.onerror = tx.onabort = () => rej(tx.error || q.error); }); },
+  get(k) { return this.req('readonly', s => s.get(k)); },
+  put(k, v) { return this.req('readwrite', s => s.put(v, k)); }
+};
+async function loadIDB() {
+  try {
+    IDB.db = await IDB.open();
+    // Se ainda houver progresso no localStorage, ele é o mais recente (só existe antes da migração): vai para o IndexedDB.
+    if (localStorage.getItem(LS)) { await IDB.put(LS, JSON.parse(JSON.stringify(S))); localStorage.removeItem(LS); }
+    else { const s = await IDB.get(LS); if (s) { S.st = s.st || {}; S.cfg = Object.assign({}, DEF_CFG, s.cfg || {}); } }
+  } catch (e) { IDB.db = null; }
+}
+const idbPronto = loadIDB(); // começa já; o início da página e o salvar esperam terminar
+let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(async () => {
+  await idbPronto;
+  try {
+    if (IDB.db) await IDB.put(LS, JSON.parse(JSON.stringify(S)));
+    else localStorage.setItem(LS, JSON.stringify(S));
+  } catch (e) { alert('Não consegui salvar no navegador: ' + e.message + '\nExporte o progresso agora.'); }
+}, 200); };
+// Reorganização de quebra: guarda só a "assinatura" do resultado (antes guardava o texto inteiro de novo)
+const qbIntacto = r => !!(r && r.qb && r.t && (r.qbH ? hash(r.t.join('\n')) === r.qbH : r.t.join('\n') === r.qbRes));
 
 // Reencaixa marcações quando as posições mudaram (ex.: depois de aplicar correções que tiraram/puseram linhas ou balões).
 function reconcile() {
@@ -315,6 +348,9 @@ const CHECKS = [
   ['larga', 'Linha larga demais', 'A linha passa da largura da caixa de mensagem (medida com a fonte do jogo).'],
   ['linhasEn', 'Nº de linhas diferente do inglês', 'O texto traduzido tem uma quantidade de linhas diferente do original em inglês (linhas vazias no fim não contam).'],
   ['dividido', 'Balão dividido', 'Informativo: os tradutores quebraram um balão do inglês em vários. Cada parte aparece com este aviso; o inglês ao lado é o balão inteiro.'],
+  ['gramatica', 'Gramática (LanguageTool)', 'Concordância, regência, crase e palavras confundidas, segundo o LanguageTool (gerado pelo gramatica.js). Cada apontamento traz a sugestão; clique nela para aplicar como correção.'],
+  ['estiloLT', 'Estilo (LanguageTool)', 'Sugestões de estilo do LanguageTool (ex.: "apenas" → "somente", ordem do advérbio). Não são erros; desligado por padrão.'],
+  ['quebraAuto', 'Quebra reorganizada', 'Informativo: as quebras de linha deste balão foram refeitas automaticamente para o widescreen. Revise e marque OK, ajuste, ou desfaça em Regras.'],
   ['juntado', 'Balões juntados', 'Informativo: este balão junta vários balões do inglês num só.'],
   ['vazio', 'Balão vazio', 'A correção deixou o balão sem texto: no jogo aparece uma caixa de mensagem vazia. Use "Excluir balão".'],
   ['linhas', 'Linhas demais no balão', 'O balão passa do máximo de linhas (padrão 3, ajustável em Regras e ajustes).'],
@@ -330,7 +366,7 @@ const CHECKS = [
   ['semEn', 'Sem original em inglês', 'Não foi possível emparelhar com o inglês (informativo).'],
 ];
 const CHECK_NAME = Object.fromEntries(CHECKS.map(c => [c[0], c[1]]));
-const INFO_CHECKS = new Set(['semEn', 'dividido', 'juntado']);
+const INFO_CHECKS = new Set(['semEn', 'dividido', 'juntado', 'quebraAuto']);
 const WORD_RE = /[A-Za-zÀ-ÖØ-öø-ÿ]+(?:['’-][A-Za-zÀ-ÖØ-öø-ÿ]+)*/g;
 let typoSet = new Map(), glossRules = [], ownRules = [];
 
@@ -416,6 +452,8 @@ function buildRules() {
 function runChecks(e, lines) {
   const out = []; const on = id => !S.cfg.off[id]; const add = (id, msg) => { if (on(id)) out.push([id, msg]); };
   if ((e.k === 'msg' || e.k === 'scroll') && !lines.some(l => l.trim())) { add('vazio', ''); return out; }
+  { const r = S.st[e.id]; if (r && r.s === 'fix' && qbIntacto(r)) add('quebraAuto', r.qb.t ? 'sobre sua correção' : ''); }
+  for (const { m, parte } of gramDe(e, lines)) add(gramEstilo(m) ? 'estiloLT' : 'gramatica', (parte >= 0 ? 'opção ' + (parte + 1) + ': ' : '') + '«' + m.t + '» → ' + (m.s[0] ?? '?'));
   if (e.enParte) add('dividido', 'parte ' + e.enParte[0] + ' de ' + e.enParte[1]);
   if (e.enJunta) add('juntado', e.enJunta + ' balões do inglês');
   const vis = lines.map(visible); const isSentence = e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''));
@@ -543,6 +581,8 @@ function cardHTML(u) {
       <div><div class="lbl"><span>Português${ed ? ' (com sua correção)' : ''}</span></div><div class="txt">${ptH}</div></div>
       ${D.temIngles ? `<div><div class="lbl"><span>Inglês original${e.enParte ? ` <span class="flag info" title="Os tradutores dividiram um balão do inglês em ${e.enParte[1]}. O inglês ao lado é o balão inteiro.">balão dividido: parte ${e.enParte[0]} de ${e.enParte[1]}</span>` : ''}${e.enJunta ? ` <span class="flag info" title="Este balão em português junta ${e.enJunta} balões do inglês.">junta ${e.enJunta} balões do inglês</span>` : ''}</span></div><div class="txt en">${enH || '<span class="small">— não emparelhado —</span>'}</div></div>` : ''}
     </div>
+    ${gramHTML(e, lines)}
+    ${S.cfg.prev && e.k === 'msg' ? '<canvas class="gprev" data-gp></canvas>' : ''}
     ${ed ? `<div class="hint diff" style="margin-top:6px">Original: ${diffHTML(e.pt.join(' ⏎ '), ed.join(' ⏎ '))}</div>` : ''}
     ${r.nota ? `<div class="hint" style="margin-top:4px">Nota: ${esc(r.nota)}</div>` : ''}
     ${placesHTML(u)}
@@ -565,7 +605,7 @@ function editHTML(e) {
   const lim = e.k === 'choice' ? 'Uma opção por linha — mantenha ' + e.pt.length + ' linha(s).' : e.k === 'db' ? 'Use várias linhas só se o original também tiver.' : 'Cada linha = uma linha da caixa. Pode adicionar ou remover linhas.';
   return `<textarea data-ta spellcheck="true" lang="pt-BR">${esc(ed.join('\n'))}</textarea>
     <div class="hint">${lim} O corretor ortográfico do navegador sublinha palavras desconhecidas aqui. Os alertas abaixo são refeitos enquanto você digita.</div>
-    <div class="txt" data-prev style="margin-top:6px"></div><div class="meta" data-fl style="margin-top:4px"></div>
+    <div class="txt" data-prev style="margin-top:6px"></div>${e.k === 'msg' ? '<canvas class="gprev" data-gpe></canvas>' : ''}<div class="meta" data-fl style="margin-top:4px"></div>
     <div class="actions"><button class="btn fx" data-a="savefix">Salvar correção</button><button class="btn" data-a="cancel">Cancelar</button><button class="btn" data-a="restore">Voltar ao original</button></div>`;
 }
 function diffHTML(a, b) { // diff por palavras
@@ -584,9 +624,9 @@ function pagerHTML() {
 function drawList() {
   const per = +$('qPer').value; const pages = Math.max(1, Math.ceil(filtered.length / per)); page = Math.min(Math.max(0, page), pages - 1);
   $('list').innerHTML = filtered.slice(page * per, page * per + per).map(cardHTML).join('') || '<p class="hint">Nenhum texto com esses filtros.</p>';
-  $('pagerTop').innerHTML = $('pagerBot').innerHTML = pagerHTML();
+  $('pagerTop').innerHTML = $('pagerBot').innerHTML = pagerHTML(); paintPreviews($('list'));
 }
-function refreshCard(u) { const el = document.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`); u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(u); el.replaceWith(tmp.firstElementChild); } stats(); }
+function refreshCard(u) { const el = document.querySelector(`.card[data-id="${CSS.escape(u.id)}"]`); u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); if (el) { const tmp = document.createElement('div'); tmp.innerHTML = cardHTML(u); const nel = tmp.firstElementChild; el.replaceWith(nel); paintPreviews(nel.parentNode || document); } stats(); }
 
 document.addEventListener('click', ev => {
   const p = ev.target.closest('[data-p]'); if (p) { page = +p.dataset.p; drawList(); window.scrollTo(0, 0); return; }
@@ -607,6 +647,13 @@ document.addEventListener('click', ev => {
     if (lines.join('\n') === e.pt.join('\n')) uSet(u, 'ok'); else uSaveFix(u, lines);
     if (TERMOS_IDS.has(e.id)) { computeAll(); applyFilter(true); } // nome do banco de dados mudou: refaz o alerta de termos
     refreshCard(u);
+  }
+  else if (a === 'gapply') {
+    const cur = editOf(e) || e.pt; const g = gramDe(e, cur).filter(({ m }) => !(gramEstilo(m) ? S.cfg.off.estiloLT : S.cfg.off.gramatica))[+b.dataset.gi]; if (!g) return;
+    const rep = g.m.s[+b.dataset.si];
+    let nl; if (g.parte >= 0) { const r = gramAplica([cur[g.parte]], g.m, rep); if (!r) return; nl = cur.slice(); nl[g.parte] = r.join(' '); } else { nl = gramAplica(cur, g.m, rep); if (!nl) return; }
+    if (nl.join('\n') === e.pt.join('\n')) uSet(u, 'ok'); else uSaveFix(u, nl);
+    u.fl = runChecks(e, nl); refreshCard(u);
   }
   else if (a === 'cancel') { card.querySelector('[data-edit]').classList.remove('open'); }
   else if (a === 'restore') { const ta = card.querySelector('[data-ta]'); ta.value = e.pt.join('\n'); ta.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -631,6 +678,7 @@ function openEdit(card, e) {
   const ta = box.querySelector('[data-ta]'); const upd = () => {
     const lines = ta.value.replace(/\r/g, '').split('\n'); const lim = e.k === 'msg' ? limitFor(e) : 0;
     box.querySelector('[data-prev]').innerHTML = lines.map(l => `<span class="ln${lim && ctx && lineWidth(l) > lim ? ' wide' : ''}" title="${lim && ctx ? Math.round(lineWidth(l)) + ' / ' + lim + ' px' : ''}">${render(l) || '&nbsp;'}</span>`).join('');
+    const gpe = box.querySelector('[data-gpe]'); if (gpe && ctx) paintGame(gpe, e, lines);
     box.querySelector('[data-fl]').innerHTML = runChecks(e, lines).map(f => `<span class="flag${INFO_CHECKS.has(f[0]) ? ' info' : ''}">${esc(CHECK_NAME[f[0]])}${f[1] ? ': ' + esc(f[1]) : ''}</span>`).join('') || '<span class="small">sem alertas</span>';
   };
   ta.addEventListener('input', upd); upd(); ta.focus();
@@ -793,14 +841,209 @@ let ft; ['qText'].forEach(i => $(i).addEventListener('input', () => { clearTimeo
 ['qRegex', 'qCase', 'qEn', 'qRaw', 'qFlag', 'qStatus', 'qKind', 'qFile'].forEach(i => $(i).addEventListener('change', () => applyFilter()));
 $('qPer').addEventListener('change', () => { page = 0; drawList(); });
 $('qGroup').addEventListener('change', () => { buildUnits(); computeAll(); applyFilter(); });
+$('qPrev').addEventListener('change', () => { S.cfg.prev = $('qPrev').checked; save(); drawList(); });
 $('tOnlyVar').addEventListener('change', drawTerms);
+
+// ---------------- Gramática (LanguageTool) ----------------
+// Resultados gerados por gramatica.js, guardados pela chave normalizada do texto (linhas aparadas e juntas com espaço).
+const GRAM = D.gram || {};
+const GRAM_ESTILO = new Set(['APENAS_SOMENTE', 'EU_NÓS_REMOVAL', 'REMOVER_EU_NÓS', 'MORRER_PERECER_FALECER', 'COLOCAÇÃO_ADVÉRBIO', 'DENTRO_DE_DA_DAS_DO_DOS_EM_NA_NAS_NO_NOS', 'POTENTIAL_WORDINESS', 'QUE_ESTAR_ADVERB_ADVERB', 'PARA-POR_TER_PARTICIPIO-PASSADO', 'DEPOIS_DE_APÓS', 'FORMAL_PRA_PARA', 'QUALQUER_QUE_SEJA', 'SER_CAPAZ_DE_CONSEGUIR', 'QUE_VERBO', 'OK_EM_MINUSCULA', 'PHRASAL_VERB_COM', 'IRREGULAR_FEMININE_FORMS', 'DE_PRESSA', 'COLOCACAO_PRONOMINAL_COM_ATRATOR_SIMPLES', 'PT_COLOUR_HYPHENATION_AZUL_CLARO', 'PT_COLOUR_HYPHENATION_AMARELO_ESCURO', 'DIACRITICS', 'PARASITO_BR', 'IRREGULAR_PAST_PARTICIPLES', 'HOMONYM_ASSO_10']);
+const gramEstilo = m => GRAM_ESTILO.has(m.r) || /^PT_COLOUR/.test(m.r) || m.it === 'style' || m.it === 'locale-violation';
+function normMap(lines) {
+  let s = ''; const map = [];
+  lines.forEach((l, li) => {
+    const t = l.replace(/\u200B/g, ''); const a = t.length - t.trimStart().length, b = t.trimEnd().length;
+    if (s && !s.endsWith(' ')) { s += ' '; map.push([li, -1]); }
+    for (let ci = a; ci < b; ci++) { const ch = t[ci]; if (ch === ' ' && s.endsWith(' ')) continue; s += ch; map.push([li, ci]); }
+  });
+  return { s, map };
+}
+// Apontamentos do texto atual: [{m, parte}] — parte = índice da opção (escolhas) ou -1 (balão inteiro)
+function gramDe(e, lines) {
+  const out = [];
+  if (e.k === 'choice') lines.forEach((l, i) => { for (const m of GRAM[normMap([l]).s] || []) out.push({ m, parte: i }); });
+  else if (e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''))) for (const m of GRAM[normMap(lines).s] || []) out.push({ m, parte: -1 });
+  return out;
+}
+// Troca o trecho [o, o+l) do texto normalizado por rep, devolvendo as linhas novas (mantém as quebras fora do trecho)
+function gramAplica(lines, m, repTxt) {
+  const { s, map } = normMap(lines);
+  // troca só a parte que difere (prefixo/sufixo iguais ficam), para não apagar códigos como \c[2] no meio do trecho
+  const R = s.substr(m.o, m.l), vis = []; { const re = /\\(?:[A-Za-z]+(?:\[[^\]]*\]|<[^>]*>)?|[{}.|!><^$])/g; let k = 0, mm; while ((mm = re.exec(R))) { for (; k < mm.index; k++) vis.push(k); k = re.lastIndex; } for (; k < R.length; k++) vis.push(k); }
+  const T = vis.map(i => R[i]).join(''); let p = 0, q = 0;
+  while (p < T.length && p < repTxt.length && T[p] === repTxt[p]) p++;
+  while (q < T.length - p && q < repTxt.length - p && T[T.length - 1 - q] === repTxt[repTxt.length - 1 - q]) q++;
+  const r0 = p < T.length ? vis[p] : R.length, r1 = T.length - q > p ? vis[T.length - q - 1] + 1 : r0;
+  if (/\\/.test(R.slice(r0, r1))) { alert('O trecho tem um código (cor, nome...) no meio da parte que muda. Corrija este à mão com "Corrigir".'); return null; }
+  const o2 = m.o + r0, l2 = r1 - r0, rep = repTxt.slice(p, repTxt.length - q);
+  if (!l2) { // só inserção: encaixa no ponto certo
+    const pv = map[o2 - 1], nx = map[o2]; let li, ci;
+    if (pv && pv[1] >= 0) { li = pv[0]; ci = pv[1] + 1; } else if (nx && nx[1] >= 0) { li = nx[0]; ci = nx[1]; } else return null;
+    const out = lines.slice(); out[li] = out[li].slice(0, ci) + rep + out[li].slice(ci); return gramLeva(s, out, m, o2, 0, rep);
+  }
+  m = Object.assign({}, m, { _orig: m, o: o2, l: l2 }); let a = m.o, b = m.o + m.l - 1;
+  while (a <= b && map[a][1] < 0) a++; while (b >= a && map[b][1] < 0) b--;
+  if (a > b) return null;
+  const [la, ca] = map[a], [lb, cb] = map[b]; const out = lines.slice();
+  out.splice(la, lb - la + 1, out[la].slice(0, ca) + rep + out[lb].slice(cb + 1));
+  return gramLeva(s, out, m._orig, m.o, m.l, rep);
+}
+// leva os outros apontamentos do texto para o texto novo (deslocando as posições)
+function gramLeva(s, out, orig, o, l, rep) {
+  const ns = normMap(out).s, exp = s.slice(0, o) + rep + s.slice(o + l);
+  if (ns === exp && !GRAM[ns]) { const d = rep.length - l; const rest = (GRAM[s] || []).filter(x => x !== orig && (x.o + x.l <= orig.o || x.o >= orig.o + orig.l)).map(x => Object.assign({}, x, { o: x.o >= orig.o + orig.l ? x.o + d : x.o })); if (rest.length) GRAM[ns] = rest; }
+  return out;
+}
+function gramHTML(e, lines) {
+  const gs = gramDe(e, lines).filter(({ m }) => !(gramEstilo(m) ? S.cfg.off.estiloLT : S.cfg.off.gramatica)); if (!gs.length) return '';
+  return `<div class="gram">${gs.map(({ m, parte }, gi) => `<div class="gsug${gramEstilo(m) ? ' est' : ''}"><span class="small">${gramEstilo(m) ? 'Estilo' : 'Gramática'}${parte >= 0 ? ' · opção ' + (parte + 1) : ''}:</span> <b>«${esc(m.t)}»</b> <span class="small">${esc(m.msg)}</span> ${m.s.map((x, si) => `<button class="btn fx" data-a="gapply" data-gi="${gi}" data-si="${si}" title="Trocar «${esc(m.t)}» por «${esc(x)}» e salvar como correção">${esc(x) || '(apagar)'}</button>`).join(' ')}</div>`).join('')}</div>`;
+}
+
+// ---------------- Prévia do balão no jogo (1280x720) ----------------
+const GW = 1280, GH = 720, GPAD = 18, GLH = 36, GFS = 28, GROWS = 4, GFACE = 168;
+const SKIN = new Image(); let skinCtx = null;
+SKIN.onload = () => { const c = document.createElement('canvas'); c.width = SKIN.width; c.height = SKIN.height; skinCtx = c.getContext('2d'); skinCtx.drawImage(SKIN, 0, 0); paintPreviews(document); };
+if ('__SKIN_BASE64__'.length > 40) SKIN.src = 'data:image/png;base64,__SKIN_BASE64__';
+function skinColor(n) {
+  if (!skinCtx) return COLORS[n] || '#fff';
+  const d = skinCtx.getImageData(96 + (n % 8) * 12 + 6, 144 + Math.floor(n / 8) * 12 + 6, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`;
+}
+function drawGameWindow(c, x, y, w, h) {
+  if (!skinCtx) { c.fillStyle = 'rgba(20,20,30,.85)'; c.fillRect(x, y, w, h); c.strokeStyle = '#999'; c.strokeRect(x + 1, y + 1, w - 2, h - 2); return; }
+  c.save(); c.globalAlpha = 192 / 255; c.drawImage(SKIN, 0, 0, 96, 96, x + 2, y + 2, w - 4, h - 4);
+  for (let yy = 0; yy < h - 4; yy += 96) for (let xx = 0; xx < w - 4; xx += 96) { const ww = Math.min(96, w - 4 - xx), hh = Math.min(96, h - 4 - yy); c.drawImage(SKIN, 0, 96, ww, hh, x + 2 + xx, y + 2 + yy, ww, hh); }
+  c.restore();
+  const s = 96, m = 24, sx = 96;
+  c.drawImage(SKIN, sx + m, 0, s - 2 * m, m, x + m, y, w - 2 * m, m); c.drawImage(SKIN, sx + m, s - m, s - 2 * m, m, x + m, y + h - m, w - 2 * m, m);
+  c.drawImage(SKIN, sx, m, m, s - 2 * m, x, y + m, m, h - 2 * m); c.drawImage(SKIN, sx + s - m, m, m, s - 2 * m, x + w - m, y + m, m, h - 2 * m);
+  c.drawImage(SKIN, sx, 0, m, m, x, y, m, m); c.drawImage(SKIN, sx + s - m, 0, m, m, x + w - m, y, m, m);
+  c.drawImage(SKIN, sx, s - m, m, m, x, y + h - m, m, m); c.drawImage(SKIN, sx + s - m, s - m, m, m, x + w - m, y + h - m, m, m);
+}
+function drawDim(c, x, y, w, h) {
+  const m = GPAD / 2, c1 = 'rgba(0,0,0,0.6)', c2 = 'rgba(0,0,0,0)';
+  let g = c.createLinearGradient(0, y, 0, y + m); g.addColorStop(0, c2); g.addColorStop(1, c1); c.fillStyle = g; c.fillRect(x, y, w, m);
+  c.fillStyle = c1; c.fillRect(x, y + m, w, h - 2 * m);
+  g = c.createLinearGradient(0, y + h - m, 0, y + h); g.addColorStop(0, c1); g.addColorStop(1, c2); c.fillStyle = g; c.fillRect(x, y + h - m, w, m);
+}
+// Desenha uma linha com os códigos de controle (cores, nomes, ícones, tamanho da fonte). Devolve a largura.
+function drawGameLine(c, line, x, y, st) {
+  const re = /\\(?:([cC])\[(\d+)\]|([NnPpVv])\[(\d+)\]|([iI])\[(\d+)\]|(G)|([{}])|([.|!><^$])|([A-Za-z]+(?:\[[^\]]*\]|<[^>]*>)?))/g;
+  let m, last = 0, cx = x;
+  const txt = t => { if (!t) return; c.font = st.fs + 'px GameFontRev, serif'; c.lineWidth = 4; c.strokeStyle = 'rgba(0,0,0,0.5)'; c.lineJoin = 'round';
+    const by = y + GLH - (GLH - st.fs * 0.7) / 2; c.strokeText(t, cx, by); c.fillStyle = st.col; c.fillText(t, cx, by); cx += c.measureText(t).width; };
+  while ((m = re.exec(line))) {
+    txt(line.slice(last, m.index)); last = re.lastIndex;
+    if (m[1]) st.col = skinColor(+m[2]);
+    else if (m[3]) { const k = m[3].toUpperCase(); txt(k === 'N' ? (D.actors[+m[4]] || 'Nome') : k === 'P' ? 'Fulano' : '0'); }
+    else if (m[5]) { c.fillStyle = 'rgba(255,255,255,.15)'; c.fillRect(cx + 2, y + 2, 28, 28); c.strokeStyle = '#888'; c.strokeRect(cx + 2, y + 2, 28, 28); cx += 32; }
+    else if (m[7]) txt('G');
+    else if (m[8]) st.fs = Math.max(12, Math.min(96, st.fs + (m[8] === '{' ? 12 : -12)));
+  }
+  txt(line.slice(last)); return cx - x;
+}
+// Pinta o balão como ele aparece no jogo: posição (topo/meio/embaixo), fundo (janela/escuro/transparente), rosto e texto.
+function paintGame(cv, e, lines) {
+  const extra = Math.max(0, lines.length - GROWS);
+  const wh = GROWS * GLH + GPAD * 2; const pos = e.ctx.pos ?? 2, bg = e.ctx.bg || 0;
+  const wy = pos === 0 ? 0 : pos === 1 ? (GH - wh) / 2 : GH - wh;
+  // mostra só a faixa da tela em volta do balão (e as linhas que sobram, se houver)
+  const top = Math.max(0, wy - 30), bot = Math.min(GH, wy + wh + 30) + extra * GLH;
+  cv.width = GW; cv.height = bot - top; const c = cv.getContext('2d');
+  const g = c.createLinearGradient(0, 0, GW, cv.height); g.addColorStop(0, '#2b3a2f'); g.addColorStop(1, '#3a3328'); c.fillStyle = g; c.fillRect(0, 0, GW, cv.height);
+  c.save(); c.translate(0, -top);
+  if (bg === 0) drawGameWindow(c, 0, wy, GW, wh); else if (bg === 1) drawDim(c, 0, wy, GW, wh);
+  let tx = GPAD;
+  if (e.ctx.hasFace) { c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(GPAD, wy + GPAD, 144, 144); c.strokeStyle = '#777'; c.strokeRect(GPAD + .5, wy + GPAD + .5, 143, 143); c.fillStyle = '#aaa'; c.font = '14px sans-serif'; c.fillText('rosto', GPAD + 52, wy + GPAD + 70); c.fillText(e.ctx.face.slice(0, 18), GPAD + 6, wy + GPAD + 90); tx = GPAD + GFACE; }
+  const st = { col: skinColor(0), fs: GFS };
+  c.save(); c.beginPath(); c.rect(GPAD, wy, GW - GPAD * 2, GH); c.clip();
+  lines.forEach((l, i) => {
+    const ly = wy + GPAD + i * GLH;
+    if (i >= GROWS) { c.fillStyle = 'rgba(200,40,40,.35)'; c.fillRect(0, ly, GW, GLH); }
+    st.fs = GFS; drawGameLine(c, l, tx, ly, st);
+  });
+  c.restore();
+  if (extra) { c.fillStyle = '#ff8080'; c.font = 'bold 16px sans-serif'; c.fillText(`${extra} linha(s) a mais: no jogo só cabem ${GROWS} por balão`, GW - 420, wy + wh + 20); }
+  c.restore();
+}
+function paintPreviews(root) {
+  if (!ctx) return;
+  root.querySelectorAll('canvas[data-gp]').forEach(cv => { const u = byU.get(cv.closest('.card').dataset.id); if (u) paintGame(cv, u.e, editOf(u.e) || u.e.pt); });
+}
+
+// ---------------- Reorganizar quebras de linha (widescreen) ----------------
+const OLD_W = 816;
+function visLen(line) { // letras visíveis; \N[n] conta como um nome de até 10 letras
+  return line.replace(/\\N\[(\d+)\]/gi, (m, n) => 'x'.repeat(Math.max(10, (D.actors[+n] || '').length))).replace(/\\p\[(\d+)\]/gi, 'xxxxxxxxxx').replace(/\\v\[(\d+)\]/gi, '000').replace(/\\G/g, 'G').replace(/\\i\[\d+\]/gi, 'xx').replace(CODE_RE, '').length;
+}
+function pxLen(line) { return lineWidth(line.replace(/\\N\[(\d+)\]/gi, (m, n) => (D.actors[+n] || '').length >= 10 ? m : 'Ragnvaldrr')); }
+function quebraIntencional(e, a, b, i) {
+  const va = visible(a).trim(), vb = visible(b).trim();
+  if (!va || !vb) return true;
+  if (i === 0 && /^\\c\[\d+\][^\\]*\\c\[0\]\s*$/i.test(a.trim())) return true;                // linha com o nome de quem fala
+  if (/^[-–—•*]/.test(vb)) return true;                                                          // lista / fala nova
+  if (/["”]$/.test(va) && /^["“]/.test(vb)) return true;                                          // duas falas entre aspas
+  if (/^[a-zà-ÿ]/.test(vb) || !/[.!?…:;"”)\]]$/.test(va)) return false;                         // frase continua: quebra só por falta de espaço
+  // terminou a frase e a próxima começa com maiúscula: só junta se a linha estava cheia na resolução antiga
+  const oldLim = OLD_W - S.cfg.pad - (e.ctx.hasFace ? S.cfg.face : 0); const w1 = vb.split(/\s+/)[0];
+  return pxLen(a.trimEnd() + ' ' + w1) <= oldLim * 0.9;
+}
+function rewrap(e, lines, maxCh) {
+  if (e.k !== 'msg' || lines.length < 2 && visLen(lines[0] || '') <= maxCh) return null;
+  if (lines.some(l => /\\[{}]/.test(l) || /^\s+\S/.test(l))) return null;                       // fonte alterada ou recuo proposital
+  const lim = limitFor(e); const paras = [[lines[0]]];
+  for (let i = 0; i < lines.length - 1; i++) { if (quebraIntencional(e, lines[i], lines[i + 1], i)) paras.push([lines[i + 1]]); else paras[paras.length - 1].push(lines[i + 1]); }
+  const out = [];
+  for (const p of paras) {
+    const words = p.map(l => l.replace(/\u200B/g, '').trim()).join(' ').split(/ +/).filter(w => w !== ''); // \u200B: espaço invisível que sobrou da tradução
+    if (!words.length) { out.push(''); continue; }
+    const fill = L => { const r = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (cur && (visLen(t) > L || pxLen(t) > lim)) { r.push(cur); cur = w; } else cur = t; } r.push(cur); return r; };
+    let best = fill(maxCh);
+    if (best.length > 1) { // equilibra: menor limite que mantém o mesmo número de linhas (evita palavra sozinha na última linha)
+      let lo = Math.ceil(visLen(words.join(' ')) / best.length), hi = maxCh;
+      while (lo < hi) { const mid = (lo + hi) >> 1; if (fill(mid).length <= best.length) hi = mid; else lo = mid + 1; }
+      best = fill(lo);
+    }
+    out.push(...best);
+  }
+  return out.join('\n') === lines.join('\n') ? null : out;
+}
+function qbCandidates() {
+  const maxCh = +$('qbMax').value || 75; const res = [];
+  for (const e of E) { if (e.k !== 'msg') continue; const s = status(e); if (s === 'del' || s === 'ign') continue; const cur = editOf(e) || e.pt; const nw = rewrap(e, cur, maxCh); if (nw) res.push([e, cur, nw]); }
+  return res;
+}
+$('bQbSim').onclick = () => {
+  if (!ctx) { alert('A fonte do jogo não carregou; não dá para medir as linhas.'); return; }
+  const r = qbCandidates(); const seen = new Set(), uniq = r.filter(([e, a]) => { const k = a.join('\n'); if (seen.has(k)) return false; seen.add(k); return true; });
+  const amostra = uniq.sort(() => Math.random() - 0.5).slice(0, 20);
+  const menos = r.filter(([, a, b]) => b.length < a.length).length;
+  $('qbOut').innerHTML = `<p class="small"><b>${r.length}</b> balões mudariam (${uniq.length} textos diferentes); <b>${menos}</b> ficariam com menos linhas. Amostra aleatória de ${amostra.length} (clique em "Simular" de novo para outra):</p>` +
+    amostra.map(([e, a, b], i) => `<div class="card"><div class="meta"><span>${where(e)}</span></div><div class="cols noen"><div><div class="lbl"><span>Antes (${a.length} linhas)</span></div><div class="txt">${a.map(l => `<span class="ln">${render(l) || '&nbsp;'}</span>`).join('')}</div></div></div><div class="lbl" style="margin-top:6px"><span>Depois (${b.length} linhas)</span></div><canvas class="gprev" data-qb="${i}"></canvas></div>`).join('');
+  $('qbOut').querySelectorAll('canvas[data-qb]').forEach(cv => { const [e, , b] = amostra[+cv.dataset.qb]; paintGame(cv, e, b); });
+};
+$('bQbApply').onclick = () => {
+  if (!ctx) { alert('A fonte do jogo não carregou; não dá para medir as linhas.'); return; }
+  const r = qbCandidates(); if (!r.length) { alert('Nenhum balão para reorganizar.'); return; }
+  if (!confirm(`Reorganizar as quebras de ${r.length} balões?\n\nCada um vira uma correção pendente ("Corrigir"), que você pode revisar com o filtro de alerta "Quebra reorganizada" e desfazer depois com "Desfazer reorganização".`)) return;
+  for (const [e, , b] of r) { const r0 = S.st[e.id] || {}; const antes = { s: r0.s || 'pend', t: r0.t, h: r0.h }; const nr = Object.assign({}, r0, { h: hash(e.pt.join('\n')), s: 'fix', t: b, qb: antes, qbH: hash(b.join('\n')) }); delete nr.qbRes; S.st[e.id] = nr; }
+  save(); computeAll(); applyFilter(true); $('qbOut').innerHTML = `<p class="small">${r.length} balões reorganizados. Use o filtro de alerta "Quebra reorganizada" para revisar.</p>`;
+};
+$('bQbUndo').onclick = () => {
+  let n = 0, k = 0;
+  for (const [id, r] of Object.entries(S.st)) { if (!r.qb) continue; if (qbIntacto(r)) { const a = r.qb; if (a.s === 'pend' && !r.nota) delete S.st[id]; else { const nr = Object.assign({}, r, { s: a.s, h: a.h || r.h }); if (a.t) nr.t = a.t; else delete nr.t; delete nr.qb; delete nr.qbRes; delete nr.qbH; S.st[id] = nr; } n++; } else { delete r.qb; delete r.qbRes; delete r.qbH; k++; } }
+  save(); computeAll(); applyFilter(true); $('qbOut').innerHTML = `<p class="small">${n} balões voltaram ao que eram${k ? `; ${k} que você editou depois foram mantidos` : ''}.</p>`;
+};
 
 // ---------------- Início ----------------
 (async function init() {
   $('list').innerHTML = '<p class="hint">Carregando fonte e analisando textos…</p>';
   try { const ff = new FontFace('GameFontRev', 'url(data:font/ttf;base64,__FONTE_BASE64__)'); await ff.load(); document.fonts.add(ff); const c = document.createElement('canvas').getContext('2d'); c.font = '28px GameFontRev'; ctx = c; } catch (err) { ctx = null; S.cfg.off.larga = 1; }
+  await idbPronto;
+  // compacta reorganizações antigas (texto do resultado guardado duas vezes)
+  for (const r of Object.values(S.st)) if (r && r.qbRes != null) { r.qbH = hash(r.qbRes); delete r.qbRes; }
   reconcile(); buildUnits(); buildTypos(); computeAll(); fillSelects();
-  $('qFlag').value = '*'; $('qStatus').value = 'pend';
+  if (typeof drawCfg === 'function') drawCfg();
+  $('qFlag').value = '*'; $('qStatus').value = 'pend'; $('qPrev').checked = !!S.cfg.prev;
   $('sideInfo').textContent = `${E.length} textos extraídos (${new Set(E.map(e => e.pt)).size} diferentes). ${E.filter(e => e.en).length} com inglês emparelhado. Com "agrupar" ligado, textos idênticos aparecem uma vez só e a marcação vale para todas as cópias.`;
   applyFilter();
 })();

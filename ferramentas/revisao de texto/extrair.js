@@ -1,6 +1,3 @@
-// Extrai todos os textos visíveis do jogo (www/data) e gera revisao.html para revisão manual.
-// Uso: node extrair.js [pasta www do jogo] [pasta data em inglês (opcional)]
-// Sem argumentos: usa o jogo instalado (4 pastas acima) e o backup original em inglês.
 const fs = require('fs'), path = require('path');
 
 const HERE = __dirname;
@@ -26,6 +23,7 @@ function blocks(list) {
   for (let i = 0; i < list.length; i++) {
     const c = list[i];
     if (!c) continue;
+    if (c.code === 355 && /^\/\/ PTBR:/.test(String(c.parameters[0]))) { while (list[i + 1] && list[i + 1].code === 655) i++; continue; }
     if (c.code !== 101 && c.code !== 105 && c.code !== 401 && c.code !== 405) seg++;
     if (c.code === 101 || c.code === 105) {
       const lineCode = c.code === 101 ? 401 : 405;
@@ -66,8 +64,8 @@ function alinhar(pb, eb) {
         if (i + a > n || j + b > m) continue;
         let sp = 0, se = 0; for (let x = i; x < i + a; x++) sp += lp[x]; for (let y = j; y < j + b; y++) se += le[y] * r;
         let c = C[i][j] + pen + Math.abs(sp - se) / Math.max(sp, se, 1);
-        if (a && cont[i]) c += 1;                                  // não começar um grupo numa continuação
-        for (let x = i + 1; x < i + a; x++) c -= cont[x] ? .2 : 0; // juntar continuações ao balão anterior
+        if (a && cont[i]) c += 1;
+        for (let x = i + 1; x < i + a; x++) c -= cont[x] ? .2 : 0;
         if (c < C[i + a][j + b]) { C[i + a][j + b] = c; B[i + a][j + b] = [a, b]; }
       }
     }
@@ -75,8 +73,10 @@ function alinhar(pb, eb) {
       const [a, b] = B[i][j]; i -= a; j -= b;
       if (!a || !b) continue;
       const en = es.slice(j, j + b).flatMap(x => x.lines);
-      { const cheios = []; for (let x = 0; x < a; x++) if (ps[i + x].lines.some(l => /\S/.test(l))) cheios.push(ps[i + x]); // balões vazios não contam como parte
-        for (let x = 0; x < a; x++) { const q = cheios.indexOf(ps[i + x]); res.set(ps[i + x], Object.assign({ en }, cheios.length > 1 && q >= 0 ? { parte: [q + 1, cheios.length] } : {}, b > 1 ? { junta: b } : {})); } }
+      {
+        const cheios = []; for (let x = 0; x < a; x++) if (ps[i + x].lines.some(l => /\S/.test(l))) cheios.push(ps[i + x]);
+        for (let x = 0; x < a; x++) { const q = cheios.indexOf(ps[i + x]); res.set(ps[i + x], Object.assign({ en }, cheios.length > 1 && q >= 0 ? { parte: [q + 1, cheios.length] } : {}, b > 1 ? { junta: b } : {})); }
+      }
     }
   }
   return res;
@@ -98,9 +98,9 @@ function addList(file, listPath, ctx, enRoot) {
       f: file, k, lp: listPath, i: b.i, n: b.n, pt: b.lines, en: pr ? pr.en : null,
       grp: file + ':' + listPath.join('.'), ctx: Object.assign({}, ctx)
     };
-    if (pr && pr.parte) e.enParte = pr.parte;   // [k, n]: este balão é a parte k de n balões PT que traduzem UM balão EN
-    if (pr && pr.junta) e.enJunta = pr.junta;   // n: este balão PT traduz n balões EN juntos
-    if (k === 'msg' && b.head) { e.ctx.face = b.head[0] ? b.head[0] + ' #' + b.head[1] : ''; e.ctx.hasFace = !!b.head[0]; }
+    if (pr && pr.parte) e.enParte = pr.parte;
+    if (pr && pr.junta) e.enJunta = pr.junta;
+    if (k === 'msg' && b.head) { e.ctx.face = b.head[0] ? b.head[0] + ' #' + b.head[1] : ''; e.ctx.hasFace = !!b.head[0]; e.ctx.bg = b.head[2] || 0; e.ctx.pos = b.head[3] ?? 2; }
     if (b.actor) e.ctx.actor = b.actor;
     add(e);
   }
@@ -135,7 +135,6 @@ for (const f of files.filter(f => /^Map\d+\.json$/.test(f)).sort()) {
   tr.forEach((t, ti) => { if (t) t.pages.forEach((pg, pi) => addList(f, [ti, 'pages', pi, 'list'], { map: 'Tropa (batalha)', ev: t.id, evName: t.name, page: pi + 1 }, en)); });
 }
 
-// ---------- Banco de dados ----------
 const DB = {
   'Actors.json': ['name', 'nickname', 'profile'],
   'Classes.json': ['name'],
@@ -169,7 +168,6 @@ for (const [f, fields] of Object.entries(DB)) {
   }
 }
 
-// Termos do banco de dados (nome em inglês -> nome(s) em português) para o alerta "termo diferente do banco de dados"
 const termos = [];
 {
   const fonte = { 'Skills.json': 'habilidade', 'Items.json': 'item', 'Weapons.json': 'arma', 'Armors.json': 'armadura', 'States.json': 'estado', 'Enemies.json': 'inimigo' };
@@ -195,11 +193,19 @@ const TX = [], txIdx = new Map();
 const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); if (!txIdx.has(k)) { txIdx.set(k, TX.length); TX.push(lines); } return txIdx.get(k); };
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
 const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
-const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked };
+let gram = null; try { gram = JSON.parse(fs.readFileSync(path.join(HERE, 'gramatica.json'), 'utf8')).textos; } catch (e) { }
+const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram };
 const tpl = fs.readFileSync(path.join(HERE, 'modelo.html'), 'utf8');
+
+let skin = '';
+try {
+  const sys = load(DATA, 'System.json'); const f = path.join(WWW, 'img/system/Window.rpgmvp'), fp = path.join(WWW, 'img/system/Window.png');
+  if (fs.existsSync(f) && sys && sys.encryptionKey) { const b = fs.readFileSync(f).slice(16); const k = sys.encryptionKey.match(/../g).map(x => parseInt(x, 16)); for (let i = 0; i < 16; i++) b[i] ^= k[i]; skin = b.toString('base64'); }
+  else if (fs.existsSync(fp)) skin = fs.readFileSync(fp).toString('base64');
+} catch (e) { skin = ''; }
 const font = fs.existsSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')) ? fs.readFileSync(path.join(WWW, 'fonts/Eczar-Regular.ttf')).toString('base64') : '';
 const json = JSON.stringify(data).replace(/</g, '\\u003c');
-const html = tpl.replace('/*__DADOS__*/null', () => json).split('__FONTE_BASE64__').join(font);
+const html = tpl.replace('/*__DADOS__*/null', () => json).split('__SKIN_BASE64__').join(skin).split('__FONTE_BASE64__').join(font);
 const out = path.join(HERE, 'revisao.html');
 fs.writeFileSync(out, html);
 const byKind = {}; entries.forEach(e => byKind[e.k] = (byKind[e.k] || 0) + 1);

@@ -1,0 +1,32 @@
+CORREÇÕES DO WIDESCREEN (1280x720)
+==================================
+
+O mod de widescreen só muda a resolução do jogo (plugin fullscreen.js). Tudo que o jogo
+posiciona com números fixos continua nas posições do 816x624. O corrigir.js acerta esses pontos:
+
+  1. Seleção de personagem (Map010): retratos, molduras e caixa de descrição centralizados
+     (+232 em x e +48 em y; a caixa de descrição +14 em x, porque o mod já alargou a imagem).
+  2. História do personagem (Map073, evento 4): mensagens passam de "meio" para "embaixo".
+  3. Mensagens rápidas de fundo preto (plugin YEP_GabWindow): y 560 -> 656, a mesma distância
+     do rodapé que no jogo original, para não ficarem em cima da caixa de diálogo.
+  4. Vídeo de abertura (movies/intro.webm): troca pelo intro.webm desta pasta, em 1280x720.
+  5. Tela de salvar/carregar: instala o plugin PTBR_TelaDeSave.js (desta pasta) e o liga no
+     plugins.js. O título do jogo vai para o canto superior direito e os personagens da equipe
+     ficam lado a lado sem se sobrepor (no jogo original eles cobriam o título).
+
+Como usar
+---------
+  node corrigir.js            simula e mostra o que mudaria
+  node corrigir.js --gravar   grava no jogo instalado e no pacote (www/), com backup em backups/
+
+Pode rodar de novo quando quiser: o que já está corrigido não muda.
+ATENÇÃO: o aplicar-correcoes da revisão de texto não desfaz essas correções (ele só troca textos),
+mas se você reinstalar os dados do jogo, rode o corrigir.js --gravar de novo.
+
+Como o vídeo foi gerado
+-----------------------
+O intro.webm original é 816x624, com a imagem 16:9 (816x458) no meio e faixas pretas em volta.
+O vídeo desta pasta é o mesmo, recortado e ampliado para 1280x720, com o áudio original:
+
+  ffmpeg -i intro_original.webm -vf "crop=816:458:0:82,scale=1280:720:flags=lanczos,setsar=1" ^
+         -c:v libvpx-vp9 -crf 26 -b:v 0 -row-mt 1 -deadline good -cpu-used 2 -c:a copy intro.webm

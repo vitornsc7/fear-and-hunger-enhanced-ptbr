@@ -1,0 +1,8 @@
+# Backups que os scripts criam antes de gravar (ficam só no seu computador)
+backups/
+
+# Página de revisão: é gerada pelo gerar-revisao.bat a partir do modelo.html (34 MB)
+ferramentas/revisao de texto/revisao.html
+
+# Progresso exportado da página de revisão
+revisao-progresso_*.json

@@ -1,0 +1,11 @@
+== CÓDIGO
+  rpg_core.js: já corrigido
+  Galv_ExAgiTurn.js: já instalado
+  YEP_AutoPassiveStates.js: já instalado
+  plugins.js: YEP_AutoPassiveStates já registrado
+
+== BANCO DE DADOS
+
+== MAPAS: não aplicados (use --com-mapas para incluir)
+
+0 arquivo(s) a gravar.

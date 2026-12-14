@@ -58,9 +58,9 @@
       "pt": [
         "RECEITUÁRIO",
         "RECEITAS",
-        "LIVRO DE RECEITAS"
+        "LIVRO DE RECEITAS",
+        "RECEITAS DO SÉCULO XV"
       ],
-      "revisar": true,
       "obs": "item 3 \"Receitas do século XV\" · mensagem do jogo: \"Receitas do século XV\" · formas longas removidas (passam de 16 letras): RECEITAS DO SÉCULO XV"
     },
     "POEMS BOOK": {
@@ -84,9 +84,9 @@
       "pt": [
         "TECIDO",
         "PANO",
-        "RETALHO"
+        "RETALHO",
+        "RETALHO DE TECIDO"
       ],
-      "revisar": true,
       "obs": "item 8 \"Retalho de tecido\" · mensagem do jogo: \"Retalho de tecido\" · formas longas removidas (passam de 16 letras): RETALHO DE TECIDO"
     },
     "GLASS VIAL": {
@@ -121,9 +121,9 @@
     "ALCHEMILLIA1": {
       "pt": [
         "ALQUEMILLIA1",
-        "ALQUEMILLIA 1"
+        "ALQUEMILLIA 1",
+        "ALQUEMILLIA VOL. 1"
       ],
-      "revisar": true,
       "obs": "item 133 \"Alquemillia vol. 1\" · mensagem do jogo: \"Alquemillia vol. 1\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 1"
     },
     "MEATPIE": {
@@ -159,9 +159,9 @@
     "CAPTAIN ORIDER": {
       "pt": [
         "ORDEM DO CAPITÃO",
-        "ORDENS"
+        "ORDENS",
+        "ORDENS DO CAPITÃO"
       ],
-      "revisar": true,
       "obs": "item 18 \"Ordens do capitão\" · mensagem do jogo: \"Ordens do capitão\" · formas longas removidas (passam de 16 letras): ORDENS DO CAPITÃO"
     },
     "INMATE LIST": {
@@ -191,9 +191,9 @@
       "pt": [
         "DIÁRIO 1",
         "DIÁRIO CAPITÃO 1",
-        "DIÁRIO CAPITÃO1"
+        "DIÁRIO CAPITÃO1",
+        "DIÁRIO DO CAPITÃO 1"
       ],
-      "revisar": true,
       "obs": "item 22 \"Diário do capitão 1\" · mensagem do jogo: \"Diário do capitão 1\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 1"
     },
     "MA'HAVRE": {
@@ -202,17 +202,19 @@
       "obs": "item 23 \"Ma'havre\" · mensagem do jogo: \"Ma'havre\""
     },
     "GRO-GOROTH": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESTUDOS DE GRO-GOROTH I",
+        "ESTUDOS DE GRO GOROTH I"
+      ],
       "obs": "item 24 \"Estudos de Gro-goroth I\" · mensagem do jogo: \"Estudos de Gro-goroth\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE GRO-GOROTH, ESTUDOS DE GRO-GOROTH I)"
     },
     "FELLOWSHIP1": {
       "pt": [
         "IRMANDADE1",
         "IRMANDADE 1",
-        "A IRMANDADE CH1"
+        "A IRMANDADE CH1",
+        "A IRMANDADE CAP.1"
       ],
-      "revisar": true,
       "obs": "item 25 \"A Irmandade cap.1\" · mensagem do jogo: \"A Irmandade ch1\" · formas longas removidas (passam de 16 letras): A IRMANDADE CAP.1"
     },
     "PINECONE": {
@@ -240,16 +242,16 @@
     },
     "LANTERN": {
       "pt": [
-        "LANTERNA"
+        "LANTERNA",
+        "LANTERNA DO SACERDOTE"
       ],
-      "revisar": true,
       "obs": "item 29 \"Lanterna do sacerdote\" · mensagem do jogo: \"Lanterna do sacerdote\" · formas longas removidas (passam de 16 letras): LANTERNA DO SACERDOTE"
     },
     "WHISKEY": {
       "pt": [
-        "UÍSQUE"
+        "UÍSQUE",
+        "GARRAFA DE UÍSQUE"
       ],
-      "revisar": true,
       "obs": "item 30 \"Garrafa de uísque\" · mensagem do jogo: \"Garrafa de uísque\" · formas longas removidas (passam de 16 letras): GARRAFA DE UÍSQUE"
     },
     "MOLDY BREAD": {
@@ -276,14 +278,16 @@
     "TORTURERS NOTE": {
       "pt": [
         "NOTAS TORTURADOR",
-        "NOTA TORTURADOR"
+        "NOTA TORTURADOR",
+        "NOTAS DO TORTURADOR 1"
       ],
-      "revisar": true,
       "obs": "item 35 \"Notas do torturador 1\" · mensagem do jogo: \"Notas do torturador\" · formas longas removidas (passam de 16 letras): NOTAS DO TORTURADOR, NOTAS DO TORTURADOR 1"
     },
     "ALLL-MER": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESTUDOS DE ALLL-MER I",
+        "ESTUDOS DE ALLL MER I"
+      ],
       "obs": "item 36 \"Estudos de Alll-mer I\" · mensagem do jogo: \"Estudos de Alll-Mer I\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE ALLL-MER I)"
     },
     "CHEESE": {
@@ -301,15 +305,16 @@
       "obs": "item 38 \"Cerveja\" · mensagem do jogo: \"Cerveja\""
     },
     "SYLVIAN": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESTUDOS DE SYLVIAN I"
+      ],
       "obs": "item 39 \"Estudos de Sylvian I\" · mensagem do jogo: \"Estudos de Sylvian I\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE SYLVIAN I)"
     },
     "ENLIGHTENMENT": {
       "pt": [
-        "ESCLARECIMENTO"
+        "ESCLARECIMENTO",
+        "LIVRO DO ESCLARECIMENTO"
       ],
-      "revisar": true,
       "obs": "item 40 \"Livro do esclarecimento\" · mensagem do jogo: \"Livro do esclarecimento\" · formas longas removidas (passam de 16 letras): LIVRO DO ESCLARECIMENTO"
     },
     "VEGETABLE PIE": {
@@ -358,9 +363,9 @@
     "ASSASSINS BOOK": {
       "pt": [
         "LIVRO ASSASSINO",
-        "MANUAL ASSASSINO"
+        "MANUAL ASSASSINO",
+        "MANUAL DO ASSASSINO I"
       ],
-      "revisar": true,
       "obs": "item 47 \"Manual do assassino I\" · mensagem do jogo: \"Manual do assassino I\" · formas longas removidas (passam de 16 letras): MANUAL DO ASSASSINO I"
     },
     "CELL KEYS F3": {
@@ -418,9 +423,9 @@
     "CREATION BOOK": {
       "pt": [
         "LIVRO DA CRIAÇÃO",
-        "CRIAÇÃO DA VIDA"
+        "CRIAÇÃO DA VIDA",
+        "A CRIAÇÃO DA VIDA I"
       ],
-      "revisar": true,
       "obs": "item 56 \"A criação da vida I\" · mensagem do jogo: \"Criação da vida\" · formas longas removidas (passam de 16 letras): A CRIAÇÃO DA VIDA I"
     },
     "GNOME MILK": {
@@ -492,17 +497,16 @@
     },
     "GLOW MUSHROOM": {
       "pt": [
-        "COGUMELO BRILHO"
+        "COGUMELO BRILHO",
+        "COGUMELO BRILHANTE"
       ],
-      "revisar": true,
       "obs": "item 66 \"Cogumelo brilhante\" · mensagem do jogo: \"Cogumelo brilhante\" · formas longas removidas (passam de 16 letras): COGUMELO BRILHANTE"
     },
     "LIGHTBLUE VIAL": {
       "pt": [
-        "FRASCO CELESTE",
-        "FRASCO AZULCLARO"
+        "FRASCO AZUL-CLARO",
+        "FRASCO AZUL CLARO"
       ],
-      "revisar": true,
       "obs": "item 67 \"Frasco azul claro\" · mensagem do jogo: \"Frasco azul claro\" · formas longas removidas (passam de 16 letras): FRASCO AZUL CLARO"
     },
     "SALAMI": {
@@ -529,9 +533,9 @@
     },
     "NITROGLYCERIN": {
       "pt": [
-        "NITROGLICERINA"
+        "NITROGLICERINA",
+        "NITROGLICERINA EM PÓ"
       ],
-      "revisar": true,
       "obs": "item 71 \"Nitroglicerina em pó\" · mensagem do jogo: \"Pó de nitroglicerina\" · formas longas removidas (passam de 16 letras): PÓ DE NITROGLICERINA, NITROGLICERINA EM PÓ"
     },
     "OPIUM POWDER": {
@@ -559,9 +563,9 @@
     },
     "BEAR TRAP": {
       "pt": [
-        "ARMADILHA"
+        "ARMADILHA",
+        "ARMADILHA DE URSO"
       ],
-      "revisar": true,
       "obs": "item 76 \"Armadilha de urso\" · mensagem do jogo: \"Armadilha de urso\" · formas longas removidas (passam de 16 letras): ARMADILHA DE URSO"
     },
     "DIAMOND": {
@@ -587,25 +591,25 @@
     },
     "POCKETCAT BOOK": {
       "pt": [
-        "LIVRO POCKETCAT"
+        "LIVRO POCKETCAT",
+        "O CONTO DO POCKETCAT I"
       ],
-      "revisar": true,
       "obs": "item 80 \"O Conto do Pocketcat I\" · mensagem do jogo: \"O conto do Pocketcat\" · formas longas removidas (passam de 16 letras): O CONTO DO POCKETCAT, O CONTO DO POCKETCAT I"
     },
     "CAPTAIN DIARY2": {
       "pt": [
         "DIÁRIO 2",
-        "DIÁRIO CAPITÃO 2"
+        "DIÁRIO CAPITÃO 2",
+        "DIÁRIO DO CAPITÃO 2"
       ],
-      "revisar": true,
       "obs": "item 81 \"Diário do capitão 2\" · mensagem do jogo: \"Diário do capitão 2\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 2"
     },
     "CAPTAIN DIARY3": {
       "pt": [
         "DIÁRIO 3",
-        "DIÁRIO CAPITÃO 3"
+        "DIÁRIO CAPITÃO 3",
+        "DIÁRIO DO CAPITÃO 3"
       ],
-      "revisar": true,
       "obs": "item 82 \"Diário do capitão 3\" · mensagem do jogo: \"Diário do capitão 3\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 3"
     },
     "BLOOD & FLOWER": {
@@ -655,9 +659,9 @@
     "ALCHEMILLIA 2": {
       "pt": [
         "ALQUEMILLIA 2",
-        "ALQUEMILLIA2"
+        "ALQUEMILLIA2",
+        "ALQUEMILLIA VOL. 2"
       ],
-      "revisar": true,
       "obs": "item 13 \"Alquemillia vol. 2\" · mensagem do jogo: \"Alquemillia vol. 2\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 2"
     },
     "Brown vial": {
@@ -669,9 +673,11 @@
     },
     "SALMONSNAKE": {
       "pt": [
-        "COBRA SALMÃO"
+        "COBRA-SALMÃO",
+        "COBRA SALMÃO",
+        "CARNE DE COBRA-SALMÃO",
+        "CARNE DE COBRA SALMÃO"
       ],
-      "revisar": true,
       "obs": "item 91 \"Carne de Cobra Salmão\" · mensagem do jogo: \"Carne de cobra salmão\" · formas longas removidas (passam de 16 letras): CARNE DE COBRA SALMÃO"
     },
     "SHORT SWORD": {
@@ -761,9 +767,9 @@
     "PRIEST'S ROBE": {
       "pt": [
         "VESTES DO PADRE",
-        "VESTES SACERDOTE"
+        "VESTES SACERDOTE",
+        "VESTES DE SACERDOTE"
       ],
-      "revisar": true,
       "obs": "armadura 3 \"Vestes de sacerdote\" · mensagem do jogo: \"Vestes do sacerdote\" · formas longas removidas (passam de 16 letras): VESTES DO SACERDOTE, VESTES DE SACERDOTE"
     },
     "LEATHER ARMOR": {
@@ -775,9 +781,9 @@
     },
     "GHOUL OUTFIT": {
       "pt": [
-        "TRAJE CARNIÇAL"
+        "TRAJE CARNIÇAL",
+        "TRAJE DE CARNIÇAL"
       ],
-      "revisar": true,
       "obs": "armadura 5 \"Traje de carniçal\" · mensagem do jogo: \"Traje de carniçal\" · formas longas removidas (passam de 16 letras): TRAJE DE CARNIÇAL"
     },
     "GUARD OUTFIT": {
@@ -796,9 +802,9 @@
     },
     "LEATHER HELMET": {
       "pt": [
-        "ELMO DE COURO"
+        "ELMO DE COURO",
+        "CAPACETE DE COURO"
       ],
-      "revisar": true,
       "obs": "armadura 8 \"Capacete de couro\" · mensagem do jogo: \"Capacete de couro\" · formas longas removidas (passam de 16 letras): CAPACETE DE COURO"
     },
     "CLOTH CAPE": {
@@ -809,8 +815,9 @@
       "obs": "armadura 9 \"Capa de tecido\" · mensagem do jogo: \"Capa de pano\""
     },
     "ECLIPSE": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "TALISMÂ DO ECLIPSE"
+      ],
       "obs": "armadura 10 \"Talismâ do eclipse\" · mensagem do jogo: \"Talismã do eclipse\" · a própria palavra já serve em português (formas longas removidas: TALISMÃ DO ECLIPSE, TALISMÂ DO ECLIPSE)"
     },
     "STONE CROWN": {
@@ -830,16 +837,16 @@
     },
     "HIGH PRIEST'S": {
       "pt": [
-        "ALTO SACERDOTE"
+        "ALTO SACERDOTE",
+        "VESTES DE ALTO SACERDOTE"
       ],
-      "revisar": true,
       "obs": "armadura 13 \"Vestes do alto sacerdote\" · mensagem do jogo: \"Vestes do alto sacerdote\" · formas longas removidas (passam de 16 letras): ROBES DO SUMO SACERDOTE, ROBES DO ALTO SACERDOTE"
     },
     "PLATE MAIL": {
       "pt": [
-        "ARMADURA PLACA"
+        "ARMADURA PLACA",
+        "ARMADURA DE PLACA"
       ],
-      "revisar": true,
       "obs": "armadura 14 \"Armadura de placa\" · mensagem do jogo: \"Armadura de placa\" · formas longas removidas (passam de 16 letras): ARMADURA DE PLACA"
     },
     "BLACK DRESS": {
@@ -851,9 +858,9 @@
     },
     "WOODEN BUCKLER": {
       "pt": [
-        "BROQUEL"
+        "BROQUEL",
+        "ESCUDO DE MADEIRA"
       ],
-      "revisar": true,
       "obs": "armadura 16 \"Escudo de madeira\" · mensagem do jogo: \"Escudo de madeira\" · formas longas removidas (passam de 16 letras): ESCUDO DE MADEIRA"
     },
     "SPIDER SHIELD": {
@@ -866,9 +873,9 @@
     },
     "EAGLE SHIELD": {
       "pt": [
-        "ESCUDO DE ÁGUIA"
+        "ESCUDO DE ÁGUIA",
+        "ESCUDO DA CRISTA D'ÁGUIA"
       ],
-      "revisar": true,
       "obs": "armadura 18 \"Escudo da crista d'águia\" · mensagem do jogo: \"Escudo da crista d'águia\" · formas longas removidas (passam de 16 letras): ESCUDO DA CRISTA D'ÁGUIA"
     },
     "PECULIAR DOLL": {
@@ -887,9 +894,9 @@
     },
     "THE PASSAGES": {
       "pt": [
-        "AS PASSAGENS"
+        "AS PASSAGENS",
+        "AS PASSAGENS DE MA'HABRE"
       ],
-      "revisar": true,
       "obs": "item 93 \"As passagens de Ma'habre\" · mensagem do jogo: \"As passagens de Ma'habre\" · formas longas removidas (passam de 16 letras): AS PASSAGENS DE MA'HABRE"
     },
     "SOUL STONE": {
@@ -940,9 +947,9 @@
     "DOMINATION": {
       "pt": [
         "DOMINAÇÃO",
-        "ALMA DOMINADORA"
+        "ALMA DOMINADORA",
+        "ALMA DE DOMINAÇÃO"
       ],
-      "revisar": true,
       "obs": "item 127 \"Alma de dominação\" · mensagem do jogo: \"Alma dominadora\" · formas longas removidas (passam de 16 letras): ALMA DE DOMINAÇÃO"
     },
     "ENLIGHTENED": {
@@ -965,63 +972,66 @@
       "obs": "item 129 \"Alma atormentada\" · mensagem do jogo: \"Alma atormentada\""
     },
     "CROW MAULER": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ALMA DO CROW MAULER"
+      ],
       "obs": "armadura 36 \"Alma do Crow Mauler\" · mensagem do jogo: \"Alma do Crow Mauler\" · a própria palavra já serve em português (formas longas removidas: ALMA DO CROW MAULER)"
     },
     "CAVEMOTHER": {
       "pt": [
         "MÃE DA CAVERNA",
-        "MÃE DAS CAVERNAS"
+        "MÃE DAS CAVERNAS",
+        "ALMA DA MÃE DAS CAVERNAS"
       ],
-      "revisar": true,
       "obs": "armadura 41 \"Alma da Mãe das Cavernas\" · mensagem do jogo: \"Alma da mãe da caverna\" · formas longas removidas (passam de 16 letras): ALMA DA MÃE DA CAVERNA, ALMA DA MÃE DAS CAVERNAS"
     },
     "WHITE ANGEL": {
       "pt": [
-        "ANJO BRANCO"
+        "ANJO BRANCO",
+        "ALMA DO ANJO BRANCO"
       ],
-      "revisar": true,
       "obs": "armadura 39 \"Alma do Anjo branco\" · mensagem do jogo: \"Alma do anjo branco\" · formas longas removidas (passam de 16 letras): ALMA DO ANJO BRANCO"
     },
     "SHAKESPEARE": {
-      "pt": [],
-      "revisar": true,
-      "obs": "armadura 37 \"Alma do Shakespeare de Ferro\" · mensagem do jogo: \"Alma do Shakespeare de Ferro\" · a própria palavra já serve em português (formas longas removidas: ALMA DO SHAKESPEARE DE FERRO)"
+      "pt": [
+        "ALMA DE SHAKESPEARE",
+        "SHAKESPEARE DE FERRO"
+      ],
+      "obs": "armadura 37 \"Alma de Shakespeare de Ferro\" (28 letras, não cabe) · a própria palavra SHAKESPEARE também serve"
     },
     "BLACK WITCH": {
       "pt": [
-        "BRUXA NEGRA"
+        "BRUXA NEGRA",
+        "ALMA DA BRUXA NEGRA"
       ],
-      "revisar": true,
       "obs": "armadura 40 \"Alma da Bruxa negra\" · mensagem do jogo: \"Alma da bruxa negra\" · formas longas removidas (passam de 16 letras): ALMA DA BRUXA NEGRA"
     },
     "BUTTERFLY": {
       "pt": [
-        "BORBOLETA"
+        "BORBOLETA",
+        "ALMA DA BORBOLETA"
       ],
-      "revisar": true,
       "obs": "armadura 42 \"Alma da Borboleta\" · mensagem do jogo: \"Alma da borboleta\" · formas longas removidas (passam de 16 letras): ALMA DA BORBOLETA"
     },
     "ARM GUARDS": {
       "pt": [
-        "BRAÇADEIRAS"
+        "BRAÇADEIRAS",
+        "PROTETORES DE BRAÇO"
       ],
-      "revisar": true,
       "obs": "armadura 21 \"Protetores de braço\" · mensagem do jogo: \"Protetores de braço\" · formas longas removidas (passam de 16 letras): PROTETORES DE BRAÇO"
     },
     "LEG GUARDS": {
       "pt": [
-        "PERNEIRAS"
+        "PERNEIRAS",
+        "PROTETORES DE PERNA"
       ],
-      "revisar": true,
       "obs": "armadura 22 \"Protetores de perna\" · mensagem do jogo: \"Protetores de perna\" · formas longas removidas (passam de 16 letras): PROTETORES DE PERNA"
     },
     "SORCERERSSTONE": {
       "pt": [
-        "PEDRA FILOSOFAL"
+        "PEDRA FILOSOFAL",
+        "PEDRA DO FEITICEIRO"
       ],
-      "revisar": true,
       "obs": "armadura 27 \"Pedra do feiticeiro\" · mensagem do jogo: \"Pedra filosofal\" · formas longas removidas (passam de 16 letras): PEDRA DO FEITICEIRO"
     },
     "SORCERER'S": {
@@ -1031,9 +1041,9 @@
     },
     "GAUNT ARMOR": {
       "pt": [
-        "ARMADURA MAGRA"
+        "ARMADURA MAGRA",
+        "ARMADURA DE PLACA MAGRA"
       ],
-      "revisar": true,
       "obs": "armadura 33 \"*Armadura de placa ossuda\" · mensagem do jogo: \"Armadura de placa magra\" · formas longas removidas (passam de 16 letras): ARMADURA DE PLACA MAGRA, *ARMADURA DE PLACA OSSUDA"
     },
     "GAUNT BASCINET": {
@@ -1054,45 +1064,45 @@
     "CUBE OF DEPTHS": {
       "pt": [
         "CUBO PROFUNDEZAS",
-        "CUBO"
+        "CUBO",
+        "CUBO DAS PROFUNDEZAS"
       ],
-      "revisar": true,
       "obs": "item 147 \"Cubo das profundezas\" · mensagem do jogo: \"Cubo das profundezas\" · formas longas removidas (passam de 16 letras): CUBO DAS PROFUNDEZAS"
     },
     "ALCHEMILLIA3": {
       "pt": [
         "ALQUEMILLIA3",
-        "ALQUEMILLIA 3"
+        "ALQUEMILLIA 3",
+        "ALQUEMILLIA VOL. 3"
       ],
-      "revisar": true,
       "obs": "item 89 \"Alquemillia vol. 3\" · mensagem do jogo: \"Alquemillia vol. 3\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 3"
     },
     "RING OF WRAITHS": {
       "pt": [
-        "ANEL ESPECTRAL"
+        "ANEL ESPECTRAL",
+        "ANEL DOS ESPECTROS"
       ],
-      "revisar": true,
       "obs": "armadura 29 \"Anel dos espectros\" · mensagem do jogo: \"Anel dos espectros\" · formas longas removidas (passam de 16 letras): ANEL DOS ESPECTROS"
     },
     "OLD GUARDIAN": {
       "pt": [
-        "VELHO GUARDIÃO"
+        "VELHO GUARDIÃO",
+        "ALMA DO VELHO GUARDIÃO"
       ],
-      "revisar": true,
       "obs": "armadura 43 \"Alma do Velho Guardião\" · mensagem do jogo: \"Alma do velho guardião\" · formas longas removidas (passam de 16 letras): ALMA DO VELHO GUARDIÃO"
     },
     "OLD PASSAGE KEY": {
       "pt": [
-        "CHAVE ANTIGA"
+        "CHAVE ANTIGA",
+        "CHAVE DE PASSAGEM ANTIGA"
       ],
-      "revisar": true,
       "obs": "item 179 \"Chave de passagem antiga\" · mensagem do jogo: \"Chave da velha passagem\" · formas longas removidas (passam de 16 letras): CHAVE DA VELHA PASSAGEM, CHAVE DE PASSAGEM ANTIGA"
     },
     "KING PASSAGE KEY": {
       "pt": [
-        "CHAVE DO REI"
+        "CHAVE DO REI",
+        "CHAVE DE PASSAGEM DO REI"
       ],
-      "revisar": true,
       "obs": "item 180 \"chave de passagem do rei\" · mensagem do jogo: \"Chave da passagem do rei\" · formas longas removidas (passam de 16 letras): CHAVE DA PASSAGEM DO REI, CHAVE DE PASSAGEM DO REI"
     },
     "EASTERN PERFUME": {
@@ -1128,17 +1138,17 @@
     "SOUL DEVOUR": {
       "pt": [
         "DEVORA-ALMAS",
-        "DEVORA ALMAS"
+        "DEVORA ALMAS",
+        "COLAR DEVORADOR DE ALMAS"
       ],
-      "revisar": true,
       "obs": "armadura 47 \"Colar devorador de almas\" · mensagem do jogo: \"Colar devorador de almas\" · formas longas removidas (passam de 16 letras): COLAR DEVORADOR DE ALMAS"
     },
     "SHARK TEETH": {
       "pt": [
         "DENTES TUBARÃO",
-        "DENTE DE TUBARÃO"
+        "DENTE DE TUBARÃO",
+        "DENTES DE TUBARÃO"
       ],
-      "revisar": true,
       "obs": "arma 32 \"Dentes de tubarão\" · mensagem do jogo: \"Dentes de tubarão\" · formas longas removidas (passam de 16 letras): DENTES DE TUBARÃO"
     },
     "WAR SCYTHE": {
@@ -1158,16 +1168,16 @@
     "MORNING STAR": {
       "pt": [
         "ESTRELA DA MANHÃ",
-        "MANGUAL"
+        "MANGUAL",
+        "CHICOTE DE ROLDÃO"
       ],
-      "revisar": true,
       "obs": "arma 38 \"Chicote de roldão\" · mensagem do jogo: \"Chicote de roldão\" · formas longas removidas (passam de 16 letras): CHICOTE DE ROLDÃO"
     },
     "RITUAL SPEAR": {
       "pt": [
-        "LANÇA RITUAL"
+        "LANÇA RITUAL",
+        "LANÇA RITUALÍSTICA"
       ],
-      "revisar": true,
       "obs": "arma 40 \"Lança ritualística\" · mensagem do jogo: \"Lança ritualística\" · formas longas removidas (passam de 16 letras): LANÇA RITUALÍSTICA"
     },
     "TORCH": {
@@ -1185,9 +1195,9 @@
     "SILK ROBES": {
       "pt": [
         "ROBES DE SEDA",
-        "ROBE DE SEDA"
+        "ROBE DE SEDA",
+        "TÚNICAS ORIENTAIS DE SEDA"
       ],
-      "revisar": true,
       "obs": "armadura 56 \"Túnicas orientais de seda\" · mensagem do jogo: \"Túnicas orientais de seda\" · formas longas removidas (passam de 16 letras): TÚNICAS ORIENTAIS DE SEDA"
     },
     "EASTERN ROBES": {
@@ -1197,9 +1207,9 @@
     },
     "YGGAEGETSU CHARM": {
       "pt": [
-        "AMULETO"
+        "AMULETO",
+        "AMULETO DO YGGAEGETSU"
       ],
-      "revisar": true,
       "obs": "armadura 58 \"Amuleto do Yggagetsu\" · mensagem do jogo: \"Amulero do Yggaegetsu\" · formas longas removidas (passam de 16 letras): AMULERO DO YGGAEGETSU, AMULETO DO YGGAGETSU"
     }
   },
@@ -1234,9 +1244,9 @@
     "LOCUST SWARM": {
       "pt": [
         "GAFANHOTOS",
-        "ENXAME"
+        "ENXAME",
+        "ENXAME DE GAFANHOTOS"
       ],
-      "revisar": true,
       "obs": "habilidade 48 \"Enxame de gafanhotos\" · mensagem do jogo: \"Enxame de gafanhotos\" · formas longas removidas (passam de 16 letras): ENXAME DE GAFANHOTOS"
     },
     "BLOOD GOLEM": {
@@ -1262,9 +1272,9 @@
     },
     "MASTERY": {
       "pt": [
-        "DOMÍNIO"
+        "DOMÍNIO",
+        "DOMÍNIO SOBRE INSETOS"
       ],
-      "revisar": true,
       "obs": "habilidade 56 \"Domínio sobre insetos\" · mensagem do jogo: \"Domínio sobre insetos\" · formas longas removidas (passam de 16 letras): DOMÍNIO SOBRE INSETOS"
     },
     "FAST ATTACK": {
@@ -1287,9 +1297,9 @@
     "DEFENCE STANCE": {
       "pt": [
         "DEFESA",
-        "POSTURA"
+        "POSTURA",
+        "POSTURA DEFENSIVA"
       ],
-      "revisar": true,
       "obs": "habilidade 68 \"Postura de defesa\" · mensagem do jogo: \"Postura de defesa\" · formas longas removidas (passam de 16 letras): POSTURA DE DEFESA"
     },
     "STEAL": {
@@ -1317,16 +1327,16 @@
     },
     "GREATER MAGIC": {
       "pt": [
-        "MAGIA SUPERIOR"
+        "MAGIA SUPERIOR",
+        "MAGIA DE SANGUE SUPERIOR"
       ],
-      "revisar": true,
       "obs": "habilidade 74 \"Magia de sangue superior\" · mensagem do jogo: \"Magia de sangue superior\" · formas longas removidas (passam de 16 letras): MAGIA DE SANGUE SUPERIOR"
     },
     "BLOODSACRIFICE": {
       "pt": [
-        "SACRIFÍCIO"
+        "SACRIFÍCIO",
+        "SACRIFÍCIO DE SANGUE"
       ],
-      "revisar": true,
       "obs": "habilidade 75 \"Sacrifício de sangue\" · mensagem do jogo: \"Sacrifício de sangue\" · formas longas removidas (passam de 16 letras): SACRIFÍCIO DE SANGUE"
     },
     "PRAY": {
@@ -1429,24 +1439,24 @@
     },
     "HEALING WHISPERS": {
       "pt": [
-        "SUSSURRO DE CURA"
+        "SUSSURRO DE CURA",
+        "SUSSURROS DE CURA"
       ],
-      "revisar": true,
       "obs": "habilidade 151 \"Sussurros de cura\" · mensagem do jogo: \"Sussurros de cura\" · formas longas removidas (passam de 16 letras): SUSSURROS DE CURA"
     },
     "LOVING WHISPERS": {
       "pt": [
         "SUSSURRO DE AMOR",
-        "SUSSURRO AMOROSO"
+        "SUSSURRO AMOROSO",
+        "SUSSURROS DE AMOR"
       ],
-      "revisar": true,
       "obs": "habilidade 238 \"Sussurros de amor\" · mensagem do jogo: \"Sussurros amorosos\" · formas longas removidas (passam de 16 letras): SUSSURROS AMOROSOS, SUSSURROS DE AMOR"
     },
     "CHAINS": {
       "pt": [
-        "CORRENTES"
+        "CORRENTES",
+        "CORRENTES DO TORMENTO"
       ],
-      "revisar": true,
       "obs": "habilidade 240 \"Correntes do tormento\" · mensagem do jogo: \"Correntes do tormento\" · formas longas removidas (passam de 16 letras): CORRENTES DO TORMENTO"
     },
     "TORMENT CHAINS": {
@@ -1456,9 +1466,9 @@
     },
     "PYROMANCYTRICK": {
       "pt": [
-        "TRUQUEPIROMANCIA"
+        "TRUQUEPIROMANCIA",
+        "TRUQUE DE PIROMANCIA"
       ],
-      "revisar": true,
       "obs": "habilidade 199 \"Truque de piromancia\" · mensagem do jogo: \"Truque de piromancia\" · formas longas removidas (passam de 16 letras): TRUQUE DE PIROMANCIA"
     },
     "PYROMANCY": {
@@ -1478,16 +1488,16 @@
     "WALK ON WATER": {
       "pt": [
         "ANDAR NA ÁGUA",
-        "ANDAR SOBRE ÁGUA"
+        "ANDAR SOBRE ÁGUA",
+        "ANDAR SOBRE AS ÁGUAS"
       ],
-      "revisar": true,
       "obs": "habilidade 188 \"Andar sobre as águas\" · mensagem do jogo: \"Andar sobre as águas\" · formas longas removidas (passam de 16 letras): ANDAR SOBRE AS ÁGUAS"
     },
     "TRANSMUTATION": {
       "pt": [
-        "TRANSMUTAÇÃO"
+        "TRANSMUTAÇÃO",
+        "TRANSMUTAÇÃO SIMPLES"
       ],
-      "revisar": true,
       "obs": "habilidade 189 \"Transmutação simples\" · mensagem do jogo: \"Transmutação simples\" · formas longas removidas (passam de 16 letras): TRANSMUTAÇÃO SIMPLES"
     },
     "WAR CRY": {
@@ -1500,28 +1510,34 @@
   },
   "perguntas": {
     "Butterfly": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "BORBOLETA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"A pobre criatura quer receber o dom do Deus da"
     },
     "Night lurch": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESPREITADOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Ele já foi uma vez condenado às prisões.\""
     },
     "Guard": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "GUARDA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Força física esmagadora e luxúria sem fim que são apenas "
     },
     "Ghoul": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "CARNIÇAL"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Aqueles cuja fortaleza física e mental não suporta a "
     },
     "Hound": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "CÃO DE CAÇA",
+        "CÃO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Françóis, o dominador, treinou cães de caça para assediar "
     },
     "Maneba": {
@@ -1530,35 +1546,39 @@
       "obs": "sem correspondência automática; resposta começa com: \"Eles vieram do verde. Mesmo nós não sabemos seu"
     },
     "Black witch": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "BRUXA NEGRA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Ele é um humano que se perdeu para a magia do sangue. "
     },
     "Iron Shakespeare": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "SHAKESPEARE DE FERRO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Quando as coisas começaram a ficar caóticas nas "
     },
     "Priest": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "SACERDOTE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os sacerdotes vinham em peregrinação às masmorras. Eles"
     },
     "Cavegnome": {
       "pt": [
         "GNOMO DAS CAVERNAS"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 57 no Enemies.json"
     },
     "Human hydra": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "HIDRA HUMANA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os guardas restantes da fortaleza. Eles tentaram salvar"
     },
     "Cavemother": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MÃE DAS CAVERNAS"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Mãe da caverna, um ser que ficou na escuridão por "
     },
     "Moonless": {
@@ -1567,40 +1587,51 @@
       "obs": "sem correspondência automática; resposta começa com: \"Uma loba de caverna solitária que uma vez se afastou "
     },
     "Lizardman": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "HOMEM-LAGARTO",
+        "HOMEM LAGARTO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Muito tempo atrás, antes que os homens tomassem as "
     },
     "Old knight": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VELHO CAVALEIRO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um cavaleiro virtuoso que estava a caminho do escuro"
     },
     "Knight spectre": {
       "pt": [
         "CAVALEIRO ESPECTRAL"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 70 no Enemies.json"
     },
     "Mumbler": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MURMURADORA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Criações do escuro. Ele fez o que quis com incontáveis ​​"
     },
     "Cavedweller": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "HABITANTE DAS CAVERNAS",
+        "HABITANTES DAS CAVERNAS",
+        "MORADOR DAS CAVERNAS",
+        "HABITANTE",
+        "MORADOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Seres primitivos e selvagens. As pobres almas ficaram"
     },
     "Ballista": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "BALISTA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Força física esmagadora e luxúria sem fim que são apenas "
     },
     "Salmonsnake": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "COBRA-SALMÃO",
+        "COBRA SALMÃO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um ser antigo que nada nas águas subterrâneas."
     },
     "Crow Mauler": {
@@ -1609,37 +1640,39 @@
       "obs": "sem correspondência automática; resposta começa com: \"Ele estava empenhado em purificar as masmorras da "
     },
     "Harvestman": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "COLETOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Incapaz de satisfazer as necessidades de suas vítimas, "
     },
     "Assassin spectre": {
       "pt": [
         "ESPECTRO ASSASSINO"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 143 no Enemies.json"
     },
     "Yellow mage": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MAGO AMARELO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Alunos de Nas'hrah, o destruidor. Eles usam a força"
     },
     "Skeleton": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESQUELETO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um simples esqueleto reanimado. A necromancia precisa "
     },
     "Red man": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "HOMEM VERMELHO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Aquele que sofreu a tortura do atormentado por centenas "
     },
     "Lord of flies": {
       "pt": [
         "SENHOR DAS MOSCAS"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 217 no Enemies.json"
     },
     "Scarab": {
@@ -1650,23 +1683,27 @@
       "obs": "nome do inimigo 202 no Enemies.json"
     },
     "Nameless": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "SEM NOME"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O tolo viajou muito e longe, mas não conseguiu se "
     },
     "White angel": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ANJO BRANCO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Uma manifestação de seu rancor durante sua estadia nas"
     },
     "Uterus": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ÚTERO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Valteil, o esclarecido, criou muitas formas de vida "
     },
     "Moonless guard": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "GUARDA MOONLESS"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um ato de amor entre um lobo da caverna e um guarda.\""
     },
     "Darkness": {
@@ -1677,8 +1714,9 @@
       "obs": "nome do inimigo 33 no Enemies.json"
     },
     "Body snatcher": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "LADRÃO DE CORPOS"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O miserável estava trancado atrás da porta selada quando"
     },
     "Lady of Moon": {
@@ -1689,45 +1727,53 @@
       "obs": "nome do inimigo 384 no Enemies.json"
     },
     "Old guardian": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VELHO GUARDIÃO",
+        "GUARDIÃO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"A estatueta criada pelos velhos deuses para proteger o"
     },
     "King": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "REI"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os deuses mais velhos, antes de sua partida, nomearam "
     },
     "Molded": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MOLDADO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"A criação miserável que é apenas uma zombaria de seres "
     },
     "Blight": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "PRAGA"
+      ],
       "obs": "sem correspondência automática (o nome em português é igual ao inglês); resposta começa com: \"Antes dos homens, os homens-lagarto vagavam a terra "
     },
     "Greater blight": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "PRAGA MAIOR"
+      ],
       "obs": "sem correspondência automática (o nome em português é igual ao inglês); resposta começa com: \"Antes dos homens, os homens-lagarto vagavam a terra "
     },
     "Miner spectre": {
       "pt": [
-        "ESPECTRO DE UM MINEIRADOR"
+        "MINERADOR",
+        "ESPECTRO DE MINERADOR"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 387 no Enemies.json"
     },
     "Brain flower": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "FLOR CEREBRAL"
+      ],
       "obs": "sem correspondência automática (o nome em português é igual ao inglês); resposta começa com: \"Assim como a escuridão muda os humanos, ela também "
     },
     "Elite guard": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "GUARDA DE ELITE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os guardas de elite que servem o reino de Rondon, ou "
     },
     "Jaggedjaw": {
@@ -1736,8 +1782,9 @@
       "obs": "sem correspondência automática; resposta começa com: \"Françóis, o dominador, treinou cães de caça para assediar "
     },
     "Greater mumbler": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MURMURADORA MAIOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Criações do escuro. Uma vez que uma murmuradora "
     },
     "Embryo": {
@@ -1748,13 +1795,16 @@
       "obs": "nome do inimigo 252 no Enemies.json"
     },
     "Lizardmage": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MAGO LAGARTO",
+        "MAGO-LAGARTO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um ato de amor entre um homem-lagarto e um mago "
     },
     "Woodsman": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "LENHADOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Uma pobre alma que foi distorcida pelo trapaceiro "
     },
     "Ronteal": {
@@ -1763,8 +1813,9 @@
       "obs": "sem correspondência automática; resposta começa com: \"Um ser que espreita nas sombras. Diferentes histórias "
     },
     "Skin granny": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "SENHORA ESCALPELADORA"
+      ],
       "obs": "sem correspondência automática (o nome em português é igual ao inglês); resposta começa com: \"Um mito transmitido pelos homens selvagens do norte e "
     },
     "Yggaegetsu": {
@@ -1773,8 +1824,10 @@
       "obs": "sem correspondência automática; resposta começa com: \"Uma velha divindade guerreira adorada nos confins do"
     },
     "Tainted one": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "O MARCADO",
+        "MARCADO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Que coisa estranhamente específica para se perguntar. "
     },
     "Per'kele": {
@@ -1783,80 +1836,100 @@
       "obs": "sem correspondência automática; resposta começa com: \"Per'kele e o grupo associado a essa figura...\""
     },
     "Greater scheme": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESQUEMA MAIOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Você só passa a perceber o esquema maior na medida que"
     },
     "Blood magic": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MAGIA DE SANGUE",
+        "MAGIA DO SANGUE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O presente do Gro-goroth para a humanidade. Com sua "
     },
     "New god": {
       "pt": [
-        "NOVO DEUS"
+        "NOVO DEUS",
+        "NOVA DEUSA"
       ],
-      "revisar": true,
       "obs": "nome do inimigo 305 no Enemies.json"
     },
     "New gods": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "NOVOS DEUSES"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os velhos deuses nos deixaram sem respostas em tempos "
     },
     "Old gods": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VELHOS DEUSES"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os deuses originais. Eles renunciaram a humanidade. "
     },
     "Older gods": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "DEUSES ANTIGOS"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os deuses originais. Eles renunciaram a humanidade. "
     },
     "Older god": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "DEUS ANTIGO",
+        "DEUSA ANTIGA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os deuses originais. Eles renunciaram a humanidade. "
     },
     "Love magic": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MAGIA DE AMOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O presente que Sylvian deixou para a humanidade. "
     },
     "You": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VOCÊ"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Os velhos deuses nos deixaram sem respostas em tempos "
     },
     "Me": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "EU",
+        "MIM"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O que você deve se tornar depende de você.\""
     },
     "Life": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VIDA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Homens e mulheres nascem para sofrer. Não importa o que "
     },
     "Love": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "AMOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O amor é algo único para cada pessoa. Ele assume "
     },
     "Fellowship": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "IRMANDADE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"É um termo comumente usado ao contar sobre a ascensão"
     },
     "Join you": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "TE ACOMPANHAR",
+        "ACOMPANHAR",
+        "ACOMPANHAR VOCÊ",
+        "ACOMPANHAR VOCÊS"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Esta não é a hora e o lugar para tal. O trono de"
     },
     "Green hue": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "TOM VERDE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"A tonalidade que emana da verdadeiro Ma'habre. O plano"
     },
     "Termina": {
@@ -1905,8 +1978,10 @@
       "obs": "sem correspondência automática; resposta começa com: \"O continente da velha ordem mundial. Uma terra "
     },
     "Dark continent": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "CONTINENTE ESCURO",
+        "CONTINENTE"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O continente da velha ordem mundial. Uma terra "
     },
     "Ma'habre": {
@@ -1925,48 +2000,62 @@
       "obs": "sem correspondência automática; resposta começa com: \"A linguagem, sempre em mudança, transformou Ma’habre "
     },
     "Dungeons": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MASMORRAS",
+        "MASMORRA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"As masmorras do medo e da fome são anciãs. Quase tão"
     },
     "Fear & hunger": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MEDO & FOME"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"As masmorras do medo e da fome são anciãs. Quase tão"
     },
     "Fear and hunger": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MEDO E FOME",
+        "MEDO E DA FOME"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"As masmorras do medo e da fome são anciãs. Quase tão"
     },
     "This place": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ESTE LUGAR",
+        "ESSE LUGAR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Este é o grande salão, é claro.\""
     },
     "Outside": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "LÁ FORA",
+        "FORA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Você viu o mundo lá fora, certo?\""
     },
     "Outside world": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "MUNDO LÁ FORA",
+        "MUNDO EXTERIOR"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Você viu o mundo lá fora, certo?\""
     },
     "Abyssonia": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "ABISSÔNIA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Abissônia, que é a origem da civilização ocidental."
     },
     "Void": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "VAZIO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Como você sabe sobre o vazio?\""
     },
     "The void": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "O VAZIO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Como você sabe sobre o vazio?\""
     },
     "The Void": {
@@ -1975,8 +2064,9 @@
       "igual_a": "The void"
     },
     "Bohemia": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "BOÊMIA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"O reino que está situado nas partes orientais da Europa\"."
     },
     "Prehevil": {
@@ -1990,13 +2080,17 @@
       "obs": "sem correspondência automática; resposta começa com: \"Françóis, o dominador. O novo deus da era atual. Ele "
     },
     "Forgotten one": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "O ESQUECIDO",
+        "ESQUECIDO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Nos livros e lendas ele atende pelo nome de 'o esquecido' "
     },
     "Fifth one": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "O QUINTO",
+        "QUINTO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Nos livros e lendas ele atende pelo nome de 'o esquecido' "
     },
     "Nosramus": {
@@ -2005,8 +2099,10 @@
       "obs": "sem correspondência automática; resposta começa com: \"Ele fazia parte da irmandade que consistia em 4 dos"
     },
     "Girl": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "GAROTA",
+        "MENINA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Um ser puro, onde a força dos novos deuses e uma "
     },
     "Miro": {
@@ -2030,8 +2126,10 @@
       "igual_a": "Francois"
     },
     "Tormented one": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "O ATORMENTADO",
+        "ATORMENTADO"
+      ],
       "obs": "sem correspondência automática (o nome em português é igual ao inglês); resposta começa com: \"Também conhecido como Ronn Chambara quando ainda "
     },
     "Chambara": {
@@ -2045,28 +2143,35 @@
       "obs": "sem correspondência automática; resposta começa com: \"Um servo do deus trapaceiro - a Lua. Suas motivações"
     },
     "Ancient one": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "SER ANCESTRAL",
+        "ANCESTRAL"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Uma alma que irradia a luz de um velho deus. A alma"
     },
     "Trickster god": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "DEUS TRAPACEIRO",
+        "TRAPACEIRO"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Deus Trapaceiro, também conhecido como o deus da Lua. "
     },
     "Moon": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "LUA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Deus Trapaceiro, também conhecido como o deus da Lua. "
     },
     "The Moon": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "A LUA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Deus Trapaceiro, também conhecido como o deus da Lua. "
     },
     "Moon god": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "DEUS DA LUA"
+      ],
       "obs": "sem correspondência automática; resposta começa com: \"Deus Trapaceiro, também conhecido como o deus da Lua. "
     },
     "Bethel": {

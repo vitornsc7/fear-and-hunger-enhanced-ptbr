@@ -97,3 +97,26 @@ O inglês vem de  PATCHES\_BACKUP original (antes do PTBR+Widescreen)\www\data.
 Textos de menus dentro de plugins (js/plugins.js) e textos em imagens não entram aqui.
 O progresso salvo no navegador fica ligado a este arquivo revisao.html neste caminho:
 se mover a pasta, importe o último export pelo botão "Importar".
+
+GRAMÁTICA (LanguageTool)
+------------------------
+gramatica.js          passa os textos pelo LanguageTool e grava gramatica.json; o extrair.js
+                      coloca o resultado na página (alertas "Gramática" e "Estilo", com botões
+                      que aplicam a sugestão como correção pendente).
+
+O LanguageTool fica fora do repositório, em  PATCHES\_LanguageTool\extraido\LanguageTool-6.6
+(precisa de Java). Para refazer a checagem depois de corrigir textos:
+  1. Num terminal, dentro da pasta do LanguageTool:
+       java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081
+  2. Em outro terminal, nesta pasta:   node gramatica.js      (uns 6 minutos)
+  3. node extrair.js   (ou gerar-revisao.bat)
+  4. Feche o terminal do passo 1.
+O resultado vale para o texto que estava no jogo quando o gramatica.js rodou: textos que você
+corrigiu depois não mostram o alerta até a próxima checagem.
+
+QUEBRAS DE LINHA E PRÉVIA
+-------------------------
+Aba Regras > "Reorganizar quebras de linha (widescreen)": refaz as quebras de todas as mensagens
+para a largura nova (máx. de letras por linha configurável). Vira correção pendente; revise pelo
+alerta "Quebra reorganizada" ou desfaça pelo botão "Desfazer reorganização".
+"Mostrar prévia do jogo nos balões" (painel da esquerda): desenha cada mensagem como no jogo.

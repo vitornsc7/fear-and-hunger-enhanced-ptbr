@@ -1,0 +1,240 @@
+# Fear & Hunger — Enhanced PT-BR
+
+Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **áudio corrigido** e uma série de **correções de bugs** do jogo original.
+
+A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em português de maneira fácil e de simples instalação.
+
+> Este é um projeto de fãs, sem fins lucrativos. Você precisa ter o jogo original (Steam ou outra loja oficial). Nenhum arquivo do jogo é distribuído além dos que o patch altera.
+
+---
+
+## Sumário
+
+- [Instalação](#instalação)
+- [O que tem no patch](#o-que-tem-no-patch)
+- [Revisão de texto](#revisão-de-texto)
+- [Padronização de nomes](#padronização-de-nomes)
+- [Pergaminho vazio e "Pergunte o que quiser" em português](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português)
+- [Widescreen: o que foi corrigido](#widescreen-o-que-foi-corrigido)
+- [Correções de bugs do jogo](#correções-de-bugs-do-jogo)
+- [Limitações conhecidas](#limitações-conhecidas)
+- [Para quem quer contribuir: ferramentas](#para-quem-quer-contribuir-ferramentas)
+- [Estrutura do repositório](#estrutura-do-repositório)
+- [Créditos](#créditos)
+
+---
+
+## Instalação
+
+1. Tenha o jogo **limpo**, sem outros mods. No Steam: *Propriedades → Arquivos instalados → Verificar integridade dos arquivos*.
+2. Faça um backup da pasta `www` do jogo, caso seja necessário voltar.
+3. Copie a pasta `www` do patch para dentro da pasta do jogo (`...\steamapps\common\Fear & Hunger\`) e aceite substituir os arquivos.
+4. Abra o jogo normalmente.
+
+Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade dos arquivos pelo Steam.
+
+---
+
+## O que tem no patch
+
+| Parte | O que é |
+|---|---|
+| **Tradução PT-BR** | Todos os diálogos, escolhas, itens, habilidades, armas, armaduras, estados, inimigos, menus e termos do sistema. |
+| **Revisão completa** | Cerca de 88 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
+| **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
+| **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português. |
+| **Tela de dificuldade** | Nomes e descrições das dificuldades traduzidos. |
+| **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
+| **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
+| **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
+| **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 25 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
+
+---
+
+## Revisão de texto
+
+A tradução original (do Emílio, ver [Créditos](#créditos)) foi revisada inteira com uma ferramenta própria feita para este projeto (em [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto)). Ainda podem haver inconsistências no que tange correções gramaticais e de concordância, já que a ferramenta não é perfeita. Mas posso garantir que os outros tópicos foram todos revisados a mão, um por um, focando em consistência. Qualquer problema, por favor relatar aqui neste repositório.
+
+### Qual foi o foco da revisão
+
+- **Concordância e gramática**: erros de concordância nominal e verbal, regência, crase, acentuação e erros comuns.
+- **Escolhas no infinitivo**: toda opção de escolha que não é fala passou a usar o infinitivo impessoal ("Usar", "Falar", "Abraçar", "Deixá-lo"), como o jogo faz em inglês com o imperativo.
+- **Trechos que ainda estavam em inglês**: nomes de itens, lugares, mensagens de batalha, estados e inimigos.
+- **Balões e quebras de linha**: balões que estouravam para uma segunda caixa foram refeitos, mantendo a divisão do texto original.
+- **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)).
+- **Estados** (32 correções): nomes e mensagens de estado revisados para caber na linha de batalha, focando em escrever os atributos de forma neutra.
+
+### Números
+
+- Cerca de **88 mil** textos no jogo, uns **10 mil** únicos (o jogo repete muito texto: portas, pedras da alma, Sim/Não...).
+- Comparando a tradução original com a atual: **16.247** textos alterados no jogo, que correspondem a **1.429** textos diferentes (o mesmo texto aparece em vários lugares).
+- A revisão foi feita em várias rodadas; as maiores alteraram **10.307**, **4.187** e **2.583** trechos (um mesmo trecho pode ter sido mexido em mais de uma rodada).
+- Checagem com o **LanguageTool** (corretor gramatical) em 9.118 textos. Na última passada sobraram 26 apontamentos de gramática, dos quais só 2 eram erros de verdade, e foram corrigidos.
+
+---
+
+## Padronização de nomes
+
+O jogo usa os mesmos termos em muitos lugares (diálogos, itens, habilidades, dicas escritas nas paredes). A revisão garantiu que cada termo tenha **uma** tradução em todo o jogo. Alguns exemplos:
+
+| Inglês | Em todo o jogo |
+|---|---|
+| Stick | **Graveto** |
+| Counter | **Contra-ataque** |
+| Counter-magic | **Contra-magia** |
+| Lockpicking | **Arrombamento** (e *Pergaminho de arrombamento*) |
+| Dark Priest | **Sacerdote** ("Sacerdote Sombrio" onde possível, mas o nome do personagem por padrão teve que ficar "Sacerdote", já que não caberia esse nome todo. Isso só afeta o nome padrão do personagem, que é alterável na tela de escolha de nome.) |
+
+- **Equipamentos e habilidades** seguem o mesmo nome no menu, na descrição, no diálogo que ensina a habilidade e nas dicas do pergaminho.
+- **Nomes de personagem** respeitam o limite de 10 letras da tela de nome do jogo.
+
+---
+
+## Pergaminho vazio e "Pergunte o que quiser" em português
+
+No jogo original, o que se escreve no Pergaminho vazio e nas perguntas aos novos deuses é comparado com palavras fixas em inglês ("O LORD / TEACH / HURTING"). Com a tradução, as dicas espalhadas pelo jogo apareciam em português, mas só funcionava digitar em inglês.
+
+O patch acrescenta um conversor nos eventos 84 (Pergaminho vazio) e 188 (Pergunte o que quiser):
+
+- O jogador pode digitar **em português** ou **em inglês**. As duas formas funcionam.
+- Maiúsculas e acentos não importam, e hífen ou espaço também não ("COBRA-SALMÃO" ou "COBRA SALMÃO").
+- Um dicionário com **161** palavras de "dar", **41** de "ensinar" e **153** perguntas, com as formas que o jogador pode digitar.
+- Os nomes aceitos seguem os nomes dos itens, habilidades e inimigos como aparecem no jogo traduzido, para o jogador não cair no erro de digitar o nome que viu e não funcionar.
+- O limite de letras de cada verso e das perguntas subiu de **16 para 25**, porque os nomes em português são mais longos ("HABITANTE DAS CAVERNAS", "TÚNICAS ORIENTAIS DE SEDA").
+- Como no jogo original, alguns nomes de item não cabem no limite e só são aceitos numa forma mais curta. No original, isso era escondido do jogador e a comunidade montou a lista completa. Segui o mesmo padrão: os poucos nomes com mais de 25 letras (como "Livro das Memórias Esquecidas") aceitam formas curtas ("LIVRO DE MEMÓRIAS"), e vários itens ganharam formas alternativas para aumentar a chance de acertar.
+- As 13 dicas que podem ser encontradas no jogo foram revisadas e escritas corretamente para seguir com a tradução.
+
+### Tela de digitar
+
+A tela em que se escreve no Pergaminho (e nas perguntas) também foi melhorada, pelo plugin `PTBR_CaixaDeNome.js`:
+
+- **Caixa mais larga**, para caberem as 25 letras sem encostar no retrato.
+- **Digitação pelo teclado corrigida**: no jogo original, apertar Espaço ou Z digitava a letra e também a letra marcada na grade, e o X não podia ser digitado (ele digitava e apagava em seguida). Agora cada tecla só digita o seu caractere.
+- **Ao digitar pelo teclado**, a letra marcada na grade é desmarcada; as setas voltam a marcá-la. Com nada marcado, **Enter confirma**, como o botão OK.
+- **Botão de espaço visível** na grade (antes era uma casa vazia) e o botão "Page" virou "Pág.".
+- As letras digitadas agora ficam **centralizadas** cada uma sobre o seu traço.
+
+Detalhes em [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho).
+
+---
+
+## Widescreen: o que foi corrigido
+
+O mod de widescreen original só muda a resolução do jogo e algumas imagens. Tudo que o jogo posiciona com números fixos continuava nas posições do 816x624. Neste patch, foi corrigido:
+
+1. **Seleção de personagem**: retratos, molduras e caixa de descrição centralizados na tela.
+2. **História do personagem**: a caixa de texto ficava no meio da tela, o que é padrão do jogo, mas ficava feio na resolução 16x9; agora fica embaixo.
+3. **Mensagens rápidas de fundo preto**: ficavam muito em cima da caixa de diálogo; No jogo base, elas ficam encostadas na parte inferior da tela, então agora elas voltaram para a mesma distância do rodapé que no jogo original.
+4. **Vídeo de abertura**: era 816x624 com faixas pretas em volta; agora preenche a tela em 1280x720, com o áudio original.
+5. **Tela de salvar/carregar**: os personagens da equipe ficavam em cima das informações do save (isso acontece até no jogo original). Um plugin novo (`PTBR_TelaDeSave.js`) coloca o título à direita e os personagens lado a lado.
+6. **Modo janela**: ao sair da tela cheia, a janela abria com o tamanho antigo de 816x624; agora abre em 1280x720.
+7. **Tela de digitar nome**: a caixa do nome e a grade de letras foram alargadas e centralizadas para aproveitar a tela maior (plugin novo `PTBR_CaixaDeNome.js`). Veja [Tela de digitar](#tela-de-digitar).
+
+Detalhes em [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen).
+
+---
+
+## Correções de bugs do jogo
+
+### Do *Fear & Hunger Bug Fix Mod* (Frapollo94)
+
+O mod do Frapollo substitui a pasta `www` inteira, o que apagaria a tradução. Por isso foram trazidas **só as correções que não mexem em texto**, aplicadas por cima dos arquivos traduzidos:
+
+- **Motor (`rpg_core.js`)**: corrige o bug do RPG Maker em que a tela para de atualizar e o jogo parece travado.
+- **Turno extra por agilidade (`Galv_ExAgiTurn` v1.1)**: corrige um erro quando a batalha termina durante um turno extra.
+- **Sangramento e veneno**: só tiram vida durante a batalha e nunca matam sozinhos (param em 1 de vida).
+- **Estado crítico**: corrigido o caso em que o personagem com 1 de vida continuava levando dano.
+- **Sorcerer's stone e Ring of wraiths**: a regeneração de MP e HP passou a funcionar como efeito passivo (plugin `YEP_AutoPassiveStates`, incluído).
+- **Red vial**: agora devolve a garrafa vazia.
+- **Cursed scimitar e Cursed axe**: recebem o elemento "Otherwordly", como deveriam.
+- **Chefes finais** (The girl e God of fear and hunger): imunes a morte instantânea.
+- **Ajustes menores**: Phase step não custa mais MP, o alvo de uma habilidade foi corrigido, "Defence down" some ao fim da batalha, ícone da carne podre.
+
+As correções de eventos, batalhas e mapas desse mod **não** foram incluídas: a maioria depende de texto novo em inglês ou de outras partes do mod que mexem em diálogos.
+
+### Correções de mapa (encontradas em teste)
+
+Essas correções são originais desse patch e esses bugs já se encontravam no jogo base.
+
+- **Level2_Basement_B**: pedras na sala do círculo de ritual que podiam ser atravessadas.
+- **Level2_Basement_A**: barril que sumia depois de revistado e deixava andar por cima dele.
+- **Level2_Basement_A, Flipside_Basement_A e Level2_Basement_B**: pilha de barris na borda da sala que podia ser atravessada.
+
+Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no jogo que já era do original, mas não consegui identificar. Pelo que busquei, todos os barris agora estão corretos e não vão sumir mais ao serem abertos.
+
+---
+
+## Limitações conhecidas
+
+- Correções de eventos e batalhas do mod do Frapollo não foram integradas.
+- Ainda podem existir bugs de mapa do jogo original em outras áreas. Se encontrar um, abra uma *issue* dizendo o mapa e onde fica. (Use o script de depuracao, mais detalhes abaixo).
+- O patch foi feito sobre a versão do Steam. Outras versões podem ter arquivos diferentes.
+
+---
+
+## Para quem quer contribuir: ferramentas
+
+Tudo precisa do [Node.js](https://nodejs.org). Cada pasta tem um `LEIA-ME.txt` com o passo a passo.
+
+| Ferramenta | Para que serve |
+|---|---|
+| [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termos fora do glossário, escolhas fora do infinitivo...), termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
+| [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
+| [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
+| [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
+| [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas. |
+| [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo três teclas. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. Não vai no patch. |
+| [`scripts de montagem/traducao de imagens`](scripts%20de%20montagem/traducao%20de%20imagens) | Scripts usados para traduzir as imagens com a fonte do jogo. |
+| `scripts de montagem/build.js` | Monta o pacote juntando tradução, widescreen e imagens, e traduz os menus dos plugins. |
+
+Todos os scripts que gravam alguma coisa **simulam por padrão** e só gravam com `--gravar`, sempre com backup.
+
+---
+
+## Estrutura do repositório
+
+```
+www/                         o patch: copie para a pasta do jogo
+  data/                      textos traduzidos e correções de dados
+  img/                       imagens traduzidas e do widescreen (criptografadas, .rpgmvp)
+  js/                        plugins do widescreen, menus traduzidos e correções
+  audio/                     Audio Fix Mod
+  movies/                    vídeo de abertura em 1280x720
+ferramentas/                 ferramenta de revisão de texto
+scripts de montagem/         scripts que montam e corrigem o pacote
+imagens para traduzir (PNG)/ imagens originais com texto em inglês
+imagens traduzidas (PNG)/    as mesmas imagens traduzidas (fonte para o www/img)
+```
+
+---
+
+## Créditos
+
+**Jogo original**
+- *Fear & Hunger*, de **Miro Haverinen**.
+
+**Mods integrados**
+- **Tradução PT-BR original**: feita e organizada por **Emílio** (@insetonarrando). Créditos estendidos abaixo.
+- **Fear & Hunger Widescreen Mod**: [Nexus Mods #9](https://www.nexusmods.com/fearandhunger/mods/9).
+- **Audio Fix Mod**, de **ADarkRaccoon**: [Nexus Mods #60](https://www.nexusmods.com/fearandhunger/mods/60). Só a parte de áudio foi incluída, para manter a compatibilidade com a tradução e o widescreen.
+- **Fear & Hunger Bug Fix Mod**, de **Frapollo94**: [itch.io](https://frapollo94.itch.io/fear-hunger-bug-fix-mod). Só as correções que não mexem em texto.
+- Plugins do RPG Maker usados pelo jogo e pelas correções: **Yanfly** (YEP, incluindo `YEP_AutoPassiveStates`), **Galv** (`Galv_ExAgiTurn` v1.1) e os demais autores listados no `plugins.js`.
+
+**Ferramentas usadas**
+- [LanguageTool](https://languagetool.org) (corretor gramatical, rodado localmente na revisão).
+- [FFmpeg](https://ffmpeg.org) (vídeo de abertura em 1280x720).
+
+**Este patch**
+- Junção dos patches, revisão completa do texto, padronização de nomes, tradução das imagens e menus que faltavam, Pergaminho em português, correções do widescreen e dos bugs, e as ferramentas de revisão: **Vitor do Nascimento** ([@vitornsc7](https://github.com/vitornsc7)).
+
+### Créditos estendidos da tradução original
+
+Copiados do README original da tradução organizada pelo Emílio. A chave pix abaixo é dele e não tem nenhuma ligação com este patch.
+
+- NetNick (@NETNICK5): por ser meu playtester número 1 e me ajudar desde o começo me ajudando a encontrar bugs
+- Renato Giorgio (@skullkiddoz): que me ajudou a revisar um monte de coisa e traduzir as imagens do jogo
+- Xexerius (@xexerius): por jogar comigo minha tradução em live e também me ajudar muito encontrando bugs
+- Jonas (@j07390924): por ter feito um vídeo sobre minha tradução pra ajudar na divulgação
+- amigos que foram muito importantes na jornada: moras, ivy, felipe, cina, joice, sofia e muito mais gente que agora não me recordo mas que amo muito e agradeço todo o apoio !!!!!!!
+
+Chave pix do Emílio, se quiser doar pela tradução dele: `a288f63a-5810-430e-80be-25ce0ad19581`
