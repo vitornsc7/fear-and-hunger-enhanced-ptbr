@@ -26,10 +26,11 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 
 ## Instalação
 
-1. Tenha o jogo **limpo**, sem outros mods. No Steam: *Propriedades → Arquivos instalados → Verificar integridade dos arquivos*.
-2. Faça um backup da pasta `www` do jogo, caso seja necessário voltar.
-3. Copie a pasta `www` do patch para dentro da pasta do jogo (`...\steamapps\common\Fear & Hunger\`) e aceite substituir os arquivos.
-4. Abra o jogo normalmente.
+1. Baixe o arquivo `.zip` da versão mais recente em [Releases](https://github.com/vitornsc7/fear-and-hunger-enhanced-ptbr/releases) e extraia.
+2. Tenha o jogo **limpo**, sem outros mods. No Steam: *Propriedades → Arquivos instalados → Verificar integridade dos arquivos*.
+3. Faça um backup da pasta `www` do jogo, caso seja necessário voltar.
+4. Copie a pasta `www` do patch para dentro da pasta do jogo (`...\steamapps\common\Fear & Hunger\`) e aceite substituir os arquivos.
+5. Abra o jogo normalmente.
 
 Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade dos arquivos pelo Steam.
 
@@ -180,7 +181,7 @@ Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no j
 
 ## Para quem quer contribuir: ferramentas
 
-Tudo precisa do [Node.js](https://nodejs.org). Cada pasta tem um `LEIA-ME.txt` com o passo a passo.
+Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a pasta `www` do pacote (baixada do release e colocada na raiz do repositório) e sobre a pasta do jogo. Cada pasta tem um `LEIA-ME.txt` com o passo a passo.
 
 | Ferramenta | Para que serve |
 |---|---|
@@ -200,17 +201,18 @@ Todos os scripts que gravam alguma coisa **simulam por padrão** e só gravam co
 ## Estrutura do repositório
 
 ```
-www/                         o patch: copie para a pasta do jogo
-  data/                      textos traduzidos e correções de dados
-  img/                       imagens traduzidas e do widescreen (criptografadas, .rpgmvp)
-  js/                        plugins do widescreen, menus traduzidos e correções
-  audio/                     Audio Fix Mod
-  movies/                    vídeo de abertura em 1280x720
-ferramentas/                 ferramenta de revisão de texto
+ferramentas/                 ferramenta de revisão de texto (e glossário de termos)
 scripts de montagem/         scripts que montam e corrigem o pacote
-imagens para traduzir (PNG)/ imagens originais com texto em inglês
-imagens traduzidas (PNG)/    as mesmas imagens traduzidas (fonte para o www/img)
+  pergaminho/                dicionário do Pergaminho vazio em português
+  widescreen/                correções de posição do widescreen
+  correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
+  correcoes de mapa/         correções de colisão dos mapas
+  depuracao/                 teclas de teste F7/F8/F9 (não vai no patch)
+  traducao de imagens/       scripts de tradução das imagens
+imagens traduzidas (PNG)/    imagens traduzidas (fonte para o www/img)
 ```
+
+O pacote pronto (pasta `www`) não fica no repositório: ele é publicado em [Releases](https://github.com/vitornsc7/fear-and-hunger-enhanced-ptbr/releases).
 
 ---
 
