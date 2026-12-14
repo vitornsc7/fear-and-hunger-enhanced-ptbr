@@ -1,6 +1,6 @@
 # Fear & Hunger — Enhanced PT-BR
 
-Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **áudio corrigido** e uma série de **correções de bugs** do jogo original.
+Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **nivelamento de áudio corrigido** e uma série de **correções de bugs** do jogo original.
 
 A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em português de maneira fácil e de simples instalação.
 
