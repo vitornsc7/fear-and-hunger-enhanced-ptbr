@@ -60,7 +60,7 @@ function plugins(s, log) {
   }
   if (!s.includes('"name":"PTBR_CaixaDeNome"')) {
     const fim = s.lastIndexOf('\n];'); if (fim < 0) throw new Error('plugins.js: não achei o fim da lista de plugins');
-    s = s.slice(0, fim) + ',\n{"name":"PTBR_CaixaDeNome","status":true,"description":"[PTBR] Caixa de digitar nome mais larga: cabem até 25 letras (Pergaminho).","parameters":{}}' + s.slice(fim);
+    s = s.slice(0, fim) + ',\n{"name":"PTBR_CaixaDeNome","status":true,"description":"[PTBR] Caixa de digitar nome mais larga: cabem até 26 letras (Pergaminho).","parameters":{}}' + s.slice(fim);
     log.push('  plugins.js: liga o plugin PTBR_CaixaDeNome'); n++;
   }
   return [s, n];

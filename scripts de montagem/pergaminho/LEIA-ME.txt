@@ -22,7 +22,7 @@ PASSO A PASSO
    mude para false quando conferir (é só um lembrete).
    Grupos: verso1 (O LORD), verso2 (GIVE/TEACH), dar (3ª palavra depois de GIVE),
    ensinar (3ª depois de TEACH), perguntas (Novos deuses).
-   A digitação aceita no máximo 16 letras: nomes longos precisam de uma forma curta também
+   A digitação aceita no máximo 26 letras (aplicar.js --limite=26): nomes longos precisam de uma forma curta também
    (ex.: "ENXAME DE GAFANHOTOS" e "GAFANHOTOS").
 
 3. node verificar.js        (ou  node verificar.js --tudo  para listar tudo)

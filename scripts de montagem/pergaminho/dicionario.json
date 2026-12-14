@@ -49,7 +49,8 @@
       "pt": [
         "MEMÓRIAS",
         "LIVRO MEMÓRIAS",
-        "LIVRO DE MEMÓRIAS"
+        "LIVRO DE MEMÓRIAS",
+        "LIVRO DO ESQUECIMENTO"
       ],
       "revisar": true,
       "obs": "item 2 \"Livro das Memórias Esquecidas\" · mensagem do jogo: \"Livro das Memórias Esquecidas\" · formas longas removidas (passam de 16 letras): LIVRO DAS MEMÓRIAS ESQUECIDAS"
@@ -67,7 +68,9 @@
       "pt": [
         "LIVRO DE POEMAS",
         "LIVRO POEMAS",
-        "POEMAS"
+        "POEMAS",
+        "POEMAS DE AMOR E TORMENTO",
+        "POEMS OF LOVE AND TORMENT"
       ],
       "revisar": true,
       "obs": "item 4 \"Poemas de paixão e tormento\" · formas longas removidas (passam de 16 letras): POEMAS DE PAIXÃO E TORMENTO"
@@ -85,7 +88,8 @@
         "TECIDO",
         "PANO",
         "RETALHO",
-        "RETALHO DE TECIDO"
+        "RETALHO DE TECIDO",
+        "CLOTH FRAGMENT"
       ],
       "obs": "item 8 \"Retalho de tecido\" · mensagem do jogo: \"Retalho de tecido\" · formas longas removidas (passam de 16 letras): RETALHO DE TECIDO"
     },
@@ -122,7 +126,9 @@
       "pt": [
         "ALQUEMILLIA1",
         "ALQUEMILLIA 1",
-        "ALQUEMILLIA VOL. 1"
+        "ALQUEMILLIA VOL. 1",
+        "ALQUEMILLIA I",
+        "ALCHEMILLIA VOL. 1"
       ],
       "obs": "item 133 \"Alquemillia vol. 1\" · mensagem do jogo: \"Alquemillia vol. 1\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 1"
     },
@@ -160,14 +166,16 @@
       "pt": [
         "ORDEM DO CAPITÃO",
         "ORDENS",
-        "ORDENS DO CAPITÃO"
+        "ORDENS DO CAPITÃO",
+        "CAPTAIN'S ORDERS"
       ],
       "obs": "item 18 \"Ordens do capitão\" · mensagem do jogo: \"Ordens do capitão\" · formas longas removidas (passam de 16 letras): ORDENS DO CAPITÃO"
     },
     "INMATE LIST": {
       "pt": [
         "LISTA DE PRISIONEIROS",
-        "LISTA PRESOS"
+        "LISTA PRESOS",
+        "LIST OF INMATES"
       ],
       "revisar": true,
       "obs": "item 19 \"Lista de prisioneiros\" · mensagem do jogo: \"Lista de prisioneiros\" · formas longas removidas (passam de 16 letras): LISTA DE PRISIONEIROS, LISTA DE PRESIDIÁRIOS"
@@ -192,7 +200,9 @@
         "DIÁRIO 1",
         "DIÁRIO CAPITÃO 1",
         "DIÁRIO CAPITÃO1",
-        "DIÁRIO DO CAPITÃO 1"
+        "DIÁRIO DO CAPITÃO 1",
+        "DIÁRIO DO CAPITÃO I",
+        "CAPTAIN'S DIARY 1"
       ],
       "obs": "item 22 \"Diário do capitão 1\" · mensagem do jogo: \"Diário do capitão 1\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 1"
     },
@@ -204,7 +214,8 @@
     "GRO-GOROTH": {
       "pt": [
         "ESTUDOS DE GRO-GOROTH I",
-        "ESTUDOS DE GRO GOROTH I"
+        "ESTUDOS DE GRO GOROTH I",
+        "STUDIES OF GRO-GOROTH I"
       ],
       "obs": "item 24 \"Estudos de Gro-goroth I\" · mensagem do jogo: \"Estudos de Gro-goroth\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE GRO-GOROTH, ESTUDOS DE GRO-GOROTH I)"
     },
@@ -213,7 +224,9 @@
         "IRMANDADE1",
         "IRMANDADE 1",
         "A IRMANDADE CH1",
-        "A IRMANDADE CAP.1"
+        "A IRMANDADE CAP.1",
+        "A IRMANDADE I",
+        "THE FELLOWSHIP CH.1"
       ],
       "obs": "item 25 \"A Irmandade cap.1\" · mensagem do jogo: \"A Irmandade ch1\" · formas longas removidas (passam de 16 letras): A IRMANDADE CAP.1"
     },
@@ -243,14 +256,16 @@
     "LANTERN": {
       "pt": [
         "LANTERNA",
-        "LANTERNA DO SACERDOTE"
+        "LANTERNA DO SACERDOTE",
+        "PRIEST'S LANTERN"
       ],
       "obs": "item 29 \"Lanterna do sacerdote\" · mensagem do jogo: \"Lanterna do sacerdote\" · formas longas removidas (passam de 16 letras): LANTERNA DO SACERDOTE"
     },
     "WHISKEY": {
       "pt": [
         "UÍSQUE",
-        "GARRAFA DE UÍSQUE"
+        "GARRAFA DE UÍSQUE",
+        "BOTTLE OF WHISKEY"
       ],
       "obs": "item 30 \"Garrafa de uísque\" · mensagem do jogo: \"Garrafa de uísque\" · formas longas removidas (passam de 16 letras): GARRAFA DE UÍSQUE"
     },
@@ -279,14 +294,17 @@
       "pt": [
         "NOTAS TORTURADOR",
         "NOTA TORTURADOR",
-        "NOTAS DO TORTURADOR 1"
+        "NOTAS DO TORTURADOR 1",
+        "NOTAS DO TORTURADOR I",
+        "TORTURER'S NOTES 1"
       ],
       "obs": "item 35 \"Notas do torturador 1\" · mensagem do jogo: \"Notas do torturador\" · formas longas removidas (passam de 16 letras): NOTAS DO TORTURADOR, NOTAS DO TORTURADOR 1"
     },
     "ALLL-MER": {
       "pt": [
         "ESTUDOS DE ALLL-MER I",
-        "ESTUDOS DE ALLL MER I"
+        "ESTUDOS DE ALLL MER I",
+        "STUDIES OF ALLL-MER I"
       ],
       "obs": "item 36 \"Estudos de Alll-mer I\" · mensagem do jogo: \"Estudos de Alll-Mer I\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE ALLL-MER I)"
     },
@@ -306,14 +324,16 @@
     },
     "SYLVIAN": {
       "pt": [
-        "ESTUDOS DE SYLVIAN I"
+        "ESTUDOS DE SYLVIAN I",
+        "STUDIES OF SYLVIAN I"
       ],
       "obs": "item 39 \"Estudos de Sylvian I\" · mensagem do jogo: \"Estudos de Sylvian I\" · a própria palavra já serve em português (formas longas removidas: ESTUDOS DE SYLVIAN I)"
     },
     "ENLIGHTENMENT": {
       "pt": [
         "ESCLARECIMENTO",
-        "LIVRO DO ESCLARECIMENTO"
+        "LIVRO DO ESCLARECIMENTO",
+        "BOOK OF ENLIGHTENMENT"
       ],
       "obs": "item 40 \"Livro do esclarecimento\" · mensagem do jogo: \"Livro do esclarecimento\" · formas longas removidas (passam de 16 letras): LIVRO DO ESCLARECIMENTO"
     },
@@ -364,7 +384,8 @@
       "pt": [
         "LIVRO ASSASSINO",
         "MANUAL ASSASSINO",
-        "MANUAL DO ASSASSINO I"
+        "MANUAL DO ASSASSINO I",
+        "ASSASSIN'S HANDBOOK I"
       ],
       "obs": "item 47 \"Manual do assassino I\" · mensagem do jogo: \"Manual do assassino I\" · formas longas removidas (passam de 16 letras): MANUAL DO ASSASSINO I"
     },
@@ -387,7 +408,8 @@
     "2F KEYS": {
       "pt": [
         "CHAVES 2F",
-        "CHAVE 2F"
+        "CHAVE 2F",
+        "2F KEY"
       ],
       "revisar": true,
       "obs": "item 51 \"Chave 2F\" · mensagem do jogo: \"Chave 2F\""
@@ -424,7 +446,8 @@
       "pt": [
         "LIVRO DA CRIAÇÃO",
         "CRIAÇÃO DA VIDA",
-        "A CRIAÇÃO DA VIDA I"
+        "A CRIAÇÃO DA VIDA I",
+        "CREATION OF LIFE I"
       ],
       "obs": "item 56 \"A criação da vida I\" · mensagem do jogo: \"Criação da vida\" · formas longas removidas (passam de 16 letras): A CRIAÇÃO DA VIDA I"
     },
@@ -476,7 +499,8 @@
     "MIX'N'MATCH": {
       "pt": [
         "ENSOPADO DIVERSO",
-        "ENSOPADO"
+        "ENSOPADO",
+        "MIX'N'MATCH STEW"
       ],
       "revisar": true,
       "obs": "item 63 \"Ensopado diverso\" · mensagem do jogo: \"Ensopado diverso\""
@@ -505,7 +529,8 @@
     "LIGHTBLUE VIAL": {
       "pt": [
         "FRASCO AZUL-CLARO",
-        "FRASCO AZUL CLARO"
+        "FRASCO AZUL CLARO",
+        "LIGHT BLUE VIAL"
       ],
       "obs": "item 67 \"Frasco azul claro\" · mensagem do jogo: \"Frasco azul claro\" · formas longas removidas (passam de 16 letras): FRASCO AZUL CLARO"
     },
@@ -534,7 +559,8 @@
     "NITROGLYCERIN": {
       "pt": [
         "NITROGLICERINA",
-        "NITROGLICERINA EM PÓ"
+        "NITROGLICERINA EM PÓ",
+        "NITROGLYCERIN POWDER"
       ],
       "obs": "item 71 \"Nitroglicerina em pó\" · mensagem do jogo: \"Pó de nitroglicerina\" · formas longas removidas (passam de 16 letras): PÓ DE NITROGLICERINA, NITROGLICERINA EM PÓ"
     },
@@ -600,7 +626,9 @@
       "pt": [
         "DIÁRIO 2",
         "DIÁRIO CAPITÃO 2",
-        "DIÁRIO DO CAPITÃO 2"
+        "DIÁRIO DO CAPITÃO 2",
+        "DIÁRIO DO CAPITÃO II",
+        "CAPTAIN'S DIARY 2"
       ],
       "obs": "item 81 \"Diário do capitão 2\" · mensagem do jogo: \"Diário do capitão 2\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 2"
     },
@@ -608,14 +636,18 @@
       "pt": [
         "DIÁRIO 3",
         "DIÁRIO CAPITÃO 3",
-        "DIÁRIO DO CAPITÃO 3"
+        "DIÁRIO DO CAPITÃO 3",
+        "DIÁRIO DO CAPITÃO III",
+        "CAPTAIN'S DIARY 3"
       ],
       "obs": "item 82 \"Diário do capitão 3\" · mensagem do jogo: \"Diário do capitão 3\" · formas longas removidas (passam de 16 letras): DIÁRIO DO CAPITÃO 3"
     },
     "BLOOD & FLOWER": {
       "pt": [
         "SANGUE & FLOR",
-        "SANGUE E FLOR"
+        "SANGUE E FLOR",
+        "MAGIA DE SANGUE E FLOR I",
+        "BLOOD & FLOWER MAGIC I"
       ],
       "revisar": true,
       "obs": "item 83 \"Magia de Sangue e Flores I\" · mensagem do jogo: \"Magia de sangue e flores I\" · formas longas removidas (passam de 16 letras): MAGIA DE SANGUE E FLORES I"
@@ -660,7 +692,9 @@
       "pt": [
         "ALQUEMILLIA 2",
         "ALQUEMILLIA2",
-        "ALQUEMILLIA VOL. 2"
+        "ALQUEMILLIA VOL. 2",
+        "ALQUEMILLIA II",
+        "ALCHEMILLIA VOL. 2"
       ],
       "obs": "item 13 \"Alquemillia vol. 2\" · mensagem do jogo: \"Alquemillia vol. 2\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 2"
     },
@@ -676,7 +710,10 @@
         "COBRA-SALMÃO",
         "COBRA SALMÃO",
         "CARNE DE COBRA-SALMÃO",
-        "CARNE DE COBRA SALMÃO"
+        "CARNE DE COBRA SALMÃO",
+        "SALMONSNAKE MEAT",
+        "ALMA DE COBRA-SALMÃO",
+        "SALMONSNAKE SOUL"
       ],
       "obs": "item 91 \"Carne de Cobra Salmão\" · mensagem do jogo: \"Carne de cobra salmão\" · formas longas removidas (passam de 16 letras): CARNE DE COBRA SALMÃO"
     },
@@ -774,7 +811,9 @@
     },
     "LEATHER ARMOR": {
       "pt": [
-        "ARMADURA COURO"
+        "ARMADURA COURO",
+        "ARMADURA DE COURO RÍGIDO",
+        "HARD LEATHER ARMOR"
       ],
       "revisar": true,
       "obs": "armadura 4 \"Armadura de couro endurecido\" · mensagem do jogo: \"Armadura de couro endurecido\" · formas longas removidas (passam de 16 letras): ARMADURA DE COURO ENDURECIDO"
@@ -816,7 +855,8 @@
     },
     "ECLIPSE": {
       "pt": [
-        "TALISMÂ DO ECLIPSE"
+        "TALISMÂ DO ECLIPSE",
+        "ECLIPSE TALISMAN"
       ],
       "obs": "armadura 10 \"Talismâ do eclipse\" · mensagem do jogo: \"Talismã do eclipse\" · a própria palavra já serve em português (formas longas removidas: TALISMÃ DO ECLIPSE, TALISMÂ DO ECLIPSE)"
     },
@@ -838,7 +878,8 @@
     "HIGH PRIEST'S": {
       "pt": [
         "ALTO SACERDOTE",
-        "VESTES DE ALTO SACERDOTE"
+        "VESTES DE ALTO SACERDOTE",
+        "HIGH PRIEST'S ROBE"
       ],
       "obs": "armadura 13 \"Vestes do alto sacerdote\" · mensagem do jogo: \"Vestes do alto sacerdote\" · formas longas removidas (passam de 16 letras): ROBES DO SUMO SACERDOTE, ROBES DO ALTO SACERDOTE"
     },
@@ -874,7 +915,8 @@
     "EAGLE SHIELD": {
       "pt": [
         "ESCUDO DE ÁGUIA",
-        "ESCUDO DA CRISTA D'ÁGUIA"
+        "ESCUDO DA CRISTA D'ÁGUIA",
+        "EAGLE CREST SHIELD"
       ],
       "obs": "armadura 18 \"Escudo da crista d'águia\" · mensagem do jogo: \"Escudo da crista d'águia\" · formas longas removidas (passam de 16 letras): ESCUDO DA CRISTA D'ÁGUIA"
     },
@@ -887,7 +929,8 @@
     },
     "CAVEWOLF FUR": {
       "pt": [
-        "PELICA DE LOBO"
+        "PELICA DE LOBO",
+        "PELE DE LOBO DAS CAVERNAS"
       ],
       "revisar": true,
       "obs": "item 92 \"Pelica de lobo das cavernas\" · mensagem do jogo: \"Pelica de lobo das cavernas\" · formas longas removidas (passam de 16 letras): PELICA DE LOBO DAS CAVERNAS"
@@ -895,7 +938,8 @@
     "THE PASSAGES": {
       "pt": [
         "AS PASSAGENS",
-        "AS PASSAGENS DE MA'HABRE"
+        "AS PASSAGENS DE MA'HABRE",
+        "THE PASSAGES OF MA'HABRE"
       ],
       "obs": "item 93 \"As passagens de Ma'habre\" · mensagem do jogo: \"As passagens de Ma'habre\" · formas longas removidas (passam de 16 letras): AS PASSAGENS DE MA'HABRE"
     },
@@ -915,7 +959,8 @@
     },
     "PINECONE PIG": {
       "pt": [
-        "PORCO PINHA"
+        "PORCO PINHA",
+        "PORCO-PINHA"
       ],
       "revisar": true,
       "obs": "armadura 32 \"Porco pinha\" · mensagem do jogo: \"Instruções do porco pinha\" · formas longas removidas (passam de 16 letras): INSTRUÇÕES DO PORCO PINHA"
@@ -939,7 +984,8 @@
         "INFINITA",
         "INFINITO",
         "ALMA INFINITA",
-        "ALMA SEM FUNDO"
+        "ALMA SEM FUNDO",
+        "ENDLESS SOUL"
       ],
       "revisar": true,
       "obs": "item 126 \"Alma sem fundo\" · mensagem do jogo: \"Alma infinita\""
@@ -948,7 +994,8 @@
       "pt": [
         "DOMINAÇÃO",
         "ALMA DOMINADORA",
-        "ALMA DE DOMINAÇÃO"
+        "ALMA DE DOMINAÇÃO",
+        "DOMINATION SOUL"
       ],
       "obs": "item 127 \"Alma de dominação\" · mensagem do jogo: \"Alma dominadora\" · formas longas removidas (passam de 16 letras): ALMA DE DOMINAÇÃO"
     },
@@ -957,7 +1004,8 @@
         "ESCLARECIDA",
         "ESCLARECIDO",
         "ALMA ESCLARECIDA",
-        "ALMA ILUMINADA"
+        "ALMA ILUMINADA",
+        "ENLIGHTENED SOUL"
       ],
       "revisar": true,
       "obs": "item 128 \"Alma iluminada\" · mensagem do jogo: \"Alma esclarecida\""
@@ -966,14 +1014,16 @@
       "pt": [
         "ATORMENTADA",
         "ATORMENTADO",
-        "ALMA ATORMENTADA"
+        "ALMA ATORMENTADA",
+        "TORMENTED SOUL"
       ],
       "revisar": true,
       "obs": "item 129 \"Alma atormentada\" · mensagem do jogo: \"Alma atormentada\""
     },
     "CROW MAULER": {
       "pt": [
-        "ALMA DO CROW MAULER"
+        "ALMA DO CROW MAULER",
+        "CROW MAULER SOUL"
       ],
       "obs": "armadura 36 \"Alma do Crow Mauler\" · mensagem do jogo: \"Alma do Crow Mauler\" · a própria palavra já serve em português (formas longas removidas: ALMA DO CROW MAULER)"
     },
@@ -981,35 +1031,41 @@
       "pt": [
         "MÃE DA CAVERNA",
         "MÃE DAS CAVERNAS",
-        "ALMA DA MÃE DAS CAVERNAS"
+        "ALMA DA MÃE DAS CAVERNAS",
+        "CAVEMOTHER SOUL"
       ],
       "obs": "armadura 41 \"Alma da Mãe das Cavernas\" · mensagem do jogo: \"Alma da mãe da caverna\" · formas longas removidas (passam de 16 letras): ALMA DA MÃE DA CAVERNA, ALMA DA MÃE DAS CAVERNAS"
     },
     "WHITE ANGEL": {
       "pt": [
         "ANJO BRANCO",
-        "ALMA DO ANJO BRANCO"
+        "ALMA DO ANJO BRANCO",
+        "WHITE ANGEL SOUL"
       ],
       "obs": "armadura 39 \"Alma do Anjo branco\" · mensagem do jogo: \"Alma do anjo branco\" · formas longas removidas (passam de 16 letras): ALMA DO ANJO BRANCO"
     },
     "SHAKESPEARE": {
       "pt": [
         "ALMA DE SHAKESPEARE",
-        "SHAKESPEARE DE FERRO"
+        "SHAKESPEARE DE FERRO",
+        "ALMA DE SHAKESPEARE DE AÇO",
+        "IRON SHAKESPEARE SOUL"
       ],
       "obs": "armadura 37 \"Alma de Shakespeare de Ferro\" (28 letras, não cabe) · a própria palavra SHAKESPEARE também serve"
     },
     "BLACK WITCH": {
       "pt": [
         "BRUXA NEGRA",
-        "ALMA DA BRUXA NEGRA"
+        "ALMA DA BRUXA NEGRA",
+        "BLACK WITCH SOUL"
       ],
       "obs": "armadura 40 \"Alma da Bruxa negra\" · mensagem do jogo: \"Alma da bruxa negra\" · formas longas removidas (passam de 16 letras): ALMA DA BRUXA NEGRA"
     },
     "BUTTERFLY": {
       "pt": [
         "BORBOLETA",
-        "ALMA DA BORBOLETA"
+        "ALMA DA BORBOLETA",
+        "BUTTERFLY SOUL"
       ],
       "obs": "armadura 42 \"Alma da Borboleta\" · mensagem do jogo: \"Alma da borboleta\" · formas longas removidas (passam de 16 letras): ALMA DA BORBOLETA"
     },
@@ -1030,7 +1086,8 @@
     "SORCERERSSTONE": {
       "pt": [
         "PEDRA FILOSOFAL",
-        "PEDRA DO FEITICEIRO"
+        "PEDRA DO FEITICEIRO",
+        "SORCERER'S STONE"
       ],
       "obs": "armadura 27 \"Pedra do feiticeiro\" · mensagem do jogo: \"Pedra filosofal\" · formas longas removidas (passam de 16 letras): PEDRA DO FEITICEIRO"
     },
@@ -1042,7 +1099,8 @@
     "GAUNT ARMOR": {
       "pt": [
         "ARMADURA MAGRA",
-        "ARMADURA DE PLACA MAGRA"
+        "ARMADURA DE PLACA MAGRA",
+        "GAUNT PLATE ARMOR"
       ],
       "obs": "armadura 33 \"*Armadura de placa ossuda\" · mensagem do jogo: \"Armadura de placa magra\" · formas longas removidas (passam de 16 letras): ARMADURA DE PLACA MAGRA, *ARMADURA DE PLACA OSSUDA"
     },
@@ -1073,7 +1131,9 @@
       "pt": [
         "ALQUEMILLIA3",
         "ALQUEMILLIA 3",
-        "ALQUEMILLIA VOL. 3"
+        "ALQUEMILLIA VOL. 3",
+        "ALQUEMILLIA III",
+        "ALCHEMILLIA VOL. 3"
       ],
       "obs": "item 89 \"Alquemillia vol. 3\" · mensagem do jogo: \"Alquemillia vol. 3\" · formas longas removidas (passam de 16 letras): ALQUEMILLIA VOL. 3"
     },
@@ -1087,7 +1147,8 @@
     "OLD GUARDIAN": {
       "pt": [
         "VELHO GUARDIÃO",
-        "ALMA DO VELHO GUARDIÃO"
+        "ALMA DO VELHO GUARDIÃO",
+        "OLD GUARDIAN SOUL"
       ],
       "obs": "armadura 43 \"Alma do Velho Guardião\" · mensagem do jogo: \"Alma do velho guardião\" · formas longas removidas (passam de 16 letras): ALMA DO VELHO GUARDIÃO"
     },
@@ -1101,7 +1162,8 @@
     "KING PASSAGE KEY": {
       "pt": [
         "CHAVE DO REI",
-        "CHAVE DE PASSAGEM DO REI"
+        "CHAVE DE PASSAGEM DO REI",
+        "KING'S PASSAGE KEY"
       ],
       "obs": "item 180 \"chave de passagem do rei\" · mensagem do jogo: \"Chave da passagem do rei\" · formas longas removidas (passam de 16 letras): CHAVE DA PASSAGEM DO REI, CHAVE DE PASSAGEM DO REI"
     },
@@ -1139,7 +1201,8 @@
       "pt": [
         "DEVORA-ALMAS",
         "DEVORA ALMAS",
-        "COLAR DEVORADOR DE ALMAS"
+        "COLAR DEVORADOR DE ALMAS",
+        "SOUL DEVOUR NECKLACE"
       ],
       "obs": "armadura 47 \"Colar devorador de almas\" · mensagem do jogo: \"Colar devorador de almas\" · formas longas removidas (passam de 16 letras): COLAR DEVORADOR DE ALMAS"
     },
@@ -1169,7 +1232,8 @@
       "pt": [
         "ESTRELA DA MANHÃ",
         "MANGUAL",
-        "CHICOTE DE ROLDÃO"
+        "CHICOTE DE ROLDÃO",
+        "ESTRELA-D'ALVA"
       ],
       "obs": "arma 38 \"Chicote de roldão\" · mensagem do jogo: \"Chicote de roldão\" · formas longas removidas (passam de 16 letras): CHICOTE DE ROLDÃO"
     },
@@ -1196,7 +1260,8 @@
       "pt": [
         "ROBES DE SEDA",
         "ROBE DE SEDA",
-        "TÚNICAS ORIENTAIS DE SEDA"
+        "TÚNICAS ORIENTAIS DE SEDA",
+        "EASTERN SILK ROBES"
       ],
       "obs": "armadura 56 \"Túnicas orientais de seda\" · mensagem do jogo: \"Túnicas orientais de seda\" · formas longas removidas (passam de 16 letras): TÚNICAS ORIENTAIS DE SEDA"
     },
@@ -1208,7 +1273,8 @@
     "YGGAEGETSU CHARM": {
       "pt": [
         "AMULETO",
-        "AMULETO DO YGGAEGETSU"
+        "AMULETO DO YGGAEGETSU",
+        "CHARM OF THE YGGAEGETSU"
       ],
       "obs": "armadura 58 \"Amuleto do Yggagetsu\" · mensagem do jogo: \"Amulero do Yggaegetsu\" · formas longas removidas (passam de 16 letras): AMULERO DO YGGAEGETSU, AMULETO DO YGGAGETSU"
     }
@@ -1217,7 +1283,8 @@
     "PHASE": {
       "pt": [
         "PASSO ESPECTRAL",
-        "PASSO"
+        "PASSO",
+        "PHASE STEP"
       ],
       "revisar": true,
       "obs": "habilidade 294 \"Passo espectral\" · mensagem do jogo: \"Passo espectral\""
@@ -1273,7 +1340,8 @@
     "MASTERY": {
       "pt": [
         "DOMÍNIO",
-        "DOMÍNIO SOBRE INSETOS"
+        "DOMÍNIO SOBRE INSETOS",
+        "MASTERY OVER INSECTS"
       ],
       "obs": "habilidade 56 \"Domínio sobre insetos\" · mensagem do jogo: \"Domínio sobre insetos\" · formas longas removidas (passam de 16 letras): DOMÍNIO SOBRE INSETOS"
     },
@@ -1328,14 +1396,16 @@
     "GREATER MAGIC": {
       "pt": [
         "MAGIA SUPERIOR",
-        "MAGIA DE SANGUE SUPERIOR"
+        "MAGIA DE SANGUE SUPERIOR",
+        "GREATER BLOOD MAGIC"
       ],
       "obs": "habilidade 74 \"Magia de sangue superior\" · mensagem do jogo: \"Magia de sangue superior\" · formas longas removidas (passam de 16 letras): MAGIA DE SANGUE SUPERIOR"
     },
     "BLOODSACRIFICE": {
       "pt": [
         "SACRIFÍCIO",
-        "SACRIFÍCIO DE SANGUE"
+        "SACRIFÍCIO DE SANGUE",
+        "BLOOD SACRIFICE"
       ],
       "obs": "habilidade 75 \"Sacrifício de sangue\" · mensagem do jogo: \"Sacrifício de sangue\" · formas longas removidas (passam de 16 letras): SACRIFÍCIO DE SANGUE"
     },
@@ -1371,7 +1441,8 @@
     "ENGARDE": {
       "pt": [
         "EM GUARDA",
-        "EMGUARDA"
+        "EMGUARDA",
+        "EN GARDE"
       ],
       "revisar": true,
       "obs": "habilidade 146 \"Em guarda\" · mensagem do jogo: \"Facada nas costas\" · formas longas removidas (passam de 16 letras): FACADA NAS COSTAS"
@@ -1455,7 +1526,8 @@
     "CHAINS": {
       "pt": [
         "CORRENTES",
-        "CORRENTES DO TORMENTO"
+        "CORRENTES DO TORMENTO",
+        "CHAINS OF TORMENT"
       ],
       "obs": "habilidade 240 \"Correntes do tormento\" · mensagem do jogo: \"Correntes do tormento\" · formas longas removidas (passam de 16 letras): CORRENTES DO TORMENTO"
     },
@@ -1467,7 +1539,8 @@
     "PYROMANCYTRICK": {
       "pt": [
         "TRUQUEPIROMANCIA",
-        "TRUQUE DE PIROMANCIA"
+        "TRUQUE DE PIROMANCIA",
+        "PYROMANCY TRICK"
       ],
       "obs": "habilidade 199 \"Truque de piromancia\" · mensagem do jogo: \"Truque de piromancia\" · formas longas removidas (passam de 16 letras): TRUQUE DE PIROMANCIA"
     },
@@ -1496,7 +1569,8 @@
     "TRANSMUTATION": {
       "pt": [
         "TRANSMUTAÇÃO",
-        "TRANSMUTAÇÃO SIMPLES"
+        "TRANSMUTAÇÃO SIMPLES",
+        "SIMPLE TRANSMUTATION"
       ],
       "obs": "habilidade 189 \"Transmutação simples\" · mensagem do jogo: \"Transmutação simples\" · formas longas removidas (passam de 16 letras): TRANSMUTAÇÃO SIMPLES"
     },
@@ -1553,7 +1627,9 @@
     },
     "Iron Shakespeare": {
       "pt": [
-        "SHAKESPEARE DE FERRO"
+        "SHAKESPEARE DE FERRO",
+        "SHAKESPEARE DE AÇO",
+        "SHAKESPEARE"
       ],
       "obs": "sem correspondência automática; resposta começa com: \"Quando as coisas começaram a ficar caóticas nas "
     },
@@ -1777,7 +1853,11 @@
       "obs": "sem correspondência automática; resposta começa com: \"Os guardas de elite que servem o reino de Rondon, ou "
     },
     "Jaggedjaw": {
-      "pt": [],
+      "pt": [
+        "DENTES-DE-SERRA",
+        "DENTES DE SERRA",
+        "MANDÍBULA"
+      ],
       "revisar": true,
       "obs": "sem correspondência automática; resposta começa com: \"Françóis, o dominador, treinou cães de caça para assediar "
     },

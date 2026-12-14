@@ -1,12 +1,6 @@
-// Confere o dicionario.json e as dicas do jogo, sem gravar nada.
-// Uso: node verificar.js [--tudo] [--export[=arquivo]]
-//   --tudo     lista também as chaves ainda sem português
-//   --export   confere os textos como vão ficar depois das correções da página de revisão:
-//              usa o revisao-progresso_*.json mais recente da pasta Downloads (ou o arquivo indicado)
 const C = require('./comum');
 const { fs } = C;
 const tudo = process.argv.includes('--tudo');
-// correções exportadas pela página de revisão (ainda não aplicadas no jogo)
 const corr = new Map();
 {
   const a = process.argv.find(x => x === '--export' || x.startsWith('--export='));
@@ -78,6 +72,17 @@ for (const f of fs.readdirSync(C.JOGO).filter(f => f.endsWith('.json'))) {
       textos.push({ onde: f + onde + ':' + (i + 1), ls });
       const p = ls.map(tira).filter(Boolean);
       if (p.length === 3 && C.converter(T, 'verso1', p[0])) dicas.push({ onde: f + onde + ':' + (i + 1), linhas: p });
+      else if (p.length === 1) {
+        const w = p[0].split(/\s+/);
+        for (let a = 1; a < w.length - 1; a++) {
+          if (!C.converter(T, 'verso1', w.slice(0, a).join(' '))) continue;
+          let achou = false;
+          for (let b = a + 1; b < w.length; b++) if (C.converter(T, 'verso2', w.slice(a, b).join(' '))) {
+            dicas.push({ onde: f + onde + ':' + (i + 1), linhas: [w.slice(0, a).join(' '), w.slice(a, b).join(' '), w.slice(b).join(' ')] }); achou = true; break;
+          }
+          if (achou) break;
+        }
+      }
     }
   };
   walk(JSON.parse(txt), '');
@@ -97,7 +102,6 @@ const lordPt = [];
 for (const f of fs.readdirSync(C.JOGO).filter(f => f.endsWith('.json'))) { const n = (fs.readFileSync(C.path.join(C.JOGO, f), 'utf8').match(/O LORD/g) || []).length; if (n) lordPt.push(f + ' (' + n + ')'); }
 if (lordPt.length) console.log(`  "O LORD" ainda aparece em ${lordPt.length} arquivo(s)${tudo ? ': ' + lordPt.join(', ') : ''}: são as dicas acima, as falas do sacerdote ("On the empty scrolls I wrote... O LORD") e as comparações do evento 84, que ficam em inglês mesmo.`);
 
-// 2b) Palavras-chave em inglês que sobraram nos textos (em MAIÚSCULAS, como o jogo escreve as palavras do pergaminho)
 {
   const chaves = new Map();
   for (const g of ['verso2', 'dar', 'ensinar']) for (const [k, e] of Object.entries(dic[g] || {})) if ((e.pt || []).length && k === k.toUpperCase() && k.length >= 3) chaves.set(k, e.pt[0]);
@@ -108,7 +112,6 @@ if (lordPt.length) console.log(`  "O LORD" ainda aparece em ${lordPt.length} arq
   for (const [k, l] of achados) { console.log(`  ${k} → ${chaves.get(k)}  (${l.length}x)`); for (const x of l.slice(0, tudo ? 99 : 2)) console.log('     ' + x); if (!tudo && l.length > 2) console.log('     … (--tudo lista todos)'); }
 }
 
-// 3) Roda o código que vai para o jogo, com atores de mentira, e confere alguns casos
 console.log('\n3) Teste do código do jogo');
 const roda = (ev, nomes) => {
   const atores = {}; for (const [i, n] of Object.entries(nomes)) atores[i] = { _n: n, name() { return this._n; }, setName(x) { this._n = x; } };

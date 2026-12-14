@@ -48,7 +48,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
 | **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
-| **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 25 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
+| **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
 ---
 
@@ -63,14 +63,16 @@ A tradução original (do Emílio, ver [Créditos](#créditos)) foi revisada int
 - **Trechos que ainda estavam em inglês**: nomes de itens, lugares, mensagens de batalha, estados e inimigos.
 - **Balões e quebras de linha**: balões que estouravam para uma segunda caixa foram refeitos, mantendo a divisão do texto original. As quebras de linha de cerca de **21 mil** balões foram reorganizadas para a largura do widescreen, que cabe bem mais texto por linha (menos linhas por balão, sem palavra sozinha na última linha).
 - **Caixas pretas**: as mensagens rápidas de fundo preto (cerca de 7.500, com uns mil textos diferentes) não apareciam na primeira revisão e foram revisadas também.
-- **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)). Um glossário com cerca de 70 termos é conferido automaticamente em todos os textos.
+- **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)). Um glossário com cerca de 80 termos é conferido automaticamente em todos os textos.
+- **Revisão geral por sugestões**: o jogo inteiro foi relido em blocos, gerando cerca de 2.700 sugestões de melhoria (erros, trechos com sentido trocado, frases traduzidas ao pé da letra e termos inconsistentes). Cada sugestão foi conferida na ferramenta de revisão antes de entrar no jogo.
+- **"Deixar para lá"**: nas escolhas que só fecham um menu, a opção é "Deixar para lá", sem aspas. Quando o personagem responde a alguém, vira fala, entre aspas ("Deixa pra lá...", "Esquece.").
 - **Estados** (32 correções): nomes e mensagens de estado revisados para caber na linha de batalha, focando em escrever os atributos de forma neutra.
 
 ### Números
 
 - Cerca de **96 mil** textos no jogo, uns **11 mil** únicos (o jogo repete muito texto: portas, pedras da alma, Sim/Não...).
-- Comparando a tradução original com a atual: **31.720** textos alterados no jogo, que correspondem a **3.779** textos diferentes (o mesmo texto aparece em vários lugares).
-- A revisão foi feita em várias rodadas; as maiores alteraram **21.011** (quebras de linha para o widescreen), **10.307**, **4.187** e **2.583** trechos (um mesmo trecho pode ter sido mexido em mais de uma rodada).
+- Comparando a tradução original com a atual: **39.900** textos alterados no jogo, que correspondem a **5.389** textos diferentes (o mesmo texto aparece em vários lugares). Desses, cerca de 7.800 mudaram só a quebra de linha.
+- A revisão foi feita em várias rodadas; as maiores alteraram **21.011** (quebras de linha para o widescreen), **11.894** (revisão geral por sugestões), **10.307**, **4.187** e **2.583** trechos (um mesmo trecho pode ter sido mexido em mais de uma rodada).
 - Checagem com o **LanguageTool** (corretor gramatical) em 9.118 textos. Na última passada sobraram 26 apontamentos de gramática, dos quais só 2 eram erros de verdade, e foram corrigidos.
 
 ---
@@ -89,9 +91,19 @@ O jogo usa os mesmos termos em muitos lugares (diálogos, itens, habilidades, di
 | Outlander | **Forasteiro** |
 | Prison guard | **Carcereiro** |
 | Cockroach king | **Rei barata** |
+| Jaggedjaw | **Dentes-de-serra** |
+| Iron Shakespeare | **Shakespeare de Aço** |
+| Morning star | **Estrela-d'alva** |
+| Pinecone pig | **Porco-pinha** |
+| Cavewolf / Cavewolf fur | **Lobo das cavernas** / **Pele de lobo das cavernas** |
+| Francóis / Bethel | **Francóis** / **Bethel** (uma grafia só) |
+| Ancient city | **Antiga cidade** |
+| Vines | **Vinhas** |
+| Christ | **Cristo** (sempre com maiúscula) |
 | Dark Priest | **Sacerdote** ("Sacerdote Sombrio" onde possível, mas o nome do personagem por padrão teve que ficar "Sacerdote", já que não caberia esse nome todo. Isso só afeta o nome padrão do personagem, que é alterável na tela de escolha de nome.) |
 
 - **Equipamentos e habilidades** seguem o mesmo nome no menu, na descrição, no diálogo que ensina a habilidade e nas dicas do pergaminho.
+- **Livros numerados** usam números romanos: *A Irmandade I*, *Alquemillia II*, *Diário do capitão III*.
 - **Nomes de personagem** respeitam o limite de 10 letras da tela de nome do jogo.
 - A lista completa de termos padronizados está em [`ferramentas/revisao de texto/glossario.txt`](ferramentas/revisao%20de%20texto/glossario.txt).
 
@@ -105,17 +117,17 @@ O patch acrescenta um conversor nos eventos 84 (Pergaminho vazio) e 188 (Pergunt
 
 - O jogador pode digitar **em português** ou **em inglês**. As duas formas funcionam.
 - Maiúsculas e acentos não importam, e hífen ou espaço também não ("COBRA-SALMÃO" ou "COBRA SALMÃO").
-- Um dicionário com **161** palavras de "dar", **41** de "ensinar" e **153** perguntas, com as formas que o jogador pode digitar.
+- Um dicionário com **161** palavras de "dar", **41** de "ensinar" e **153** perguntas, com cerca de **530** formas em português que o jogador pode digitar.
 - Os nomes aceitos seguem os nomes dos itens, habilidades e inimigos como aparecem no jogo traduzido, para o jogador não cair no erro de digitar o nome que viu e não funcionar.
-- O limite de letras de cada verso e das perguntas subiu de **16 para 25**, porque os nomes em português são mais longos ("HABITANTE DAS CAVERNAS", "TÚNICAS ORIENTAIS DE SEDA").
-- Como no jogo original, alguns nomes de item não cabem no limite e só são aceitos numa forma mais curta. No original, isso era escondido do jogador e a comunidade montou a lista completa. Segui o mesmo padrão: os poucos nomes com mais de 25 letras (como "Livro das Memórias Esquecidas") aceitam formas curtas ("LIVRO DE MEMÓRIAS"), e vários itens ganharam formas alternativas para aumentar a chance de acertar.
+- O limite de letras de cada verso e das perguntas subiu de **16 para 26**, porque os nomes em português são mais longos ("HABITANTE DAS CAVERNAS", "ALMA DE SHAKESPEARE DE AÇO").
+- Cada item, habilidade e inimigo é aceito pelo **nome traduzido completo**, exatamente como aparece no jogo, e também pelo **nome original em inglês**. Os itens com nome longo foram renomeados para caber nas 26 letras (por exemplo, *Livro do Esquecimento* e *Alma de Shakespeare de Aço*). Muitos itens aceitam também formas mais curtas ou nomes antigos da tradução, para aumentar a chance de acertar.
 - As 13 dicas que podem ser encontradas no jogo foram revisadas e escritas corretamente para seguir com a tradução.
 
 ### Tela de digitar
 
 A tela em que se escreve no Pergaminho (e nas perguntas) também foi melhorada, pelo plugin `PTBR_CaixaDeNome.js`:
 
-- **Caixa mais larga**, para caberem as 25 letras sem encostar no retrato.
+- **Caixa mais larga**, para caberem as 26 letras sem encostar no retrato.
 - **Digitação pelo teclado corrigida**: no jogo original, apertar Espaço ou Z digitava a letra e também a letra marcada na grade, e o X não podia ser digitado (ele digitava e apagava em seguida). Agora cada tecla só digita o seu caractere.
 - **Ao digitar pelo teclado**, a letra marcada na grade é desmarcada; as setas voltam a marcá-la. Com nada marcado, **Enter confirma**, como o botão OK.
 - **Botão de espaço visível** na grade (antes era uma casa vazia) e o botão "Page" virou "Pág.".
