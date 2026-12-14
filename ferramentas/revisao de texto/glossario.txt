@@ -116,3 +116,4 @@ old knight = velho cavaleiro
 harvestman = coletor
 valteil the enlightened = valteil, o esclarecido
 dash = corrida
+alchemillia = alquemila

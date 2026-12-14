@@ -2755,10 +2755,10 @@
   },
   {
    "pt": [
-    "\"Os intermediários da Alquimia - Alquemillia vol.3\""
+    "\"Os intermediários da Alquimia - Alquemila vol.3\""
    ],
    "sug": [
-    "\"Alquimia intermediária - Alquemillia vol.3\""
+    "\"Alquimia intermediária - Alquemila vol.3\""
    ],
    "tipo": "Fluidez",
    "motivo": "\"Os intermediários da Alquimia\" soa como pessoas; o vol.2 é \"Os fundamentos da Alquimia\".",
@@ -4367,13 +4367,13 @@
   },
   {
    "pt": [
-    "Alll-Mer te abençoa com um \\c[2]Alquemillia vol. 2\\c[0]!"
+    "Alll-Mer te abençoa com um \\c[2]Alquemila vol. 2\\c[0]!"
    ],
    "sug": [
-    "Alll-Mer te abençoa com o \\c[2]Alquemillia vol. 2\\c[0]!"
+    "Alll-Mer te abençoa com o \\c[2]Alquemila vol. 2\\c[0]!"
    ],
    "tipo": "Erro",
-   "motivo": "Artigo: o livro é \"o Alquemillia\".",
+   "motivo": "Artigo: o livro é \"o Alquemila\".",
    "k": "msg",
    "_f": false
   },
@@ -4859,10 +4859,10 @@
   },
   {
    "pt": [
-    "\"Os basicos da alquimia - Alquemillia vol. 1\""
+    "\"Os basicos da alquimia - Alquemila vol. 1\""
    ],
    "sug": [
-    "\"Os fundamentos da Alquimia - Alquemillia vol. 1\""
+    "\"Os fundamentos da Alquimia - Alquemila vol. 1\""
    ],
    "tipo": "Erro",
    "motivo": "\"basicos\" sem acento; o vol.2 usa \"Os fundamentos da Alquimia\".",
@@ -4874,10 +4874,10 @@
     "\"Os fundamentos da Alquimia - Alchemillia vol.2\""
    ],
    "sug": [
-    "\"Os fundamentos da Alquimia - Alquemillia vol.2\""
+    "\"Os fundamentos da Alquimia - Alquemila vol.2\""
    ],
    "tipo": "Consistência",
-   "motivo": "O nome do livro no jogo é \"Alquemillia\" (como nos vol. 1 e 3).",
+   "motivo": "O nome do livro no jogo é \"Alquemila\" (como nos vol. 1 e 3).",
    "k": "msg",
    "_f": false
   },

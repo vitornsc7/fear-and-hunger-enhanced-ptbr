@@ -106,7 +106,7 @@ O jogo usa os mesmos termos em muitos lugares (diálogos, itens, habilidades, di
 | Dark Priest | **Sacerdote** ("Sacerdote Sombrio" onde possível, mas o nome do personagem por padrão teve que ficar "Sacerdote", já que não caberia esse nome todo. Isso só afeta o nome padrão do personagem, que é alterável na tela de escolha de nome.) |
 
 - **Equipamentos e habilidades** seguem o mesmo nome no menu, na descrição, no diálogo que ensina a habilidade e nas dicas do pergaminho.
-- **Livros numerados** usam números romanos: *A Irmandade I*, *Alquemillia II*, *Diário do capitão III*.
+- **Livros numerados** usam números romanos: *A Irmandade I*, *Alquemila II*, *Diário do capitão III*.
 - **Nomes de personagem** respeitam o limite de 10 letras da tela de nome do jogo.
 - A lista completa de termos padronizados está em [`ferramentas/revisao de texto/glossario.txt`](ferramentas/revisao%20de%20texto/glossario.txt).
 
