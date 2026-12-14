@@ -49,7 +49,6 @@
         if (tab) for (var i = 0; i < tab.length; i++) if (tab[i] === 'Page') tab[i] = 'Pág.';
     });
 
-    // Símbolo do espaço na grade
     var _refresh = Window_NameInput.prototype.refresh;
     Window_NameInput.prototype.refresh = function () {
         _refresh.call(this);

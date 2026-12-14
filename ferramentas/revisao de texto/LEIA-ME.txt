@@ -120,3 +120,13 @@ Aba Regras > "Reorganizar quebras de linha (widescreen)": refaz as quebras de to
 para a largura nova (máx. de letras por linha configurável). Vira correção pendente; revise pelo
 alerta "Quebra reorganizada" ou desfaça pelo botão "Desfazer reorganização".
 "Mostrar prévia do jogo nos balões" (painel da esquerda): desenha cada mensagem como no jogo.
+
+GLOSSÁRIO DE TERMOS (TRADUÇÃO PADRÃO)
+-------------------------------------
+O arquivo glossario.txt (nesta pasta) tem a tradução padrão de cada termo usado nos textos
+(ex.: new gods = novos deuses). Se o termo aparece no balão em inglês e o balão em português não
+usa a tradução padrão, o texto recebe o alerta "Termo fora do padrão (glossário)".
+Singular e plural são conferidos separadamente, e variantes de gênero vão depois de ";":
+    new god / new gods = novo deus / novos deuses ; nova deusa / novas deusas
+O formato completo está no começo do glossario.txt. Depois de editar, rode o gerar-revisao.bat.
+As caixas pretas (Gab) e as ajudas de escolha também entram nesta checagem.

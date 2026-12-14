@@ -53,7 +53,7 @@ async function checar(texto) {
   const itens = new Map(); // chave normalizada -> visível
   for (const e of ents) {
     let partes = [];
-    if (e.k === 'msg' || e.k === 'scroll') partes = [e.pt];
+    if (e.k === 'msg' || e.k === 'scroll' || e.k === 'gab' || e.k === 'help') partes = [e.pt];
     else if (e.k === 'choice') partes = e.pt.map(l => [l]);
     else if (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) partes = [e.pt];
     for (const p of partes) { const n = normMap(p).s; if (!n.trim() || itens.has(n)) continue; const { v } = visMap(n); if (/[a-zà-ÿ]{2}/i.test(v)) itens.set(n, v); }

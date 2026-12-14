@@ -1,12 +1,3 @@
-// Aplica as correções exportadas pela página de revisão (revisao-progresso_*.json) nos arquivos do jogo.
-// Uso: node aplicar.js <arquivo exportado.json> [--so-jogo | --so-pacote] [--sim] [--simular]
-//   --so-jogo     grava só no jogo instalado (www/data)
-//   --so-pacote   grava só no pacote (Tradução PTBR + Widescreen (mesclado)/www/data)
-//   --sim         não pergunta antes de gravar
-//   --simular     só mostra o que mudaria, não grava nada
-//   --pasta=<dir> grava numa pasta data específica (em vez do jogo e do pacote)
-// Só os textos corrigidos são trocados; o resto do arquivo fica byte a byte igual. Antes de gravar,
-// cada arquivo alterado é copiado para a pasta backups/.
 const fs = require('fs'), path = require('path'), readline = require('readline');
 
 const HERE = __dirname;
@@ -18,23 +9,22 @@ if (!file) { console.log('Uso: node aplicar.js <revisao-progresso.json> [--so-jo
 const TARGETS = [];
 const custom = args.find(a => a.startsWith('--pasta='));
 if (custom) TARGETS.push(['pasta', path.resolve(custom.slice(8))]); else {
-if (!flag('--so-pacote')) TARGETS.push(['jogo', path.resolve(HERE, '../../../../www/data')]);
-if (!flag('--so-jogo')) TARGETS.push(['pacote', path.resolve(HERE, '../../www/data')]);
+  if (!flag('--so-pacote')) TARGETS.push(['jogo', path.resolve(HERE, '../../../../www/data')]);
+  if (!flag('--so-jogo')) TARGETS.push(['pacote', path.resolve(HERE, '../../www/data')]);
 }
 
 const exp = JSON.parse(fs.readFileSync(file, 'utf8'));
 const corr = exp.correcoes || [];
 if (!corr.length) { console.log('O arquivo não tem nenhuma correção (status "Corrigir" com texto alterado).'); process.exit(0); }
 
-// ---------- localiza a posição exata (início/fim) de valores no texto JSON ----------
 function spans(raw, wanted) {
   let i = 0; const out = new Map(); const pth = [];
   const ws = () => { while (i < raw.length && (raw[i] === ' ' || raw[i] === '\n' || raw[i] === '\r' || raw[i] === '\t')) i++; };
   const str = () => { const st = i; i++; while (raw[i] !== '"') { if (raw[i] === '\\') i++; i++; } i++; return JSON.parse(raw.slice(st, i)); };
   function val() {
     ws(); const st = i, c = raw[i];
-    if (c === '{') { i++; ws(); if (raw[i] === '}') i++; else for (;;) { ws(); const k = str(); ws(); i++; pth.push(k); val(); pth.pop(); ws(); if (raw[i] === ',') { i++; continue; } i++; break; } }
-    else if (c === '[') { i++; ws(); if (raw[i] === ']') i++; else { let n = 0; for (;;) { pth.push(n++); val(); pth.pop(); ws(); if (raw[i] === ',') { i++; continue; } i++; break; } } }
+    if (c === '{') { i++; ws(); if (raw[i] === '}') i++; else for (; ;) { ws(); const k = str(); ws(); i++; pth.push(k); val(); pth.pop(); ws(); if (raw[i] === ',') { i++; continue; } i++; break; } }
+    else if (c === '[') { i++; ws(); if (raw[i] === ']') i++; else { let n = 0; for (; ;) { pth.push(n++); val(); pth.pop(); ws(); if (raw[i] === ',') { i++; continue; } i++; break; } } }
     else if (c === '"') str();
     else while (i < raw.length && !',]} \t\n\r'.includes(raw[i])) i++;
     const key = pth.join('\u0001'); if (wanted.has(key)) out.set(key, [st, i]);
@@ -79,11 +69,22 @@ function planFile(raw, list) {
       const lst = get(obj, c.lp), cmd = lst && lst[c.i];
       if (!cmd || cmd.code !== 102 || !same(cmd.parameters[0], orig)) { log.push(['pulado', c, 'o texto atual não é mais o original']); continue; }
       if (novo.length !== orig.length) { log.push(['pulado', c, 'número de opções diferente']); continue; }
-      novo.forEach((t, j) => { if (t === orig[j]) return; const key = K([...c.lp, c.i, 'parameters', 0, j]); wanted.add(key); ops.push({ c, t: 'set', key, text: t });
-        // mantém o rótulo "Quando ..." (402) igual à opção, como o editor faria
-        for (let x = c.i + 1; x < lst.length; x++) { const y = lst[x]; if (y.code === 404 && y.indent === cmd.indent) break;
-          if (y.code === 402 && y.indent === cmd.indent && y.parameters[0] === j && y.parameters[1] === orig[j]) { const k2 = K([...c.lp, x, 'parameters', 1]); wanted.add(k2); ops.push({ c, t: 'set', key: k2, text: t, aux: true }); } }
+      novo.forEach((t, j) => {
+        if (t === orig[j]) return; const key = K([...c.lp, c.i, 'parameters', 0, j]); wanted.add(key); ops.push({ c, t: 'set', key, text: t });
+
+        for (let x = c.i + 1; x < lst.length; x++) {
+          const y = lst[x]; if (y.code === 404 && y.indent === cmd.indent) break;
+          if (y.code === 402 && y.indent === cmd.indent && y.parameters[0] === j && y.parameters[1] === orig[j]) { const k2 = K([...c.lp, x, 'parameters', 1]); wanted.add(k2); ops.push({ c, t: 'set', key: k2, text: t, aux: true }); }
+        }
       });
+    } else if (c.k === 'gab' || c.k === 'help') {
+      const cmd = get(obj, [...c.lp, c.i]);
+      const m = cmd && String(cmd.parameters[0]).match(c.k === 'gab' ? /^(GabText\s+)([\s\S]*)$/ : /^(Choice(?:Help|Message)\s+)([\s\S]*)$/);
+      if (!m || cmd.code !== (c.k === 'gab' ? 356 : 108) || m[2] !== orig.join('\n')) { log.push(['pulado', c, 'o texto atual não é mais o original']); continue; }
+      const t = novo.map(l => String(l).trim()).filter(Boolean).join(' ');
+      if (!t) { log.push(['pulado', c, 'correção vazia']); continue; }
+      c._pre = m[1]; c._txt = t;
+      const key = K([...c.lp, c.i, 'parameters', 0]); wanted.add(key); ops.push({ c, t: 'set', key, text: m[1] + t });
     } else if (['actorname', 'nickname', 'profile'].includes(c.k)) {
       const cmd = get(obj, [...c.lp, c.i]);
       if (!cmd || String(cmd.parameters[1]) !== orig.join('\n')) { log.push(['pulado', c, 'o texto atual não é mais o original']); continue; }
@@ -111,18 +112,19 @@ function planFile(raw, list) {
     const lst = get(exp, c.lp);
     if (c.del) lst.splice(c.i - 1, c.n + 1);
     else if (c.k === 'msg' || c.k === 'scroll') { const code = c.k === 'msg' ? 401 : 405, ind = lst[c.i + c.n - 1].indent; lst.splice(c.i, c.n, ...c.novo.map((l, k) => k < c.n ? Object.assign({}, lst[c.i + k], { parameters: [l] }) : { code, indent: ind, parameters: [l] })); }
-    else if (c.k === 'choice') { const cmd = lst[c.i]; const orig = cmd.parameters[0].slice(); cmd.parameters[0] = c.novo.slice();
-      for (let x = c.i + 1; x < lst.length; x++) { const y = lst[x]; if (y.code === 404 && y.indent === cmd.indent) break; if (y.code === 402 && y.indent === cmd.indent && orig[y.parameters[0]] === y.parameters[1] && c.novo[y.parameters[0]] !== orig[y.parameters[0]]) y.parameters[1] = c.novo[y.parameters[0]]; } }
+    else if (c.k === 'choice') {
+      const cmd = lst[c.i]; const orig = cmd.parameters[0].slice(); cmd.parameters[0] = c.novo.slice();
+      for (let x = c.i + 1; x < lst.length; x++) { const y = lst[x]; if (y.code === 404 && y.indent === cmd.indent) break; if (y.code === 402 && y.indent === cmd.indent && orig[y.parameters[0]] === y.parameters[1] && c.novo[y.parameters[0]] !== orig[y.parameters[0]]) y.parameters[1] = c.novo[y.parameters[0]]; }
+    }
+    else if (c.k === 'gab' || c.k === 'help') lst[c.i].parameters[0] = c._pre + c._txt;
     else lst[c.i].parameters[1] = c.novo.join('\n');
   }
   if (JSON.stringify(exp) !== JSON.stringify(check)) throw new Error('verificação falhou: o resultado não bate com o esperado');
   return { out, log };
 }
 
-// ---------- execução ----------
 const dupSkip = []; { const seen = new Map(); for (const c of corr) { const o = seen.get(c.id); if (!o) seen.set(c.id, c); else { const keep = c.del ? c : o, drop = c.del ? o : c; seen.set(c.id, keep); dupSkip.push(drop); } } corr.splice(0, corr.length, ...seen.values()); }
 for (const d of dupSkip) console.log('Aviso: ' + d.id + ' aparece duas vezes (excluir e editar); fica a exclusão.');
-// correção que deixou um balão sem texto: vira exclusão (senão o jogo mostra uma caixa vazia)
 for (const c of corr) if (!c.del && c.k === 'msg' && Array.isArray(c.novo) && !c.novo.some(l => String(l).trim())) { c.del = true; console.log('Aviso: ' + c.id + ' ficou vazio; o balão será excluído.'); }
 const byFile = new Map(); for (const c of corr) { if (c.del) c.novo = []; if (!byFile.has(c.f)) byFile.set(c.f, []); byFile.get(c.f).push(c); }
 const plans = [];

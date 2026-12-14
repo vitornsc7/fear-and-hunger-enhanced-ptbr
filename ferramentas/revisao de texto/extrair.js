@@ -33,6 +33,12 @@ function blocks(list) {
       i = j - 1;
     } else if (c.code === 102) {
       out.push({ kind: 'choice', i, n: 1, lines: (c.parameters[0] || []).map(String), indent: c.indent, seg });
+    } else if (c.code === 356 && /^GabText\s/.test(String(c.parameters[0]))) {
+      const m = String(c.parameters[0]).match(/^(GabText\s+)([\s\S]*)$/);
+      out.push({ kind: 'gab', i, n: 1, lines: [m[2]], pre: m[1], seg });
+    } else if (c.code === 108 && /^Choice(Help|Message)\s/.test(String(c.parameters[0]))) {
+      const m = String(c.parameters[0]).match(/^(Choice(?:Help|Message)\s+)([\s\S]*)$/);
+      out.push({ kind: 'help', i, n: 1, lines: [m[2]], pre: m[1], seg });
     } else if (c.code === 320 || c.code === 324 || c.code === 325) {
       out.push({ kind: { 320: 'actorname', 324: 'nickname', 325: 'profile' }[c.code], i, n: 1, lines: String(c.parameters[1] ?? '').split('\n'), actor: c.parameters[0], seg });
     }
@@ -194,7 +200,8 @@ const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); 
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
 const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
 let gram = null; try { gram = JSON.parse(fs.readFileSync(path.join(HERE, 'gramatica.json'), 'utf8')).textos; } catch (e) { }
-const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram };
+let glossario = ''; try { glossario = fs.readFileSync(path.join(HERE, 'glossario.txt'), 'utf8'); } catch (e) {}
+const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram, glossario };
 const tpl = fs.readFileSync(path.join(HERE, 'modelo.html'), 'utf8');
 
 let skin = '';

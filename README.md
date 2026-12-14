@@ -40,10 +40,10 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | Parte | O que é |
 |---|---|
 | **Tradução PT-BR** | Todos os diálogos, escolhas, itens, habilidades, armas, armaduras, estados, inimigos, menus e termos do sistema. |
-| **Revisão completa** | Cerca de 88 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
+| **Revisão completa** | Cerca de 96 mil textos revisados por mim (incluindo as caixas pretas de mensagens rápidas), com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
 | **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português. |
-| **Tela de dificuldade** | Nomes e descrições das dificuldades traduzidos. |
+| **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. |
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
 | **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
@@ -60,15 +60,16 @@ A tradução original (do Emílio, ver [Créditos](#créditos)) foi revisada int
 - **Concordância e gramática**: erros de concordância nominal e verbal, regência, crase, acentuação e erros comuns.
 - **Escolhas no infinitivo**: toda opção de escolha que não é fala passou a usar o infinitivo impessoal ("Usar", "Falar", "Abraçar", "Deixá-lo"), como o jogo faz em inglês com o imperativo.
 - **Trechos que ainda estavam em inglês**: nomes de itens, lugares, mensagens de batalha, estados e inimigos.
-- **Balões e quebras de linha**: balões que estouravam para uma segunda caixa foram refeitos, mantendo a divisão do texto original.
-- **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)).
+- **Balões e quebras de linha**: balões que estouravam para uma segunda caixa foram refeitos, mantendo a divisão do texto original. As quebras de linha de cerca de **21 mil** balões foram reorganizadas para a largura do widescreen, que cabe bem mais texto por linha (menos linhas por balão, sem palavra sozinha na última linha).
+- **Caixas pretas**: as mensagens rápidas de fundo preto (cerca de 7.500, com uns mil textos diferentes) não apareciam na primeira revisão e foram revisadas também.
+- **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)). Um glossário com cerca de 70 termos é conferido automaticamente em todos os textos.
 - **Estados** (32 correções): nomes e mensagens de estado revisados para caber na linha de batalha, focando em escrever os atributos de forma neutra.
 
 ### Números
 
-- Cerca de **88 mil** textos no jogo, uns **10 mil** únicos (o jogo repete muito texto: portas, pedras da alma, Sim/Não...).
-- Comparando a tradução original com a atual: **16.247** textos alterados no jogo, que correspondem a **1.429** textos diferentes (o mesmo texto aparece em vários lugares).
-- A revisão foi feita em várias rodadas; as maiores alteraram **10.307**, **4.187** e **2.583** trechos (um mesmo trecho pode ter sido mexido em mais de uma rodada).
+- Cerca de **96 mil** textos no jogo, uns **11 mil** únicos (o jogo repete muito texto: portas, pedras da alma, Sim/Não...).
+- Comparando a tradução original com a atual: **31.720** textos alterados no jogo, que correspondem a **3.779** textos diferentes (o mesmo texto aparece em vários lugares).
+- A revisão foi feita em várias rodadas; as maiores alteraram **21.011** (quebras de linha para o widescreen), **10.307**, **4.187** e **2.583** trechos (um mesmo trecho pode ter sido mexido em mais de uma rodada).
 - Checagem com o **LanguageTool** (corretor gramatical) em 9.118 textos. Na última passada sobraram 26 apontamentos de gramática, dos quais só 2 eram erros de verdade, e foram corrigidos.
 
 ---
@@ -83,10 +84,15 @@ O jogo usa os mesmos termos em muitos lugares (diálogos, itens, habilidades, di
 | Counter | **Contra-ataque** |
 | Counter-magic | **Contra-magia** |
 | Lockpicking | **Arrombamento** (e *Pergaminho de arrombamento*) |
+| Older gods / Old gods | **Deuses antigos** |
+| Outlander | **Forasteiro** |
+| Prison guard | **Carcereiro** |
+| Cockroach king | **Rei barata** |
 | Dark Priest | **Sacerdote** ("Sacerdote Sombrio" onde possível, mas o nome do personagem por padrão teve que ficar "Sacerdote", já que não caberia esse nome todo. Isso só afeta o nome padrão do personagem, que é alterável na tela de escolha de nome.) |
 
 - **Equipamentos e habilidades** seguem o mesmo nome no menu, na descrição, no diálogo que ensina a habilidade e nas dicas do pergaminho.
 - **Nomes de personagem** respeitam o limite de 10 letras da tela de nome do jogo.
+- A lista completa de termos padronizados está em [`ferramentas/revisao de texto/glossario.txt`](ferramentas/revisao%20de%20texto/glossario.txt).
 
 ---
 
@@ -178,7 +184,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Cada pasta tem um `LEIA-ME.txt` c
 
 | Ferramenta | Para que serve |
 |---|---|
-| [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termos fora do glossário, escolhas fora do infinitivo...), termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
+| [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |

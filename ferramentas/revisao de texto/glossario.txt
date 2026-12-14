@@ -1,0 +1,105 @@
+# Glossário de termos: a tradução PADRÃO de cada termo usado nos textos.
+#
+# A página de revisão procura cada termo em inglês no balão original e confere se o balão em
+# português usa a tradução daqui. Se não usar, o balão recebe o alerta "Termo fora do padrão".
+#
+# Formato (uma linha por termo):
+#   inglês singular / inglês plural = português singular / português plural
+#   - Feminino (ou outra variante de gênero): depois de ";" no lado português.
+#       new god / new gods = novo deus / novos deuses ; nova deusa / novas deusas
+#   - Mais de uma grafia em inglês para o mesmo termo: separe com ",".
+#       cavedweller, cave dweller / cavedwellers, cave dwellers = habitante das cavernas / habitantes das cavernas
+#   - Termo sem plural: escreva só uma forma de cada lado.
+#   - Só UMA tradução por termo: a ideia é padronizar. Variantes depois do ";" são só de gênero.
+#   - Maiúsculas, acentos, hífen e pontuação não importam na comparação.
+#   - O inglês no singular exige o português no singular, e o plural exige o plural.
+#   - Termos mais longos têm prioridade: "god of the depths" não conta também como "god".
+#   - Linhas começando com # são comentários. Depois de editar, rode o gerar-revisao.bat.
+#
+# Lista inicial montada a partir dos textos atuais: foi usada a tradução que mais aparece.
+# Os "# revisar" mostram onde os textos ainda usam outras formas.
+
+# --- Deuses ---
+new god / new gods = novo deus / novos deuses ; nova deusa / novas deusas
+older god / older gods = deus antigo / deuses antigos ; deusa antiga / deusas antigas
+# revisar: "older god" hoje aparece mais como "deus mais antigo" (39) que "deus antigo" (11); "older gods" também aparece como "velhos deuses" (51)
+old god / old gods = deus antigo / deuses antigos ; deusa antiga / deusas antigas
+# revisar: "old gods" (5 textos) e "older gods" (68) podem ser o mesmo conceito; se for, use uma tradução só
+god of the depths = deus das profundezas
+god of fear and hunger = deus do medo e da fome
+moon god = deus da lua
+newborn god / newborn gods = deus recém-nascido / deuses recém-nascidos
+lord of flies = senhor das moscas
+lady of moon = dama da lua
+deity / deities = divindade / divindades
+ascension = ascensão
+
+# --- Lugares e povos ---
+kingdom of rondon = reino de rondon
+eastern sanctuaries = santuários orientais
+knights of the midnight sun = cavaleiros do sol da meia-noite
+midnight sun = sol da meia-noite
+penance knight / penance knights = cavaleiro da penitência / cavaleiros da penitência
+dungeon / dungeons = masmorra / masmorras
+dark continent = sombrio continente
+# revisar: também aparece "continente sombrio", "continente negro"
+continent of vinland = continente de vinlândia
+ancient city = antiga cidade
+city of the gods = cidade dos deuses
+world order = ordem mundial
+new world = novo mundo
+western world = mundo ocidental
+grand libraries = grandes bibliotecas
+golden temple = templo dourado
+mercenary army = exército mercenário
+harvest festival = festival da colheita
+outlander / outlanders = forasteiro / forasteiros ; forasteira / forasteiras
+# revisar: 21 textos usam "forasteiro"
+
+# --- Magia e objetos ---
+ritual circle = círculo ritualístico
+soul stone / soul stones = pedra da alma / pedras da alma
+lesser soul / lesser souls = alma menor / almas menores
+demon seed / demon seeds = semente demônio / sementes demônio
+silver coin / silver coins = moeda de prata / moedas de prata
+blood magic = magia de sangue
+necromancy = necromancia
+pyromancy = piromancia
+counter-magic = contra-magia
+traces of gro-goroth = traços de gro-goroth
+empty scroll = pergaminho vazio
+guardian figurine = estatueta do guardião
+nameless figurine = estatueta sem nome
+miasma = miasma
+abyss = abismo
+
+# --- Criaturas e personagens ---
+dark priest / dark priests = sacerdote sombrio / sacerdotes sombrios
+beheaded wizard = mago degolado
+pinecone pig / pinecone pigs = porco pinha / porcos pinha
+human hydra = hidra humana
+cockroach king = rei barata
+yellow mage / yellow mages = mago amarelo / magos amarelos
+night lurch / night lurches = espreitador / espreitadores
+thin creature / thin creatures = criatura magérrima / criaturas magérrimas
+gaunt knight / gaunt knights = cavaleiro magro / cavaleiros magros
+black witch = bruxa negra
+white angel = anjo branco
+iron shakespeare = shakespeare de ferro
+cavedweller, cave dweller / cavedwellers, cave dwellers = habitante das cavernas / habitantes das cavernas
+# revisar: 5 textos usam "morador das cavernas"
+cavemother = mãe das cavernas
+# revisar: 15 textos usam "mãe da caverna"
+skin granny = senhora escalpeladora
+# revisar: 16 textos usam "senhora rancacouro"
+body snatcher / body snatchers = ladrão de corpos / ladrões de corpos
+blood golem / blood golems = golem de sangue / golens de sangue
+elite guard / elite guards = guarda de elite / guardas de elite
+prison guard / prison guards = carcereiro / carcereiros
+# revisar: só 33% dos textos usam "guarda da prisão"
+old guardian = velho guardião
+holy knight / holy knights = cavaleiro sagrado / cavaleiros sagrados ; cavaleira sagrada / cavaleiras sagradas
+heavy knight / heavy knights = cavaleiro pesado / cavaleiros pesados
+old knight = velho cavaleiro
+harvestman = coletor
+valteil the enlightened = valteil, o esclarecido

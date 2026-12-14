@@ -156,7 +156,10 @@ kbd { background:var(--pn2); border:1px solid var(--bd); border-radius:3px; padd
       <div style="flex:1"><label class="small">Rosto (px)</label><input type="number" id="cFace"></div>
       <div style="flex:1"><label class="small">Máx. de linhas por balão</label><input type="number" id="cMaxLin"></div>
     </div>
-    <h3>Glossário (termos padronizados)</h3>
+    <h3>Glossário de termos (glossario.txt)</h3>
+    <p class="hint">Tradução padrão de cada termo, lida do arquivo <span class="code">glossario.txt</span> quando a página é gerada. Para mudar a lista, edite o arquivo e rode o <span class="code">gerar-revisao.bat</span>. Textos em que o termo aparece no inglês sem a tradução padrão no português recebem o alerta "Termo fora do padrão". Clique num termo para ver esses textos.</p>
+    <div id="glosTab" class="small"></div>
+    <h3>Variantes a evitar</h3>
     <p class="hint">Uma linha por termo: <span class="code">forma preferida = variante 1, variante 2</span>. Textos com uma variante recebem o alerta "fora do glossário". Ex.: <span class="code">Alma menor = alma inferior, almas inferiores</span></p>
     <textarea id="cGloss" rows="6"></textarea>
     <h3>Regras próprias</h3>
@@ -224,7 +227,8 @@ function buildUnits() {
   }
   byU = new Map(U.map(u => [u.id, u])); entToU = new Map(); for (const u of U) for (const e of u.m) entToU.set(e.id, u);
 }
-const KIND = { msg:'Mensagem', choice:'Escolhas', scroll:'Texto rolante', db:'Banco de dados', actorname:'Mudar nome', nickname:'Mudar apelido', profile:'Mudar perfil' };
+const KIND = { msg:'Mensagem', choice:'Escolhas', scroll:'Texto rolante', db:'Banco de dados', actorname:'Mudar nome', nickname:'Mudar apelido', profile:'Mudar perfil', gab:'Caixa preta (Gab)', help:'Ajuda de escolha' };
+const UMA_LINHA = k => k === 'gab' || k === 'help'; // texto de comando de plugin: sempre uma linha só
 const COLORS = ['#ffffff','#20a0d6','#ff784c','#66cc40','#99ccff','#ccc0ff','#ffffa0','#808080','#c0c0c0','#2080cc','#ff3810','#00a010','#3e9ade','#a098ff','#ffcc20','#000000','#84aaff','#ffff40','#ff2020','#202040','#e08040','#f0c040','#4080c0','#40c0f0','#80ff80','#c08080','#8080ff','#ff80ff','#00a040','#00e060','#a060e0','#c080ff'];
 const LS = 'fh-revisao-v1';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
@@ -356,6 +360,7 @@ const CHECKS = [
   ['linhas', 'Linhas demais no balão', 'O balão passa do máximo de linhas (padrão 3, ajustável em Regras e ajustes).'],
   ['tuVoce', 'Mistura tu/você', 'A mesma mensagem usa "tu/te/teu" e "você/seu".'],
   ['typo', 'Palavra suspeita', 'Palavra rara muito parecida com uma palavra comum do jogo (ver aba "Palavras suspeitas").'],
+  ['termoPadrao', 'Termo fora do padrão (glossário)', 'Um termo do glossario.txt aparece no inglês, mas o português não usa a tradução padrão dele (no mesmo número: singular ou plural). Edite o glossario.txt e rode o gerar-revisao.bat para mudar a lista.'],
   ['termoDb', 'Termo diferente do banco de dados', 'Um nome de habilidade, item, arma, armadura, estado ou inimigo aparece no inglês, mas o português usa outro nome (ou o deixou em inglês). Compara os trechos coloridos um a um e, fora deles, nomes de duas palavras ou mais.'],
   ['vocêDemais', 'Excesso de "você"/possessivos', 'Três ou mais "você", "seu/sua" ou "eu" no mesmo balão: costuma ser tradução palavra por palavra do inglês (em português o sujeito e o possessivo podem ficar implícitos).'],
   ['decalque', 'Decalque do inglês', 'Construções copiadas do inglês que soam estranhas em português (eventualmente = finalmente, realizar que = perceber, em ordem de = para, tomar lugar = acontecer...).'],
@@ -430,6 +435,30 @@ function checkInfinitivo(e, lines, add) {
   }
   if (ruins.length) add('infinitivo', [...new Set(ruins)].join(', '));
 }
+// ---------------- Glossário de termos (glossario.txt): tradução padrão de cada termo ----------------
+const nrmG = t => ' ' + visible(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[‘’]/g, "'").replace(/'s(?![a-z])/g, '').replace(/s'(?![a-z])/g, 's').replace(/[^a-z0-9']+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const GLOS = (() => {
+  const out = [];
+  for (const raw of String(D.glossario || '').split(/\r?\n/)) {
+    const ln = raw.trim(); if (!ln || ln.startsWith('#') || !ln.includes('=')) continue;
+    const [esq, dir] = [ln.slice(0, ln.indexOf('=')), ln.slice(ln.indexOf('=') + 1)];
+    const en = esq.split('/').map(p => p.split(',').map(s => nrmG(s).trim()).filter(Boolean));          // [singulares, plurais]
+    const gen = dir.split(';').map(g => g.split('/').map(s => s.trim()).filter(Boolean));                // por gênero: [singular, plural]
+    const ptDe = i => [...new Set(gen.map(g => g[Math.min(i, g.length - 1)]).filter(Boolean))];        // formas em português para o número i
+    en.forEach((formas, i) => { const pt = ptDe(i); for (const f of formas) out.push({ en: f, pt, ptN: pt.map(nrmG), linha: ln }); });
+  }
+  return out.sort((a, b) => b.en.length - a.en.length); // mais longo primeiro
+})();
+function checkGlossario(e, lines, add) {
+  if (!GLOS.length || !e.en || e.enParte) return;
+  let en = nrmG(e.en.join(' ')); const pt = nrmG(lines.join(' ')); const vistos = new Set();
+  for (const g of GLOS) {
+    const alvo = ' ' + g.en + ' '; if (!en.includes(alvo)) continue;
+    en = en.split(alvo).join(' ' + '#'.repeat(g.en.length) + ' '); // não conta de novo dentro de um termo menor
+    if (g.ptN.some(p => pt.includes(p)) || vistos.has(g.en)) continue;
+    vistos.add(g.en); add('termoPadrao', g.en + ' → ' + g.pt.join(' / '));
+  }
+}
 function checkTermos(e, lines, add) {
   if (!e.en) return;
   if (e.k === 'db' && TERMOS_IDS.has(e.id)) return; // o próprio nome no banco de dados
@@ -456,7 +485,7 @@ function runChecks(e, lines) {
   for (const { m, parte } of gramDe(e, lines)) add(gramEstilo(m) ? 'estiloLT' : 'gramatica', (parte >= 0 ? 'opção ' + (parte + 1) + ': ' : '') + '«' + m.t + '» → ' + (m.s[0] ?? '?'));
   if (e.enParte) add('dividido', 'parte ' + e.enParte[0] + ' de ' + e.enParte[1]);
   if (e.enJunta) add('juntado', e.enJunta + ' balões do inglês');
-  const vis = lines.map(visible); const isSentence = e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''));
+  const vis = lines.map(visible); const isSentence = e.k === 'msg' || e.k === 'scroll' || UMA_LINHA(e.k) || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''));
   const joined = vis.join(e.k === 'choice' ? ' | ' : ' ');
   const words = joined.match(WORD_RE) || [];
   const enW = [...new Set(words.filter(w => EN_WORDS.has(w.toLowerCase())))];
@@ -475,6 +504,7 @@ function runChecks(e, lines) {
     if (longa > 35) add('fraseLonga', longa + ' palavras');
   }
   if (e.k !== 'db' || /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) checkTermos(e, lines, add);
+  if (e.k !== 'db' || /Descri|Perfil|Mensagem/.test(e.ctx.field || '')) checkGlossario(e, lines, add);
   if (e.k === 'choice') checkInfinitivo(e, lines, add);
   for (const [re, sug] of COMUNS) { const m = joined.match(new RegExp('(?<![\\wÀ-ÿ])(' + re + ')(?![\\wÀ-ÿ])', 'i')); if (m) add('comum', m[0] + ' → ' + sug); }
   { const m = vis.map(l => l.match(/\S {2,}\S/)).find(Boolean); if (m) add('espDuplo', '"' + m[0] + '"'); }
@@ -521,7 +551,24 @@ function buildTypos() {
 }
 
 // ---------------- Cálculo geral ----------------
-function computeAll() { buildRules(); for (const u of U) u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); }
+function computeAll() { buildRules(); for (const u of U) u.fl = runChecks(u.e, editOf(u.e) || u.e.pt); drawGlos(); }
+// tabela do glossário de termos (aba Regras): quantos textos têm o termo e quantos estão fora do padrão
+function drawGlos() {
+  const box = document.getElementById('glosTab'); if (!box) return;
+  if (!GLOS.length) { box.innerHTML = '<p>Nenhum termo carregado: o arquivo <span class="code">glossario.txt</span> não existe ou está vazio.</p>'; return; }
+  const enU = U.map(u => u.e.en ? nrmG(u.e.en.join(' ')) : '');
+  const rows = [...GLOS].sort((a, b) => a.linha.localeCompare(b.linha) || a.en.localeCompare(b.en)).map(g => {
+    let com = 0, fora = 0; const alvo = ' ' + g.en + ' ';
+    U.forEach((u, i) => { if (!enU[i].includes(alvo)) return; com++; if ((u.fl || []).some(f => f[0] === 'termoPadrao' && f[1].startsWith(g.en + ' →'))) fora++; });
+    return `<tr><td><a class="lk" data-glos="${esc(g.en)}">${esc(g.en)}</a></td><td>${esc(g.pt.join(' / '))}</td><td style="text-align:right">${com}</td><td style="text-align:right${fora ? ';color:#ff9a7a' : ''}">${fora}</td></tr>`;
+  });
+  box.innerHTML = `<p>${GLOS.length} formas carregadas.</p><table class="lst"><tr><th>Inglês</th><th>Tradução padrão</th><th>Textos com o termo</th><th>Fora do padrão</th></tr>${rows.join('')}</table>`;
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest && ev.target.closest('[data-glos]'); if (!t) return;
+  showTab('textos'); $('qText').value = t.dataset.glos; $('qRegex').checked = false; $('qCase').checked = false; $('qEn').checked = true; $('qRaw').checked = false;
+  $('qFlag').value = 'termoPadrao'; $('qStatus').value = ''; $('qKind').value = ''; $('qFile').value = ''; applyFilter();
+});
 
 // ---------------- Filtros e lista ----------------
 const $ = id => document.getElementById(id);
@@ -641,6 +688,7 @@ document.addEventListener('click', ev => {
     const ta = card.querySelector('[data-ta]'); let lines = ta.value.replace(/\r/g, '').split('\n');
     if (e.k === 'choice' && lines.length !== e.pt.length) { alert('Uma escolha precisa manter ' + e.pt.length + ' opção(ões), uma por linha.'); return; }
     while (lines.length > 1 && lines[lines.length - 1] === '' && e.k !== 'choice') lines.pop();
+    if (UMA_LINHA(e.k)) lines = [lines.map(l => l.trim()).filter(Boolean).join(' ')];
     if (e.k === 'msg' && e.lp && !lines.some(l => l.trim())) {
       if (confirm('O balão ficou vazio. No jogo isso aparece como uma caixa de mensagem vazia.\n\nExcluir o balão do evento?')) { delBalao(e, true); return; }
     }
@@ -756,6 +804,7 @@ function saveConv() {
     const j = +box.dataset.j, e = list[j];
     let lines = box.querySelector('[data-cta]').value.replace(/\r/g, '').split('\n');
     if (e.k !== 'choice') while (lines.length > 1 && lines[lines.length - 1] === '') lines.pop();
+    if (UMA_LINHA(e.k)) lines = [lines.map(l => l.trim()).filter(Boolean).join(' ')];
     const delBox = box.querySelector('[data-cdel]'); const del = !!(delBox && delBox.checked);
     const same = copies.map(l => l[j]).filter(Boolean);
     const wasDel = status(e) === 'del'; const curLines = editOf(e) || e.pt;
@@ -862,7 +911,7 @@ function normMap(lines) {
 function gramDe(e, lines) {
   const out = [];
   if (e.k === 'choice') lines.forEach((l, i) => { for (const m of GRAM[normMap([l]).s] || []) out.push({ m, parte: i }); });
-  else if (e.k === 'msg' || e.k === 'scroll' || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''))) for (const m of GRAM[normMap(lines).s] || []) out.push({ m, parte: -1 });
+  else if (e.k === 'msg' || e.k === 'scroll' || UMA_LINHA(e.k) || (e.k === 'db' && /Descri|Perfil|Mensagem/.test(e.ctx.field || ''))) for (const m of GRAM[normMap(lines).s] || []) out.push({ m, parte: -1 });
   return out;
 }
 // Troca o trecho [o, o+l) do texto normalizado por rep, devolvendo as linhas novas (mantém as quebras fora do trecho)
