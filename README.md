@@ -47,9 +47,9 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
 | **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português. |
 | **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. |
-| **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
+| **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas, e bordas suaves nos mapas menores que a tela. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
-| **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
+| **Correções de bugs** | Correções do motor, de batalha, de itens, de mapas e da navegação da Hexen. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
 | **Corrida e tocha** | Segurar Shift faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
 | **Itens no menu** | Comer, ler livros e usar a maioria dos itens não fecha mais o menu. Veja [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
@@ -153,8 +153,10 @@ O mod de widescreen original só muda a resolução do jogo e algumas imagens. T
 5. **Tela de salvar/carregar**: os personagens da equipe ficavam em cima das informações do save (isso acontece até no jogo original). Um plugin novo (`PTBR_TelaDeSave.js`) coloca o título à direita e os personagens lado a lado.
 6. **Modo janela**: ao sair da tela cheia, a janela abria com o tamanho antigo de 816x624; agora abre em 1280x720.
 7. **Tela de digitar nome**: a caixa do nome e a grade de letras foram alargadas e centralizadas para aproveitar a tela maior (plugin novo `PTBR_CaixaDeNome.js`). Veja [Tela de digitar](#tela-de-digitar).
+8. **Contador de almas da Hexen**: os números das *Almas menores* ficavam em cima do texto (que em português é mais comprido). Agora ficam depois dele, na mesma altura e no mesmo tamanho das letras, e o ícone da alma foi diminuído e centralizado (plugin novo `PTBR_Hexen.js`).
+9. **Mapas menores que a tela**: os mapas do original com 17 tiles de largura (o tamanho da tela antiga) ficam no meio da tela 16:9, e o mapa terminava numa linha dura contra o preto ou contra a névoa. Agora as bordas escurecem suavemente até o preto, com a névoa passando por cima sem corte (plugin novo `PTBR_BordasDoMapa.js`). No sonho final, que tem fundo branco, as laterais ficam brancas. Alguns mapas pequenos em que o efeito não combinava ficaram como no original.
 
-Detalhes em [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen).
+Detalhes em [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen), [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) e [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa).
 
 ---
 
@@ -212,8 +214,13 @@ Essas correções são originais desse patch e esses bugs já se encontravam no 
 - **Level2_Basement_B**: pedras na sala do círculo de ritual que podiam ser atravessadas.
 - **Level2_Basement_A**: barril que sumia depois de revistado e deixava andar por cima dele.
 - **Level2_Basement_A, Flipside_Basement_A e Level2_Basement_B**: pilha de barris na borda da sala que podia ser atravessada.
+- **Bordas de pedra das paredes** (60 pontos em 16 mapas, quase todos nas variações dos níveis 1 e 3): a peça de borda de pedra é marcada como passável e fica por cima da parede; o jogo bloqueava só a última célula de cada coluna, e dava para andar por cima das outras. Corrigido pelo plugin `PTBR_Colisao.js`, sem mexer nos mapas (vale também para saves feitos dentro do mapa).
 
 Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no jogo que já era do original, mas não consegui identificar. Pelo que busquei, todos os barris agora estão corretos e não vão sumir mais ao serem abertos.
+
+### Navegação da Hexen
+
+Na tela da Hexen, passar de uma habilidade para outra era inconsistente: às vezes era preciso apertar mais de uma vez, às vezes o cursor andava rápido demais. Os eventos da Hexen só olhavam a tecla a cada ~9 quadros, então um toque rápido entre duas checagens se perdia, e segurar a tecla andava a cada ciclo. Agora cada toque conta uma vez, segurar uma seta repete no ritmo normal dos menus, OK e cancelar contam uma vez por toque, e teclas apertadas durante o "Sim/Não" da compra não movem o cursor depois (plugin `PTBR_Hexen.js`, sem mexer nos mapas).
 
 ---
 
@@ -237,8 +244,10 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida (Shift para andar) e da tocha sem braços. |
 | [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
-| [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas. |
-| [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo três teclas. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. Não vai no patch. |
+| [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das bordas de pedra (`PTBR_Colisao.js`). |
+| [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
+| [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa) | Instala o plugin das bordas suaves nos mapas menores que a tela. |
+| [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo algumas teclas. **F6** teleporta pelos mapas que recebem as bordas suaves. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. **F10** ensina a habilidade Corrida. **F11** mostra a colisão por cima do mapa (verde anda, vermelho bloqueia, roxo evento), para achar paredes atravessáveis. Não vai no patch. |
 | [`scripts de montagem/traducao de imagens`](scripts%20de%20montagem/traducao%20de%20imagens) | Scripts usados para traduzir as imagens com a fonte do jogo. |
 | `scripts de montagem/build.js` | Monta o pacote juntando tradução, widescreen e imagens, e traduz os menus dos plugins. |
 
@@ -257,7 +266,9 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   itens no menu/             comida e livros sem fechar o menu
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
   correcoes de mapa/         correções de colisão dos mapas
-  depuracao/                 teclas de teste F7/F8/F9 (não vai no patch)
+  hexen/                     contador de almas e navegação da Hexen
+  bordas do mapa/            bordas suaves nos mapas menores que a tela
+  depuracao/                 teclas de teste F6 a F11 (não vai no patch)
   traducao de imagens/       scripts de tradução das imagens
 imagens traduzidas (PNG)/    imagens traduzidas (fonte para o www/img)
 ```
