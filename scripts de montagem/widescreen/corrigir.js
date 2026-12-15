@@ -1,7 +1,12 @@
 const fs = require('fs'), path = require('path');
 
 const RAIZ = path.resolve(__dirname, '..', '..');
-const JOGO = path.resolve(RAIZ, '..', '..', 'www');
+const JOGO = (function () {
+  for (let d = __dirname; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'Game.exe')) && fs.existsSync(path.join(d, 'www', 'index.html'))) return path.join(d, 'www');
+    if (path.dirname(d) === d) throw new Error('Pasta do jogo (Game.exe + www/index.html) não encontrada acima de ' + __dirname);
+  }
+})();
 const PACOTE = path.join(RAIZ, 'www');
 const VIDEO_NOVO = path.join(__dirname, 'intro.webm');
 const gravar = process.argv.includes('--gravar');
@@ -48,6 +53,11 @@ function plugins(s, log) {
     if (s.split(a).length !== 2) throw new Error('plugins.js: não achei o parâmetro Map Y Location do YEP_GabWindow');
     log.push('  plugins.js: YEP_GabWindow Map Y Location 560 -> 656'); s = s.replace(a, b); n++;
   }
+  const ba = '"Battle Y Location":"373"', bb = '"Battle Y Location":"469"';
+  if (!s.includes(bb)) {
+    if (s.split(ba).length !== 2) throw new Error('plugins.js: não achei o parâmetro Battle Y Location do YEP_GabWindow');
+    log.push('  plugins.js: YEP_GabWindow Battle Y Location 373 -> 469 (encosta na janela de status)'); s = s.replace(ba, bb); n++;
+  }
   const ja = '"changeWindowWidthTo":"1280","changeWindowHeightTo":"720"', antes = '"changeWindowWidthTo":"","changeWindowHeightTo":""';
   if (!s.includes(ja)) {
     if (s.split(antes).length !== 2) throw new Error('plugins.js: não achei changeWindowWidthTo/HeightTo do Community_Basic');
@@ -67,7 +77,7 @@ function plugins(s, log) {
 }
 
 let total = 0;
-for (const [nome, www] of [['jogo', JOGO], ['pacote', PACOTE]]) {
+for (const [nome, www] of [['jogo', JOGO], ['pacote', PACOTE]].filter(d => !(process.argv.includes('--so-jogo') && d[0] === 'pacote'))) {
   const log = [], muda = [];
   const bkDir = path.join(__dirname, 'backups', stamp, nome);
   const salvar = (rel, conteudo) => muda.push([rel, conteudo]);
@@ -79,7 +89,7 @@ for (const [nome, www] of [['jogo', JOGO], ['pacote', PACOTE]]) {
   }
   { const f = path.join(www, 'js/plugins.js'); const [s, n] = plugins(fs.readFileSync(f, 'utf8'), log); if (n) salvar('js/plugins.js', s); }
   for (const [nomePlug, desc] of [['PTBR_TelaDeSave', 'plugin da tela de save'], ['PTBR_CaixaDeNome', 'plugin da caixa de digitar nome']]) {
-    const orig = path.join(__dirname, nomePlug + '.js'), rel = 'js/plugins/' + nomePlug + '.js', f = path.join(www, rel); const novo = fs.readFileSync(orig);
+    const orig = path.join(__dirname, nomePlug + '.js'), rel = 'js/plugins/' + nomePlug + '.js', f = path.join(www, rel); const novo = Buffer.from(fs.readFileSync(orig, 'utf8').replace(/\r\n/g, '\n'));
     if (!fs.existsSync(f) || !fs.readFileSync(f).equals(novo)) { log.push('  ' + rel + ': ' + desc); salvar(rel, novo); }
   }
   if (fs.existsSync(VIDEO_NOVO)) {

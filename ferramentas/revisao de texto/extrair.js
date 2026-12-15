@@ -1,9 +1,16 @@
 const fs = require('fs'), path = require('path');
 
 const HERE = __dirname;
-const WWW = path.resolve(process.argv[2] || path.join(HERE, '../../../../www'));
+const acharJogo = () => {
+  for (let d = HERE; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'Game.exe')) && fs.existsSync(path.join(d, 'www', 'index.html'))) return path.join(d, 'www');
+    if (path.dirname(d) === d) { console.error('Pasta do jogo (Game.exe + www/index.html) não encontrada acima de ' + HERE); process.exit(1); }
+  }
+};
+const WWW = path.resolve(process.argv[2] || acharJogo());
 
-const EN_DIRS = ['../../../', '../../'].map(r => path.join(HERE, r, '_BACKUP original (antes do PTBR+Widescreen)/www/data'));
+const EN_DIRS = [];
+for (let d = HERE; path.dirname(d) !== d; d = path.dirname(d)) EN_DIRS.push(path.join(d, '_BACKUP original (antes do PTBR+Widescreen)/www/data'));
 const EN_DEFAULT = EN_DIRS.find(d => fs.existsSync(d));
 const EN = process.argv[3] ? path.resolve(process.argv[3]) : (EN_DEFAULT || null);
 const DATA = path.join(WWW, 'data');
@@ -56,7 +63,6 @@ function alinhar(pb, eb) {
     if (!es.length) continue;
     if (ps.length === es.length || ps[0].kind !== 'msg' && ps[0].kind !== 'scroll') { ps.forEach((b, i) => { if (es[i]) res.set(b, { en: es[i].lines }); }); continue; }
     const lp = ps.map(len), le = es.map(len);
-    // balão que continua o anterior: começa com minúscula ou o anterior não termina a frase
     const txt = b => b.lines.join(' ').replace(/\\[A-Za-z]+\[\d+\]|\\./g, '').trim();
     const cont = ps.map((b, i) => i > 0 && (/^[a-zà-ú]/.test(txt(b)) || !/[.!?…"”)\]]$/.test(txt(ps[i - 1]))));
     const r = lp.reduce((a, x) => a + x, 0) / le.reduce((a, x) => a + x, 0);
@@ -184,8 +190,8 @@ const termos = [];
     pt.forEach((o, i) => {
       if (!o || !en[i]) return;
       const a = String(en[i].name || '').trim(), b = String(o.name || '').trim();
-      if (a.length < 3 || !b || /^[-\d\s]+$/.test(a) || /\.\.\.|[.!?]$/.test(a) || a.split(' ').length > 5) return; // pula mensagens de batalha
-      if (nrm(a) === nrm(b)) return;                    // nome igual nas duas línguas (nome próprio)
+      if (a.length < 3 || !b || /^[-\d\s]+$/.test(a) || /\.\.\.|[.!?]$/.test(a) || a.split(' ').length > 5) return;
+      if (nrm(a) === nrm(b)) return;
       const k = nrm(a); if (!mapa.has(k)) mapa.set(k, { en: a, pt: [], de: [], ids: [] });
       const t = mapa.get(k); t.ids.push(f + ':' + i + '.name'); if (!t.pt.includes(b)) { t.pt.push(b); t.de.push(tipo + ' ' + i); }
     });
@@ -200,7 +206,7 @@ const tx = lines => { if (!lines) return null; const k = JSON.stringify(lines); 
 const packed = entries.map(e => Object.assign({}, e, { pt: tx(e.pt), en: tx(e.en) }));
 const enPacked = {}; for (const [g, bl] of Object.entries(enConv)) enPacked[g] = bl.map(([k, l, f]) => [k, tx(l), f]);
 let gram = null; try { gram = JSON.parse(fs.readFileSync(path.join(HERE, 'gramatica.json'), 'utf8')).textos; } catch (e) { }
-let glossario = ''; try { glossario = fs.readFileSync(path.join(HERE, 'glossario.txt'), 'utf8'); } catch (e) {}
+let glossario = ''; try { glossario = fs.readFileSync(path.join(HERE, 'glossario.txt'), 'utf8'); } catch (e) { }
 // Sugestões de melhoria (sugestoes.json): cada uma aponta o texto em português atual e a nova versão.
 let sugestoes = []; try { sugestoes = JSON.parse(fs.readFileSync(path.join(HERE, 'sugestoes.json'), 'utf8')).sugestoes || []; } catch (e) { if (e.code !== 'ENOENT') console.log('Aviso: sugestoes.json inválido (' + e.message + ')'); }
 const data = { geradoEm: new Date().toISOString(), www: WWW, temIngles: !!EN, actors, termos, TX, entries: packed, enConv: enPacked, gram, glossario, sugestoes };

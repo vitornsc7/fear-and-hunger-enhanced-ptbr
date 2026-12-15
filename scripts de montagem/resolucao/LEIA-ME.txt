@@ -1,0 +1,62 @@
+OPÇÃO DE RESOLUÇÃO (1280x720 / 1280x800 / Original 816x624)
+============================================================
+
+Adiciona "Resolução" em Configurações > Geral. A troca vale na hora e fica salva no config.
+
+Como funciona em 1280x800
+-------------------------
+  - A interface continua desenhada para 1280x720 e fica centralizada (40 px acima e abaixo):
+    janelas, menus, imagens dos eventos e a batalha (inimigos e fundo descem juntos).
+  - O mapa usa a tela inteira (aparece mais mapa em cima e embaixo).
+  - Imagens: quando alguma imagem cobre a área inteira (blackscreen, livro, logo, Hexen,
+    seleção de personagem, história do personagem), o conjunto todo de imagens é ampliado
+    até cobrir os 800, cortando um pouco das laterais, sem distorcer. Assim tudo continua
+    alinhado entre si (texto do livro, contador da Hexen etc.).
+  - Fundos de mapa (parallax), fundos de batalha e a tela de título também cobrem os 800.
+  - No mapa, a caixa de mensagem encosta na borda real da tela, e escolhas, número e item
+    acompanham. As mensagens rápidas (YEP_GabWindow) encostam embaixo no mapa e descem 40
+    na batalha.
+  - Em janela, a janela passa a ter 1280x800 (no início, ao sair da tela cheia e ao trocar
+    a opção).
+  - O vídeo de abertura mantém a proporção 16:9, com faixas pretas.
+  - O TerraxLighting tem a máscara de escuridão com tamanho fixo: o corrigir.js troca
+    "Screensize Y" de 720 para 800 no plugins.js (em 1280x720 o excesso fica fora da tela).
+
+Correções do RPG Maker que só aparecem fora de 720
+--------------------------------------------------
+  - WindowLayer._maskWindow usa this.x no lugar de this.y: com a camada de janelas em y=40,
+    as janelas se "apagavam" umas às outras (menus de item, save, equipamento, nome etc.).
+  - O setFrame da camada de imagens e do campo de batalha anulava o deslocamento de 40 px.
+  - Graphics._isFullScreen() tem a lógica invertida; o plugin usa document.fullscreenElement.
+
+Como funciona no modo Original (816x624)
+----------------------------------------
+  - Tela e interface voltam a 816x624, como no jogo original (o fullscreen.js pede 1280x720
+    e o plugin troca por 816x624, inclusive boxWidth/boxHeight).
+  - As 121 imagens que o widescreen redimensionou (pictures, parallaxes, battlebacks2,
+    GameOver e title2) vêm de www/img/original/. As que têm texto vêm traduzidas de
+    "imagens resolucao original (PNG)/prontas"; as outras são as do jogo original.
+    A lista está em ORIGINAIS no plugin.
+  - O vídeo de abertura usa movies/intro_original.webm (o 816x624 do jogo original).
+  - Ajustes do widescreen desfeitos só neste modo: posições das imagens da seleção de
+    personagem (Map010), mensagens do Map073 EV4 no meio da tela, altura das mensagens
+    rápidas (-96, volta a 560/373), deslocamento dos inimigos do ShiftEnemies e o contador
+    reposicionado do PTBR_Hexen.
+  - Texto: a tradução foi quebrada em linhas para a largura de 1280. Neste modo, quando
+    alguma linha de uma mensagem não cabe na caixa, as linhas daquela mensagem são unidas e
+    quebradas de novo na largura real (com rosto ou sem), seguindo para a próxima página se
+    passar de 4 linhas. Mensagens que já cabem ficam como estão. As mensagens rápidas
+    (GabText) que não cabem numa linha usam uma fonte um pouco menor.
+  - Trocar entre Original e 1280 muda o tamanho da interface: a tela de configurações é
+    recriada na hora, voltando para a mesma opção.
+  - O corrigir.js copia as imagens originais e o vídeo do "_BACKUP original (antes do
+    PTBR+Widescreen)" que fica ao lado do jogo; sem ele, usa as cópias já existentes no
+    pacote www/.
+
+Para adicionar outra resolução no futuro, inclua uma linha na lista RESOLUCOES do plugin.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)

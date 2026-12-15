@@ -6,10 +6,16 @@ const flag = f => args.includes(f);
 const file = args.find(a => !a.startsWith('--'));
 if (!file) { console.log('Uso: node aplicar.js <revisao-progresso.json> [--so-jogo|--so-pacote] [--sim] [--simular]'); process.exit(1); }
 
+const acharJogo = () => {
+  for (let d = HERE; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'Game.exe')) && fs.existsSync(path.join(d, 'www', 'index.html'))) return path.join(d, 'www');
+    if (path.dirname(d) === d) { console.error('Pasta do jogo (Game.exe + www/index.html) não encontrada acima de ' + HERE); process.exit(1); }
+  }
+};
 const TARGETS = [];
 const custom = args.find(a => a.startsWith('--pasta='));
 if (custom) TARGETS.push(['pasta', path.resolve(custom.slice(8))]); else {
-  if (!flag('--so-pacote')) TARGETS.push(['jogo', path.resolve(HERE, '../../../../www/data')]);
+  if (!flag('--so-pacote')) TARGETS.push(['jogo', path.join(acharJogo(), 'data')]);
   if (!flag('--so-jogo')) TARGETS.push(['pacote', path.resolve(HERE, '../../www/data')]);
 }
 
@@ -103,8 +109,7 @@ function planFile(raw, list) {
   edits.sort((x, y) => y[0] - x[0] || y[1] - x[1]);
   for (let k = 1; k < edits.length; k++) if (edits[k][1] > edits[k - 1][0]) throw new Error('edições sobrepostas');
   let out = raw; for (const [a, b, t] of edits) out = out.slice(0, a) + t + out.slice(b);
-  const check = JSON.parse(out); // garante JSON válido
-  // confere: aplica as mesmas mudanças na estrutura (objeto) e compara com o arquivo gerado
+  const check = JSON.parse(out);
   const exp = JSON.parse(raw); const okList = log.filter(l => l[0] === 'ok').map(l => l[1]);
   const listOps = okList.filter(c => c.lp).sort((x, y) => y.i - x.i); // de trás para frente em cada lista
   for (const c of okList.filter(c => c.k === 'db')) { const p = get(exp, c.fp.slice(0, -1)); p[c.fp[c.fp.length - 1]] = c.novo.join('\n'); }

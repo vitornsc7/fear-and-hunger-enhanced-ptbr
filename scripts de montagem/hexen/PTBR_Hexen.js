@@ -6,14 +6,14 @@
     var CONTADOR = {
         '62,750,562': { x: 842, y: 583, escala: 76 },   // dezena
         '63,763,562': { x: 852, y: 583, escala: 76 },   // unidade
-        '61,610,560': { x: 705, y: 592, escala: 65 }    // ícone da alma
+        '61,610,560': { x: 705, y: 592, escala: 65 }    // ícone
     };
     var SETAS = ['up', 'down', 'left', 'right'];
     var TOQUES = ['ok', 'cancel'];
 
     var _showPicture = Game_Screen.prototype.showPicture;
     Game_Screen.prototype.showPicture = function (pictureId, name, origin, x, y, scaleX, scaleY, opacity, blendMode) {
-        var novo = /^the_hexen_(\d|soulgem1)$/.test(name) && origin === 0 && CONTADOR[pictureId + ',' + x + ',' + y];
+        var novo = !(window.PTBR_ModoOriginal && window.PTBR_ModoOriginal()) && /^the_hexen_(\d|soulgem1)$/.test(name) && origin === 0 && CONTADOR[pictureId + ',' + x + ',' + y];
         if (novo && scaleX === 100 && scaleY === 100) { x = novo.x; y = novo.y; scaleX = scaleY = novo.escala; }
         _showPicture.call(this, pictureId, name, origin, x, y, scaleX, scaleY, opacity, blendMode);
     };
