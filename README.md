@@ -17,6 +17,7 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 - [Pergaminho vazio e "Pergunte o que quiser" em português](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português)
 - [Widescreen: o que foi corrigido](#widescreen-o-que-foi-corrigido)
 - [Corrida e tocha](#corrida-e-tocha)
+- [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu)
 - [Correções de bugs do jogo](#correções-de-bugs-do-jogo)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Para quem quer contribuir: ferramentas](#para-quem-quer-contribuir-ferramentas)
@@ -50,6 +51,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
 | **Correções de bugs** | Correções do motor, de batalha, de itens e de mapas. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
 | **Corrida e tocha** | Segurar Shift faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
+| **Itens no menu** | Comer, ler livros e usar a maioria dos itens não fecha mais o menu. Veja [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
 ---
@@ -172,6 +174,19 @@ Detalhes em [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corr
 
 ---
 
+## Itens usados sem fechar o menu
+
+No original, usar no menu qualquer item que chama um evento (comida, livros, frascos, mapas...) fecha o menu e volta para o mapa. Não é uma regra do jogo: é uma limitação do RPG Maker MV, que só roda eventos no mapa. O plugin `PTBR_ItensNoMenu.js` roda o mesmo evento do original, comando por comando, dentro do menu:
+
+- **Comida:** o menu continua aberto na escolha do personagem. O aviso do jogo ("... sente menos fome.") aparece no menu e o número de **Fome** no retrato muda na hora.
+- **Livros, diários, cartas e mapas:** o menu some enquanto a imagem e as mensagens aparecem e volta na lista de itens quando termina a leitura.
+
+Para não quebrar nada, o plugin confere cada comando do evento antes de rodar. Só roda no menu o que não depende do mapa (mensagens, escolhas, interruptores, variáveis, imagens, sons, esperas, itens, estados, habilidades e fome). Qualquer outra coisa faz o menu fechar como no original. Continuam fechando: Livro antigo, Tocha, Lanterna, Livro do esclarecimento, Cachimbo, Pergaminho vazio, As passagens de Ma'habre, Serra de osso e Cubo das profundezas.
+
+Detalhes em [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu).
+
+---
+
 ## Correções de bugs do jogo
 
 ### Do *Fear & Hunger Bug Fix Mod* (Frapollo94)
@@ -220,6 +235,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
 | [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida (Shift para andar) e da tocha sem braços. |
+| [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas. |
 | [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo três teclas. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. Não vai no patch. |
@@ -238,6 +254,7 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   pergaminho/                dicionário do Pergaminho vazio em português
   widescreen/                correções de posição do widescreen
   corrida e tocha/           Shift para andar e tocha sem braços
+  itens no menu/             comida e livros sem fechar o menu
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
   correcoes de mapa/         correções de colisão dos mapas
   depuracao/                 teclas de teste F7/F8/F9 (não vai no patch)

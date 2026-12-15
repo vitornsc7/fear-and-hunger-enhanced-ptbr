@@ -1,0 +1,32 @@
+ITENS NO MENU
+=============
+
+PTBR_ItensNoMenu.js
+
+No jogo original, usar no menu qualquer item que chama um evento (comida, livros, frascos,
+mapas...) fecha o menu e volta para o mapa. Não é uma regra do jogo: é uma limitação do
+RPG Maker MV, que só roda eventos no mapa.
+
+O plugin roda o mesmo evento do original, comando por comando, dentro do menu de itens:
+  - Comida: o menu continua aberto na escolha do personagem. O aviso do jogo ("... sente
+    menos fome.") aparece no menu, e o número de Fome no retrato muda na hora.
+  - Livros, diários, cartas e mapas: o menu some enquanto a imagem e as mensagens aparecem,
+    e volta na lista de itens quando termina a leitura.
+  - Enquanto o evento roda, o menu fica travado: a tecla que fecha as mensagens não usa
+    outro item sem querer.
+
+Para não quebrar nada, antes de rodar o plugin confere cada comando do evento (e dos eventos
+que ele chama). Só roda no menu o que usa comandos que não dependem do mapa: mensagens,
+escolhas, interruptores, variáveis, imagens, sons, esperas, itens, estados, habilidades,
+fome e o balão de texto. Qualquer outra coisa faz o menu fechar como no original.
+
+Continuam fechando o menu (9 itens): Livro antigo, Tocha, Lanterna, Livro do esclarecimento,
+Cachimbo, Pergaminho vazio (de propósito), As passagens de Ma'habre, Serra de osso e Cubo
+das profundezas.
+
+Como usar
+---------
+  node corrigir.js            simula e mostra o que mudaria
+  node corrigir.js --gravar   grava no jogo instalado e no pacote (www/), com backup em backups/
+
+Pode rodar de novo quando quiser: o que já está instalado não muda.
