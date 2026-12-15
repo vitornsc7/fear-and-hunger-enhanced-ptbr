@@ -1,6 +1,6 @@
 # Fear & Hunger — Enhanced PT-BR
 
-Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720**, **nivelamento de áudio corrigido** e uma série de **correções de bugs** do jogo original.
+Tradução completa do **Fear & Hunger** para o português do Brasil, com **widescreen 1280x720** (e opção de **1280x800** ou da **resolução original**), **nivelamento de áudio corrigido** e uma série de **correções de bugs** do jogo original.
 
 A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em português de maneira fácil e de simples instalação.
 
@@ -16,6 +16,7 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 - [Padronização de nomes](#padronização-de-nomes)
 - [Pergaminho vazio e "Pergunte o que quiser" em português](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português)
 - [Widescreen: o que foi corrigido](#widescreen-o-que-foi-corrigido)
+- [Opção de resolução](#opção-de-resolução)
 - [Corrida e tocha](#corrida-e-tocha)
 - [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu)
 - [Correções de bugs do jogo](#correções-de-bugs-do-jogo)
@@ -45,12 +46,13 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Tradução PT-BR** | Todos os diálogos, escolhas, itens, habilidades, armas, armaduras, estados, inimigos, menus e termos do sistema. |
 | **Revisão completa** | Cerca de 96 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
-| **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português. |
+| **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português, e também no tamanho original para a opção de resolução original. |
 | **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. |
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas, e bordas suaves nos mapas menores que a tela. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
+| **Opção de resolução** | Em *Opções → Geral → Resolução* (e agora também na tela inicial): 1280x720, 1280x800 (telas 16:10, como a do Steam Deck) ou a tela original de 816x624. Veja [Opção de resolução](#opção-de-resolução). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
 | **Correções de bugs** | Correções do motor, de batalha, de itens, de mapas e da navegação da Hexen. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
-| **Corrida e tocha** | Segurar Shift faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
+| **Corrida e tocha** | Segurar Shift (X no controle de Xbox, Quadrado no de PlayStation) faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
 | **Itens no menu** | Comer, ler livros e usar a maioria dos itens não fecha mais o menu. Veja [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
@@ -148,7 +150,7 @@ O mod de widescreen original só muda a resolução do jogo e algumas imagens. T
 
 1. **Seleção de personagem**: retratos, molduras e caixa de descrição centralizados na tela.
 2. **História do personagem**: a caixa de texto ficava no meio da tela, o que é padrão do jogo, mas ficava feio na resolução 16x9; agora fica embaixo.
-3. **Mensagens rápidas de fundo preto**: ficavam muito em cima da caixa de diálogo; No jogo base, elas ficam encostadas na parte inferior da tela, então agora elas voltaram para a mesma distância do rodapé que no jogo original.
+3. **Mensagens rápidas de fundo preto**: ficavam muito em cima da caixa de diálogo; No jogo base, elas ficam encostadas na parte inferior da tela, então agora elas voltaram para a mesma distância do rodapé que no jogo original. Na batalha, voltaram a encostar no menu de batalha, como no original.
 4. **Vídeo de abertura**: era 816x624 com faixas pretas em volta; agora preenche a tela em 1280x720, com o áudio original.
 5. **Tela de salvar/carregar**: os personagens da equipe ficavam em cima das informações do save (isso acontece até no jogo original). Um plugin novo (`PTBR_TelaDeSave.js`) coloca o título à direita e os personagens lado a lado.
 6. **Modo janela**: ao sair da tela cheia, a janela abria com o tamanho antigo de 816x624; agora abre em 1280x720.
@@ -160,12 +162,28 @@ Detalhes em [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescree
 
 ---
 
+## Opção de resolução
+
+Em *Opções → Geral → Resolução* dá para escolher a tela do jogo. A troca vale na hora e fica salva nas configurações. A tela inicial voltou a ter **Opções** (o jogo original tinha tirado), então dá para escolher antes de começar.
+
+| Resolução | Como fica |
+|---|---|
+| **1280 x 720** | O padrão do patch (widescreen). |
+| **1280 x 800** | Para telas 16:10, como a do Steam Deck. O mapa ocupa a tela inteira e a interface (janelas, imagens, batalha) fica centralizada. As imagens que cobrem a tela (livros, Hexen, história do personagem, logo) são ampliadas até cobrir a altura, cortando um pouco das laterais. Em janela, a janela passa a ter 1280x800. |
+| **Original (816 x 624)** | A tela do jogo original. As imagens que o widescreen tinha redimensionado voltam ao tamanho original (as que têm texto foram traduzidas nesse tamanho também), o vídeo de abertura é o original e os ajustes feitos para o widescreen são desfeitos nesse modo. |
+
+Como a tradução teve as quebras de linha refeitas para a largura do widescreen, no modo original as mensagens que não cabem na caixa são requebradas na largura certa (seguindo para a próxima página se precisar), e as mensagens rápidas longas usam uma fonte um pouco menor. Em qualquer resolução, descrições de itens e escolhas que não cabem na caixa são reajustadas (algumas descrições tinham 3 linhas e a última ficava cortada).
+
+Também foram corrigidos bugs do RPG Maker que só apareciam fora de 1280x720 (janelas que se apagavam umas às outras nos menus, imagens e batalha que não desciam junto com a interface, detecção de tela cheia invertida). Detalhes em [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao).
+
+---
+
 ## Corrida e tocha
 
 Dois plugins novos, pequenos, que respeitam as regras do jogo original:
 
 1. **Corrida** (`PTBR_Corrida.js`)
-   - Segurar **Shift** (ou **X** no controle) faz o personagem **andar**. No original ele corria o tempo todo e não havia como andar devagar.
+   - Segurar **Shift** (ou **X** no controle de Xbox, **Quadrado** no de PlayStation) faz o personagem **andar**. No original ele corria o tempo todo e não havia como andar devagar.
    - Quem decide se dá para correr continua sendo o jogo: sem a habilidade **Corrida**, ou com uma perna faltando, o personagem só anda. A velocidade de corrida é a mesma do original.
 2. **Tocha sem braços** (`PTBR_TochaSemBracos.js`)
    - No original, perder os dois braços não apagava a tocha (a luz continuava até o tempo acabar) e dava para acender uma tocha nova mesmo sem braços.
@@ -247,6 +265,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das bordas de pedra (`PTBR_Colisao.js`). |
 | [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
 | [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa) | Instala o plugin das bordas suaves nos mapas menores que a tela. |
+| [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao) | Instala a opção de resolução (1280x720, 1280x800 e original) e copia as imagens e o vídeo do modo original. Usa o backup do jogo original (`_BACKUP original (antes do PTBR+Widescreen)`) ao lado da pasta do jogo. |
 | [`scripts de montagem/depuracao`](scripts%20de%20montagem/depuracao) | Só para testes: instala no jogo algumas teclas. **F6** teleporta pelos mapas que recebem as bordas suaves. **F7** grava o mapa e a posição atual num arquivo, para reportar bugs de mapa. **F8** dá um Pergaminho vazio (e a Pena, necessária para escrever). **F9** abre as perguntas aos novos deuses. **F10** ensina a habilidade Corrida. **F11** mostra a colisão por cima do mapa (verde anda, vermelho bloqueia, roxo evento), para achar paredes atravessáveis. Não vai no patch. |
 | [`scripts de montagem/traducao de imagens`](scripts%20de%20montagem/traducao%20de%20imagens) | Scripts usados para traduzir as imagens com a fonte do jogo. |
 | `scripts de montagem/build.js` | Monta o pacote juntando tradução, widescreen e imagens, e traduz os menus dos plugins. |
@@ -268,9 +287,11 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   correcoes de mapa/         correções de colisão dos mapas
   hexen/                     contador de almas e navegação da Hexen
   bordas do mapa/            bordas suaves nos mapas menores que a tela
+  resolucao/                 opção de resolução (1280x720, 1280x800 e original)
   depuracao/                 teclas de teste F6 a F11 (não vai no patch)
   traducao de imagens/       scripts de tradução das imagens
 imagens traduzidas (PNG)/    imagens traduzidas (fonte para o www/img)
+imagens resolucao original (PNG)/  imagens traduzidas no tamanho original (modo 816x624)
 ```
 
 O pacote pronto (pasta `www`) não fica no repositório: ele é publicado em [Releases](https://github.com/vitornsc7/fear-and-hunger-enhanced-ptbr/releases).
