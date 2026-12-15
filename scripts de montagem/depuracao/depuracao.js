@@ -1,14 +1,11 @@
-// Instala ou remove a depuração de posição (F7) SÓ no jogo instalado. Nunca vai para o pacote do patch.
-//
-// Uso:  node depuracao.js            (instala)
-//       node depuracao.js --remover  (remove)
-//
-// Como funciona: copia ptbr_depuracao.js para Fear & Hunger/www/js/ e acrescenta uma linha <script> no
-// www/index.html (arquivo que o pacote não tem e que nenhum outro script nosso mexe). Não toca em plugins.js,
-// mapas, saves nem texto. As posições ficam em Fear & Hunger/posicoes-bugs.txt.
 const fs = require('fs'), path = require('path');
 
-const JOGO = path.resolve(__dirname, '..', '..', '..', '..', 'www');
+const JOGO = (function () {
+  for (let d = __dirname; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'Game.exe')) && fs.existsSync(path.join(d, 'www', 'index.html'))) return path.join(d, 'www');
+    if (path.dirname(d) === d) throw new Error('Pasta do jogo (Game.exe + www/index.html) não encontrada acima de ' + __dirname);
+  }
+})();
 const INDEX = path.join(JOGO, 'index.html');
 const ALVO = path.join(JOGO, 'js', 'ptbr_depuracao.js');
 const TAG = '        <script type="text/javascript" src="js/ptbr_depuracao.js"></script>';
@@ -31,5 +28,5 @@ if (remover) {
     linhas.splice(i + 1, 0, TAG);
     fs.writeFileSync(INDEX, linhas.join(nl));
   }
-  console.log('Depuração instalada no jogo. Aperte F7 no mapa; posições em ' + path.join(path.dirname(JOGO), 'posicoes-bugs.txt'));
+  console.log('Depuração instalada no jogo. F7 posição, F8 pergaminho, F9 perguntar, F10 corrida (no mapa). Posições em ' + path.join(path.dirname(JOGO), 'posicoes-bugs.txt'));
 }

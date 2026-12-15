@@ -1,9 +1,4 @@
-// PTBR - depuração de posição (SÓ PARA TESTES, não faz parte do patch)
-// Aperte F7 no mapa: grava mapa, variação, posição e direção em posicoes-bugs.txt (pasta do Game.exe).
-// F8 no mapa: ganha 1 Pergaminho vazio (item 88), para testar o pergaminho.
-// F9 no mapa: abre o "Pergunte o que quiser" dos novos deuses (evento comum 188).
-// Instalado/removido por scripts de montagem/depuracao/depuracao.js (linha no www/index.html).
-(function() {
+(function () {
     var DIRS = { 2: 'baixo', 4: 'esquerda', 6: 'direita', 8: 'cima' };
     function dois(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -61,10 +56,21 @@
         $gameTemp.reserveCommonEvent(188);
     }
 
-    document.addEventListener('keydown', function(ev) {
+    function darCorrida() {
+        if (!livreNoMapa()) return;
+        var lider = $gameParty.leader(), corrida = $dataSkills[71];
+        if (!lider || !corrida) return;
+        if (lider.isLearnedSkill(71)) { avisar(lider.name() + " já sabe " + corrida.name); return; }
+        lider.learnSkill(71);
+        $gamePlayer.refresh();
+        avisar(lider.name() + " aprendeu " + corrida.name);
+    }
+
+    document.addEventListener('keydown', function (ev) {
         if (ev.repeat) return;
         if (ev.keyCode === 118) { ev.preventDefault(); gravar(); }        // F7
         if (ev.keyCode === 119) { ev.preventDefault(); darPergaminho(); } // F8
         if (ev.keyCode === 120) { ev.preventDefault(); perguntar(); }     // F9
+        if (ev.keyCode === 121) { ev.preventDefault(); darCorrida(); }    // F10
     });
 })();
