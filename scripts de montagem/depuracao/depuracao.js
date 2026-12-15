@@ -28,5 +28,5 @@ if (remover) {
     linhas.splice(i + 1, 0, TAG);
     fs.writeFileSync(INDEX, linhas.join(nl));
   }
-  console.log('Depuração instalada no jogo. F7 posição, F8 pergaminho, F9 perguntar, F10 corrida (no mapa). Posições em ' + path.join(path.dirname(JOGO), 'posicoes-bugs.txt'));
+  console.log('Depuração instalada no jogo. F6 mapas com bordas, F7 posição, F8 pergaminho, F9 perguntar, F10 corrida, F11 colisão (no mapa). Posições em ' + path.join(path.dirname(JOGO), 'posicoes-bugs.txt'));
 }

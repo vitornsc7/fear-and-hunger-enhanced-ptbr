@@ -1,0 +1,27 @@
+HEXEN
+=====
+
+PTBR_Hexen.js corrige duas coisas na tela da Hexen (árvore de habilidades):
+
+  1. Contador de Almas menores
+     - "Almas menores" é mais comprido que "Lesser souls" e os números (x=750 e 763) caíam em cima
+       do fim da palavra. Agora os números ficam depois do texto (que termina em x=1025), em 80% do
+       tamanho, para terem a altura das letras, e na mesma linha de base.
+     - O ícone da alma também fica em 80%, centralizado na altura do texto.
+
+  2. Navegação entre as habilidades
+     - Os eventos da Hexen (os mesmos nos 9 mapas que têm uma) leem as teclas com a condição
+       "Botão pressionado", que só olha o frame da checagem, e esperam 3 + 6 frames entre uma
+       checagem e outra. Um toque rápido se perdia (tinha que apertar de novo) e segurar a seta
+       andava a cada ciclo (rápido demais).
+     - Com a Hexen aberta (switch 1210), cada toque fica guardado até o evento ler; segurar uma
+       seta repete no ritmo dos menus (24 frames, depois a cada 6). OK e cancelar contam uma vez
+       por toque. Teclas apertadas com mensagem na tela (o "Sim/Não" da compra) não contam.
+     - As esperas do evento das setas caem para 1 frame, para o cursor responder na hora.
+
+Não mexe em mapas nem em eventos: tudo é feito pelo plugin.
+
+Como usar
+---------
+  node corrigir.js            simula e mostra o que mudaria
+  node corrigir.js --gravar   grava no jogo instalado (e no pacote www/, se existir), com backup em backups/

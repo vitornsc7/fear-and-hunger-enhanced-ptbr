@@ -1,0 +1,22 @@
+BORDAS DO MAPA
+==============
+
+PTBR_BordasDoMapa.js suaviza as bordas dos mapas menores que a tela 1280x720.
+
+  - Os mapas do original com 17 tiles de largura (816 px, a tela antiga) ficam centralizados
+    no widescreen com faixas vazias dos lados. O mapa terminava numa linha dura contra o preto,
+    ou contra a névoa, que passa por cima de tudo (ex.: Map128, Pátio do nível 1).
+  - Agora as bordas escurecem até o preto numa faixa de 64 px (FAIXA no plugin), com curva
+    suave. A máscara fica abaixo da névoa, então a névoa continua por cima sem corte. Imagens e
+    janelas ficam por cima e não mudam.
+  - Vale para os mapas sem loop menores que a tela na largura ou na altura, menos os da lista
+    IGNORAR (7, 10, 13, 32, 54, 64, 72 e 186, escolhidos olhando no jogo).
+  - COR troca a cor da borda por mapa. Map138 (Dream_final) é todo coberto por um tile branco
+    (251 do Fortress_B, camada 3), então lá a borda é branca e a tela inteira fica branca.
+    Mapas com fundo de parallax ficam de fora (o fundo preenche a tela de propósito). Para tirar
+    um mapa, ponha o número em IGNORAR no plugin.
+
+Como usar
+---------
+  node corrigir.js            simula e mostra o que mudaria
+  node corrigir.js --gravar   grava no jogo instalado (e no pacote www/, se existir), com backup em backups/
