@@ -20,6 +20,8 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 - [Corrida e tocha](#corrida-e-tocha)
 - [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu)
 - [Cama e cara ou coroa](#cama-e-cara-ou-coroa)
+- [Último suspiro dos inimigos](#último-suspiro-dos-inimigos)
+- [Efeitos de filtro](#efeitos-de-filtro)
 - [Correções de bugs do jogo](#correções-de-bugs-do-jogo)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Para quem quer contribuir: ferramentas](#para-quem-quer-contribuir-ferramentas)
@@ -56,6 +58,8 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Corrida e tocha** | Segurar Shift (X no controle de Xbox, Quadrado no de PlayStation) faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
 | **Itens no menu** | Comer, ler livros e usar a maioria dos itens não fecha mais o menu. Veja [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu). |
 | **Cama e moeda** | A cama só pede cara ou coroa se ainda houver um monstro vivo que possa te acordar, e a moeda aparece também em lugares escuros. Veja [Cama e cara ou coroa](#cama-e-cara-ou-coroa). |
+| **Último suspiro** | Arrancar a cabeça mata o inimigo na hora, e quem ainda vai atacar antes de morrer avisa: "Guarda dá seu último suspiro...". Veja [Último suspiro](#último-suspiro-dos-inimigos). |
+| **Efeitos de filtro** | A opção *Efeitos de Filtro* funciona, com os efeitos centralizados no widescreen. Veja [Efeitos de filtro](#efeitos-de-filtro). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
 ---
@@ -226,6 +230,33 @@ Detalhes em [`scripts de montagem/cama`](scripts%20de%20montagem/cama) e [`scrip
 
 ---
 
+## Último suspiro dos inimigos
+
+No jogo original, muitos inimigos que morrem pela cabeça ou pelo tronco só caem no fim do turno. Até lá, as partes que sobraram ainda atacam, sem nenhum aviso, e parece que o jogo errou: o Guarda sem cabeça, por exemplo, ainda batia. O plugin `PTBR_UltimoSuspiro.js` deixa a regra clara:
+
+- **Perdeu a cabeça**: o inimigo morre na hora, sem atacar.
+- **Morreu de outro jeito** (pelo tronco, por exemplo) e ainda pode agir: aparece a mensagem *"Guarda dá seu último suspiro..."*, com o nome do inimigo, ele ataca e morre no fim do turno, como no original. Se nenhuma parte dele pode agir, a mensagem não aparece.
+- **D'arce** segue a mesma regra. No original, destruir o tronco dela matava na hora.
+- Inimigos que continuam lutando sem a cabeça (como o Prisioneiro e o Homem sangrento) não mudam. Os que já morriam na hora também não.
+- O aviso *"continua lutando, mesmo sem a cabeça!"* não aparece mais quando o inimigo já morreu.
+
+Detalhes em [`scripts de montagem/ultimo suspiro`](scripts%20de%20montagem/ultimo%20suspiro).
+
+---
+
+## Efeitos de filtro
+
+O jogo original tem efeitos visuais em 37 mapas (Ma'habre, Templo do Tormento, Rondon, sonhos e outros): borrão nas bordas da tela, cores deslocadas nos contornos, ajuste de cor e raios de luz. Eles são ligados em *Opções → Geral → Efeitos de Filtro*, que vem desligada por padrão. Só um mapa de Ma'habre usa os efeitos sempre.
+
+- Nas versões anteriores deste patch, um erro no `FilterController.js` impedia o plugin de carregar, e a opção não fazia nada. Foi corrigido.
+- As posições dos efeitos foram feitas para a tela de 816x624, e no widescreen o lado direito da tela ficaria todo borrado. O plugin `PTBR_Filtros.js` centraliza o borrão e a luz em 1280x720 e 1280x800. Na resolução original nada muda.
+
+Os efeitos usam mais a placa de vídeo. Se o jogo ficar lento nesses mapas, desligue a opção.
+
+Detalhes em [`scripts de montagem/filtros`](scripts%20de%20montagem/filtros).
+
+---
+
 ## Correções de bugs do jogo
 
 ### Do *Fear & Hunger Bug Fix Mod* (Frapollo94)
@@ -284,6 +315,8 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
 | [`scripts de montagem/cama`](scripts%20de%20montagem/cama) | Instala o plugin que tira a moeda da cama quando os monstros dela já morreram. |
 | [`scripts de montagem/moeda`](scripts%20de%20montagem/moeda) | Instala o plugin que mostra a moeda do cara ou coroa no escuro. |
+| [`scripts de montagem/ultimo suspiro`](scripts%20de%20montagem/ultimo%20suspiro) | Instala o plugin do último suspiro dos inimigos. |
+| [`scripts de montagem/filtros`](scripts%20de%20montagem/filtros) | Conserta o plugin dos efeitos de filtro e instala o que centraliza os efeitos no widescreen. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das paredes atravessáveis (`PTBR_Colisao.js`). |
 | [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
@@ -310,6 +343,8 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   itens no menu/             comida e livros sem fechar o menu
   cama/                      cama sem moeda quando os monstros já morreram
   moeda/                     moeda do cara ou coroa visível no escuro
+  ultimo suspiro/            aviso do último suspiro e morte na hora sem a cabeça
+  filtros/                   efeitos de filtro funcionando no widescreen
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
   correcoes de mapa/         correções de colisão dos mapas
   hexen/                     contador de almas e navegação da Hexen

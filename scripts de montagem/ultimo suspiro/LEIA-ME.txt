@@ -1,0 +1,35 @@
+ÚLTIMO SUSPIRO
+==============
+
+Como funciona no jogo original
+------------------------------
+  - Cada batalha confere se a cabeça ou o tronco do inimigo foi destruído. Em quase todas,
+    isso acontece logo depois do golpe, e ele morre na hora. Em algumas, só no fim do
+    turno: até lá, as partes que sobraram ainda atacam ("last breath").
+  - Nada na tela avisava disso, e acontecia até com a cabeça arrancada.
+
+O que muda (PTBR_UltimoSuspiro.js)
+----------------------------------
+  - Cabeça arrancada: morre na hora, sem último ataque e sem mensagem. O Crow Mauler de
+    duas cabeças só morre assim quando perde as duas.
+    Vale para: Guarda (e infectado), Guarda com balista, Guarda de elite, Crow Mauler,
+    Esqueleto, Atormentado, Senhor das moscas (e infectado), Praga, Mago-lagarto amarelo,
+    D'arce e Habitante das cavernas (a da batalha 42).
+  - Morte por outra causa (tronco, asas...): o último ataque continua, e antes dele aparece
+    "Guarda dá seu último suspiro...", com o nome do inimigo. Se nenhuma parte puder mais
+    agir naquele turno, a mensagem não aparece.
+  - D'arce: o tronco matava na hora e a cabeça não. Agora segue a mesma regra dos outros.
+  - Quem segue lutando sem a cabeça (Prisioneiro, Homem sangrento) continua assim.
+    O aviso "continua lutando, mesmo sem a cabeça!" não aparece mais quando ele já morreu
+    pelo tronco.
+  - Quem já morria na hora pelo tronco continua morrendo na hora.
+
+Os membros cortados no mesmo turno em que a cabeça cai são registrados antes da morte,
+porque o mapa usa isso para mostrar o corpo. O Troops.json não é alterado: o plugin ajusta
+as batalhas quando o jogo abre.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)

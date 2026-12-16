@@ -1,0 +1,17 @@
+EFEITOS DE FILTRO
+=================
+
+O FilterController.js tinha uma linha solta ("setfilter 0 0 0 0"), que não existe
+no jogo original. Ela é um erro de sintaxe e impedia o plugin inteiro de carregar,
+então a opção "Efeitos de Filtro" não fazia nada.
+
+O corrigir.js:
+  - tira essa linha (o arquivo volta a ser igual ao original);
+  - instala o PTBR_Filtros.js, que centraliza o borrão das bordas e os raios de luz
+    nas resoluções 1280 x 720 e 1280 x 800. As posições do jogo original foram
+    feitas para 816 x 624. Na resolução Original nada muda.
+
+Uso:
+  node corrigir.js                       simula, não grava nada
+  node corrigir.js --so-jogo --gravar    grava só no jogo instalado
+  node corrigir.js --gravar              grava no jogo e no pacote
