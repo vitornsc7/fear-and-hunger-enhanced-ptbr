@@ -1,0 +1,456 @@
+[
+ {
+  "id": "item:5",
+  "ingredientes": [
+   {
+    "id": "item:7",
+    "quantidade": 1
+   },
+   {
+    "id": "item:27",
+    "quantidade": 1
+   },
+   {
+    "id": "item:8",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:7",
+   "item:8",
+   "item:27"
+  ]
+ },
+ {
+  "id": "item:8",
+  "ingredientes": [
+   {
+    "id": "armadura:7",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:136"
+  ]
+ },
+ {
+  "id": "item:10",
+  "ingredientes": [
+   {
+    "id": "item:11",
+    "quantidade": 1
+   },
+   {
+    "id": "item:12",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:13"
+  ]
+ },
+ {
+  "id": "item:14",
+  "ingredientes": [
+   {
+    "id": "item:15",
+    "quantidade": 1
+   },
+   {
+    "id": "item:16",
+    "quantidade": 1
+   },
+   {
+    "id": "item:17",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:28",
+  "ingredientes": [
+   {
+    "id": "item:95",
+    "quantidade": 2
+   }
+  ],
+  "livros": [
+   "item:133"
+  ]
+ },
+ {
+  "id": "item:41",
+  "ingredientes": [
+   {
+    "id": "item:43",
+    "quantidade": 1
+   },
+   {
+    "id": "item:42",
+    "quantidade": 1
+   },
+   {
+    "id": "item:17",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:52",
+  "ingredientes": [
+   {
+    "id": "item:28",
+    "quantidade": 1
+   },
+   {
+    "id": "item:53",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:13"
+  ]
+ },
+ {
+  "id": "item:53",
+  "ingredientes": [
+   {
+    "id": "item:28",
+    "quantidade": 1
+   },
+   {
+    "id": "item:54",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:13"
+  ]
+ },
+ {
+  "id": "item:55",
+  "ingredientes": [
+   {
+    "id": "item:11",
+    "quantidade": 1
+   },
+   {
+    "id": "item:34",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:56"
+  ]
+ },
+ {
+  "id": "item:61",
+  "ingredientes": [
+   {
+    "id": "item:28",
+    "quantidade": 1
+   },
+   {
+    "id": "item:33",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:13"
+  ]
+ },
+ {
+  "id": "item:62",
+  "ingredientes": [
+   {
+    "id": "item:16",
+    "quantidade": 1
+   },
+   {
+    "id": "item:15",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:63",
+  "ingredientes": [
+   {
+    "id": "item:42",
+    "quantidade": 1
+   },
+   {
+    "id": "item:64",
+    "quantidade": 1
+   },
+   {
+    "id": "item:65",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:67",
+  "ingredientes": [
+   {
+    "id": "item:28",
+    "quantidade": 2
+   }
+  ],
+  "livros": [
+   "item:89"
+  ]
+ },
+ {
+  "id": "item:70",
+  "ingredientes": [
+   {
+    "id": "item:69",
+    "quantidade": 1
+   },
+   {
+    "id": "item:17",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:78",
+  "ingredientes": [
+   {
+    "id": "item:54",
+    "quantidade": 1
+   },
+   {
+    "id": "item:33",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:13"
+  ]
+ },
+ {
+  "id": "item:79",
+  "ingredientes": [
+   {
+    "id": "item:11",
+    "quantidade": 1
+   },
+   {
+    "id": "item:71",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:89"
+  ]
+ },
+ {
+  "id": "item:90",
+  "ingredientes": [
+   {
+    "id": "item:78",
+    "quantidade": 1
+   },
+   {
+    "id": "item:61",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:89"
+  ]
+ },
+ {
+  "id": "item:134",
+  "ingredientes": [
+   {
+    "id": "item:95",
+    "quantidade": 1
+   },
+   {
+    "id": "item:132",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:133"
+  ]
+ },
+ {
+  "id": "item:135",
+  "ingredientes": [
+   {
+    "id": "item:94",
+    "quantidade": 1
+   },
+   {
+    "id": "item:132",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:133"
+  ]
+ },
+ {
+  "id": "item:168",
+  "ingredientes": [
+   {
+    "id": "item:65",
+    "quantidade": 3
+   }
+  ],
+  "livros": [
+   "item:3"
+  ]
+ },
+ {
+  "id": "item:187",
+  "ingredientes": [
+   {
+    "id": "item:184",
+    "quantidade": 1
+   },
+   {
+    "id": "item:185",
+    "quantidade": 1
+   },
+   {
+    "id": "item:186",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:184",
+   "item:185",
+   "item:186"
+  ]
+ },
+ {
+  "id": "item:190",
+  "ingredientes": [
+   {
+    "id": "item:191",
+    "quantidade": 1
+   },
+   {
+    "id": "item:192",
+    "quantidade": 1
+   },
+   {
+    "id": "item:193",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:191",
+   "item:192",
+   "item:193"
+  ]
+ },
+ {
+  "id": "item:198",
+  "ingredientes": [
+   {
+    "id": "item:15",
+    "quantidade": 1
+   },
+   {
+    "id": "item:16",
+    "quantidade": 1
+   },
+   {
+    "id": "item:17",
+    "quantidade": 1
+   }
+  ],
+  "livros": []
+ },
+ {
+  "id": "item:209",
+  "ingredientes": [
+   {
+    "id": "item:43",
+    "quantidade": 1
+   },
+   {
+    "id": "item:42",
+    "quantidade": 1
+   },
+   {
+    "id": "item:17",
+    "quantidade": 1
+   }
+  ],
+  "livros": []
+ },
+ {
+  "id": "armadura:5",
+  "ingredientes": [
+   {
+    "id": "item:46",
+    "quantidade": 2
+   }
+  ],
+  "livros": [
+   "item:47"
+  ]
+ },
+ {
+  "id": "armadura:6",
+  "ingredientes": [
+   {
+    "id": "item:45",
+    "quantidade": 2
+   }
+  ],
+  "livros": [
+   "item:47"
+  ]
+ },
+ {
+  "id": "armadura:32",
+  "ingredientes": [
+   {
+    "id": "item:26",
+    "quantidade": 1
+   },
+   {
+    "id": "item:27",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:170"
+  ]
+ },
+ {
+  "id": "armadura:48",
+  "ingredientes": [
+   {
+    "id": "item:151",
+    "quantidade": 1
+   }
+  ],
+  "livros": [
+   "item:47"
+  ]
+ }
+]

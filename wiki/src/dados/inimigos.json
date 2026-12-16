@@ -1,0 +1,2935 @@
+{
+ "guarda": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Ferrão",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Retalhar",
+   "Impulso do ferrão",
+   "O ferrão está pulsando..."
+  ],
+  "locais": [
+   "entrada",
+   "hall-interno",
+   "prisoes",
+   "catacumbas"
+  ]
+ },
+ "guarda-balista": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Balista",
+    "vida": 300,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Ferrão",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Impulso do ferrão",
+   "O ferrão está pulsando..."
+  ],
+  "locais": [
+   "prisoes",
+   "minas-profundas"
+  ]
+ },
+ "guarda-de-elite": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 2300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 400,
+    "evasao": "55%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Ferrão",
+    "vida": 400,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Investir",
+   "Estrela-d'alva",
+   "Retalhar",
+   "Impulso do ferrão",
+   "O ferrão está pulsando..."
+  ],
+  "locais": [
+   "hall-interno",
+   "prisoes",
+   "porao",
+   "catacumbas"
+  ]
+ },
+ "prisioneiro": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Mordida sórdida",
+   "O carniçal te olha profundamente com seus olhos de peixe morto...",
+   "Arranhar"
+  ],
+  "locais": [
+   "entrada",
+   "prisoes"
+  ]
+ },
+ "borboleta": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "A criatura parece tensa e estressada..."
+  ],
+  "locais": [
+   "entrada",
+   "patio"
+  ]
+ },
+ "sacerdote": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "O sacerdote agita sua lanterna...",
+   "Lanterna"
+  ],
+  "locais": [
+   "hall-interno",
+   "mahabre"
+  ]
+ },
+ "hidra-humana": {
+  "partes": [
+   {
+    "nome": "Cabeça 1",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 2",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 3",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 4",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 5",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 6",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 7",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça 8",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [],
+  "locais": [
+   "hall-interno"
+  ]
+ },
+ "trortur": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "50%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Arranhar"
+  ],
+  "locais": [
+   "hall-interno"
+  ]
+ },
+ "mago-degolado": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 9000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "O mago degolado ri de você."
+  ],
+  "locais": [
+   "poco-de-sangue"
+  ]
+ },
+ "dentes-de-serra": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Patas dianteiras",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Patas traseiras",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "Morder"
+  ],
+  "locais": [
+   "entrada",
+   "patio",
+   "templo-dourado"
+  ]
+ },
+ "ser-seymor": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 3000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 200,
+    "evasao": "55%",
+    "fraqueza": "contusão (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Claymore",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "contusão (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+10%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Investir",
+   "Rasteira vertical",
+   "Rasteira horizontal"
+  ],
+  "locais": [
+   "hall-interno",
+   "porao"
+  ]
+ },
+ "isayah": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 2300,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "85%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Lâmina oculta",
+    "vida": 400,
+    "evasao": "85%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Soco"
+  ],
+  "locais": [
+   "entrada",
+   "antiga-cidade"
+  ]
+ },
+ "homem-lagarto": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1700,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cauda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Língua envenenada",
+   "O homem-lagarto está lambendo seus lábios...",
+   "Escudos",
+   "Espada bruta",
+   "Baixa rasteira",
+   "O homem-lagarto está exibindo suas artes marciais.",
+   "Açoite de cauda"
+  ],
+  "locais": [
+   "poco-de-sangue",
+   "minas",
+   "minas-profundas"
+  ]
+ },
+ "gnomo-das-cavernas": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Roer"
+  ],
+  "locais": [
+   "prisoes",
+   "cavernas"
+  ]
+ },
+ "mae-das-cavernas": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Asa direita",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Asa esquerda",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Seios",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Corpo",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante",
+   "cortante"
+  ],
+  "acoes": [
+   "Mordida de um dente",
+   "A Mãe das Cavernas está balançando sua cabeça...",
+   "Roer"
+  ],
+  "locais": [
+   "cavernas"
+  ]
+ },
+ "moonless-loba": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Pata 1",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Pata 2",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Pata 3",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Pata 4",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Morder",
+   "Uivar"
+  ],
+  "locais": [
+   "cavernas"
+  ]
+ },
+ "velho-cavaleiro": {
+  "partes": [
+   {
+    "nome": "Tanga",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Armadura",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Capacete",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Corpo",
+    "vida": 10000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "contusão (−100%), cortante (−100%), perfurante (−100%), fogo (−100%), sanguessuga (−100%)"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Rasteira vertical",
+   "Rasteira horizontal"
+  ],
+  "locais": [
+   "minas"
+  ]
+ },
+ "cavaleiro-espectral": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 10000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "contusão (−100%), cortante (−100%), perfurante (−100%), fogo (−100%), sanguessuga (−100%)"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "Rasteira horizontal",
+   "Rasteira vertical"
+  ],
+  "locais": [
+   "minas"
+  ]
+ },
+ "mago-amarelo": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "Enxame de gafanhotos",
+   "O mago amarelo faz sinais mágicos com as mãos..."
+  ],
+  "locais": [
+   "minas",
+   "minas-profundas"
+  ]
+ },
+ "espreitador": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Chifre",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Mordida sórdida",
+   "Golpe crítico"
+  ],
+  "locais": [
+   "minas",
+   "catacumbas"
+  ]
+ },
+ "habitante-das-cavernas": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Pênis",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Esmagamento de Pedra"
+  ],
+  "locais": [
+   "minas-profundas"
+  ]
+ },
+ "cobra-salmao": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 1200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 800,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 800,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Língua",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho",
+    "vida": 150,
+    "evasao": "40%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Cabeçada",
+   "Esmagar",
+   "Cobra-salmão está ficando tensa...",
+   "A Cobra-Salmão está incerta de sua posição..."
+  ],
+  "locais": [
+   "minas"
+  ]
+ },
+ "espectro-de-minerador": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 450,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "contusão (−100%), cortante (−100%), perfurante (−100%), fogo (−100%), sanguessuga (−100%)"
+   }
+  ],
+  "fraquezas": [
+   "sobrenatural"
+  ],
+  "acoes": [
+   "Ruina"
+  ],
+  "locais": [
+   "porao",
+   "minas-profundas"
+  ]
+ },
+ "murmuradora": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 250,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 250,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+25%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "A cabeça do murmuradora está pulsando...",
+   "Vínculo de alma",
+   "Toque arrepiante"
+  ],
+  "locais": [
+   "matagal"
+  ]
+ },
+ "murmuradora-maior": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 400,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 400,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Eco vazio",
+   "Chama verde",
+   "A cabeça do murmuradora está pulsando...",
+   "Vínculo de alma"
+  ],
+  "locais": [
+   "matagal",
+   "grande-biblioteca"
+  ]
+ },
+ "crow-mauler": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 500,
+    "evasao": "85%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "Espancar"
+  ],
+  "locais": [
+   "entrada",
+   "hall-interno",
+   "patio",
+   "poco-de-sangue",
+   "prisoes",
+   "porao",
+   "minas",
+   "minas-profundas",
+   "catacumbas",
+   "a-manopla",
+   "mahabre",
+   "o-vazio"
+  ]
+ },
+ "espectro-assassino": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "contusão (−100%), cortante (−100%), perfurante (−100%), fogo (−100%), sanguessuga (−100%)"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [],
+  "locais": [
+   "entrada",
+   "hall-interno",
+   "patio",
+   "poco-de-sangue",
+   "prisoes",
+   "porao",
+   "minas",
+   "minas-profundas",
+   "matagal",
+   "catacumbas",
+   "antiga-cidade",
+   "tumba-dos-deuses",
+   "grande-biblioteca"
+  ]
+ },
+ "shakespeare-de-aco": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 2300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 500,
+    "evasao": "55%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 150,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 150,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Esmago de lanterna"
+  ],
+  "locais": [
+   "porao"
+  ]
+ },
+ "esqueleto": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "50%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Investir",
+   "Arranhar",
+   "Chute de esqueleto"
+  ],
+  "locais": [
+   "prisoes",
+   "porao",
+   "catacumbas",
+   "antiga-cidade"
+  ]
+ },
+ "maneba": {
+  "partes": [
+   {
+    "nome": "Cabeça",
+    "vida": 1000,
+    "evasao": "15%",
+    "fraqueza": "perfurante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo 1",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo 2",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo 3",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante",
+   "cortante"
+  ],
+  "acoes": [
+   "Injetar",
+   "Maneba te encara sem expressão...",
+   "Chicote",
+   "Os tentáculos de Maneba estão balançando."
+  ],
+  "locais": [
+   "porao",
+   "antiga-cidade",
+   "tumba-dos-deuses",
+   "templo-do-tormento"
+  ]
+ },
+ "atormentado": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 500,
+    "evasao": "85%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Correntes do tormento",
+   "O braço esquerdo contrai...",
+   "Agredir"
+  ],
+  "locais": [
+   "catacumbas",
+   "templo-do-tormento"
+  ]
+ },
+ "homem-vermelho": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 1200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Grito aterrorizante",
+   "O Homem vermelho respira profundamente...",
+   "Compreensão avermelhada",
+   "O Homem vermelho está tocando seus dedos."
+  ],
+  "locais": [
+   "tumba-dos-deuses",
+   "templo-do-tormento"
+  ]
+ },
+ "coletor": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "85%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Meio da perna",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Saco de pele",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Investir",
+   "O Coletor assobia...",
+   "O Coletor sorri para você.",
+   "O Coletor gentilmente te acaricia."
+  ],
+  "locais": [
+   "mahabre"
+  ]
+ },
+ "utero": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 4000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Corpo",
+    "vida": 2300,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Garra enferrujada",
+   "Juntas deslocáveis"
+  ],
+  "locais": [
+   "mahabre"
+  ]
+ },
+ "embriao": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 900,
+    "evasao": "5%",
+    "fraqueza": "contusão (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Facadas criticas",
+   "Facada"
+  ],
+  "locais": [
+   "grande-biblioteca"
+  ]
+ },
+ "senhor-das-moscas": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 2800,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 400,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 400,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "Investir",
+   "Mal hálito",
+   "O ladrão inclina sua cabeça curiosamente...",
+   "Palma peluda"
+  ],
+  "locais": [
+   "antiga-cidade"
+  ]
+ },
+ "escaravelho": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "sobrenatural"
+  ],
+  "acoes": [
+   "Cutuca"
+  ],
+  "locais": [
+   "antiga-cidade"
+  ]
+ },
+ "aranha-das-cavernas": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "Mordida de aranha"
+  ],
+  "locais": [
+   "antiga-cidade",
+   "templo-do-tormento"
+  ]
+ },
+ "bruxa-negra": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1300,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "Faca ritualística",
+   "Orbe negro"
+  ],
+  "locais": [
+   "porao",
+   "antiga-cidade",
+   "grande-biblioteca"
+  ]
+ },
+ "sem-nome": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 6000,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 1800,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "sobrenatural"
+  ],
+  "acoes": [
+   "Investir",
+   "Esmagar"
+  ],
+  "locais": [
+   "antiga-cidade"
+  ]
+ },
+ "velho-guardiao": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 2400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 1400,
+    "evasao": "5%",
+    "fraqueza": "sobrenatural (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "sobrenatural"
+  ],
+  "acoes": [
+   "Investir",
+   "Esmagar",
+   "O guardião joga uma rocha em você!"
+  ],
+  "locais": [
+   "antiga-cidade"
+  ]
+ },
+ "anjo-branco": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 500,
+    "evasao": "85%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Coração",
+    "vida": 200,
+    "evasao": "85%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Investir",
+   "Única lâmina",
+   "O braço está contraindo inquietamente.",
+   "O coração está batendo lentamente..."
+  ],
+  "locais": [
+   "mahabre",
+   "antiga-cidade"
+  ]
+ },
+ "seril": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 4000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 500,
+    "evasao": "55%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 450,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 350,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 50,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 50,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Investir",
+   "Golpe cruzado"
+  ],
+  "locais": [
+   "antiga-cidade"
+  ]
+ },
+ "homem-sangrento": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 1200,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Mordida sórdida",
+   "O carniçal te olha profundamente com seus olhos de peixe morto...",
+   "Arranhar"
+  ],
+  "locais": [
+   "antiga-cidade",
+   "tumba-dos-deuses"
+  ]
+ },
+ "ladrao-de-corpos": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 2300,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito 1",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito 2",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo 1",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo 2",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Dardo de paralisia",
+   "Golpe crítico",
+   "Dardo tóxico"
+  ],
+  "locais": [
+   "antiga-cidade",
+   "tumba-dos-deuses"
+  ]
+ },
+ "dama-da-lua": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [],
+  "locais": [
+   "tumba-dos-deuses"
+  ]
+ },
+ "valteil": {
+  "partes": [
+   {
+    "nome": "Cabeça",
+    "vida": 7000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Lado direito do cérebro",
+    "vida": 2500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cérebro esquerdo",
+    "vida": 2500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Terceiro olho",
+    "vida": 1500,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante",
+   "perfurante"
+  ],
+  "acoes": [
+   "O cérebro direito tenta propor formas criativas para o combate...",
+   "O cérebro direito manda um sinal para a cabeça...",
+   "O cérebro esquerdo manda um sinal para a cabeça...",
+   "O cérebro esquerdo está calculando a situação..."
+  ],
+  "locais": [
+   "grande-biblioteca"
+  ]
+ },
+ "francois": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 4000,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 1000,
+    "evasao": "100%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 800,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 800,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 250,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 250,
+    "evasao": "5%",
+    "fraqueza": "perfurante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "perfurante"
+  ],
+  "acoes": [
+   "Investir",
+   "Cutelo",
+   "Truque de piromancia"
+  ],
+  "locais": [
+   "templo-dourado"
+  ]
+ },
+ "rei-amarelo": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 8000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 3500,
+    "evasao": "100%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cobra",
+    "vida": 2000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Corpo",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Orbe negro",
+   "Convocar Asterisco",
+   "Sussurros de cura",
+   "Cutuca",
+   "O asterisco está flutuando parado no ar..."
+  ],
+  "locais": [
+   "o-vazio"
+  ]
+ },
+ "guarda-moonless": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 2600,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Investir",
+   "Boca escancarada",
+   "Retalhar"
+  ],
+  "locais": [
+   "minas-profundas",
+   "a-manopla",
+   "antiga-cidade"
+  ]
+ },
+ "mago-lagarto-amarelo": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 3900,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 400,
+    "evasao": "55%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 750,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 750,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cauda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo"
+  ],
+  "acoes": [
+   "Espada bruta",
+   "Baixa rasteira",
+   "O homem-lagarto está exibindo suas artes marciais.",
+   "Enxame de gafanhotos",
+   "O mago amarelo faz sinais mágicos com as mãos...",
+   "Flagelo",
+   "Açoite de cauda"
+  ],
+  "locais": [
+   "a-manopla"
+  ]
+ },
+ "vestigios-de-gro-goroth": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 10000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 3000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 3000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho 1",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho 2",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho 3",
+    "vida": 300,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho 4",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Olho 5",
+    "vida": 100,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "Investir",
+   "Olhar ardente",
+   "Gro-goroth está respirando profundamente...",
+   "Garra de um deus"
+  ],
+  "locais": [
+   "a-manopla"
+  ]
+ },
+ "deus-do-medo-e-da-fome": {
+  "partes": [
+   {
+    "nome": "Corpo",
+    "vida": 10000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [],
+  "locais": [
+   "a-manopla"
+  ]
+ },
+ "vestigios-de-sylvian": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 10000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo esquerdo 1",
+    "vida": 2000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo esquerdo 2",
+    "vida": 1500,
+    "evasao": "5%",
+    "fraqueza": "cortante (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo direito 1",
+    "vida": 2000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tentáculo direito 2",
+    "vida": 1500,
+    "evasao": "5%",
+    "fraqueza": "cortante (+10%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 5000,
+    "evasao": "55%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Tumor",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Acerto com tentáculo",
+   "O tentáculo está balançando numa forma errônea...",
+   "Chicoteamento com tentáculo"
+  ],
+  "locais": [
+   "o-vazio"
+  ]
+ },
+ "praga": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 3000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 20,
+    "evasao": "55%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Ala direita",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Ala esquerda",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Foice de asa"
+  ],
+  "locais": [
+   "o-vazio"
+  ]
+ },
+ "praga-maior": {
+  "partes": [
+   {
+    "nome": "Tronco",
+    "vida": 8000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça",
+    "vida": 2000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 500,
+    "evasao": "5%",
+    "fraqueza": "contusão (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 1000,
+    "evasao": "5%",
+    "fraqueza": "contusão (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "contusão"
+  ],
+  "acoes": [
+   "Mordida",
+   "Pisão"
+  ],
+  "locais": [
+   "o-vazio"
+  ]
+ },
+ "moldado": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 3000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 20,
+    "evasao": "5%",
+    "fraqueza": "cortante (+20%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "cortante"
+  ],
+  "acoes": [
+   "Ataque desajeitado",
+   "O moldado se contorce em dor..."
+  ],
+  "locais": [
+   "o-vazio"
+  ]
+ },
+ "senhora-escalpeladora": {
+  "partes": [
+   {
+    "nome": "Braço direito",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço do meio",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 270,
+    "evasao": "5%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Máscara do mercenário",
+    "vida": 270,
+    "evasao": "80%",
+    "fraqueza": "fogo (+15%)",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Corpo",
+    "vida": 6000,
+    "evasao": "5%",
+    "fraqueza": "cortante (+15%)",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [
+   "fogo",
+   "cortante"
+  ],
+  "acoes": [
+   "Golpe crítico",
+   "Chute",
+   "A perna está solta."
+  ],
+  "locais": [
+   "sonhos"
+  ]
+ }
+}

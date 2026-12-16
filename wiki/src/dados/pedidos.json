@@ -1,0 +1,2225 @@
+[
+ {
+  "acao": "dar",
+  "id": "item:75",
+  "nome": "Flecha de ferro",
+  "pt": [
+   "FLECHA DE FERRO"
+  ],
+  "en": [
+   "IRON ARROW"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:1",
+  "nome": "Livro antigo",
+  "pt": [
+   "LIVRO ANTIGO"
+  ],
+  "en": [
+   "ANCIENT BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:2",
+  "nome": "Livro do Esquecimento",
+  "pt": [
+   "MEMÓRIAS",
+   "LIVRO MEMÓRIAS"
+  ],
+  "en": [
+   "MEMORIES BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:3",
+  "nome": "Receitas do século XV",
+  "pt": [
+   "RECEITUÁRIO",
+   "RECEITAS"
+  ],
+  "en": [
+   "RECIPE BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:4",
+  "nome": "Poemas de amor e tormento",
+  "pt": [
+   "LIVRO DE POEMAS",
+   "LIVRO POEMAS",
+   "POEMAS"
+  ],
+  "en": [
+   "POEMS BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:7",
+  "nome": "Caixa de pólvora",
+  "pt": [
+   "CAIXA DE PÓLVORA"
+  ],
+  "en": [
+   "TINDERBOX"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:8",
+  "nome": "Retalho de tecido",
+  "pt": [
+   "TECIDO",
+   "PANO",
+   "RETALHO"
+  ],
+  "en": [
+   "CLOTH",
+   "CLOTH FRAGMENT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:9",
+  "nome": "Frasco de vidro",
+  "pt": [
+   "FRASCO DE VIDRO",
+   "FRASCO VAZIO"
+  ],
+  "en": [
+   "GLASS VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:10",
+  "nome": "Frasco turvo",
+  "pt": [
+   "FRASCO TURVO"
+  ],
+  "en": [
+   "MURKY VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:11",
+  "nome": "Frasco preto",
+  "pt": [
+   "FRASCO PRETO"
+  ],
+  "en": [
+   "BLACK VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:12",
+  "nome": "Óleo",
+  "pt": [
+   "ÓLEO"
+  ],
+  "en": [
+   "OIL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:133",
+  "nome": "Alquemila I",
+  "pt": [
+   "ALQUEMILA1",
+   "ALQUEMILA 1",
+   "ALQUEMILA VOL. 1",
+   "ALQUEMILA I"
+  ],
+  "en": [
+   "ALCHEMILLIA1"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:14",
+  "nome": "Torta de carne",
+  "pt": [
+   "TORTA DE CARNE",
+   "TORTA CARNE"
+  ],
+  "en": [
+   "MEATPIE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:15",
+  "nome": "Ovo",
+  "pt": [
+   "OVO"
+  ],
+  "en": [
+   "EGG"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:16",
+  "nome": "Carne seca",
+  "pt": [
+   "CARNE SECA"
+  ],
+  "en": [
+   "DRIED MEAT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:17",
+  "nome": "Farinha de trigo",
+  "pt": [
+   "FARINHA DE TRIGO",
+   "FARINHA"
+  ],
+  "en": [
+   "WHEAT FLOUR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:18",
+  "nome": "Ordens do capitão",
+  "pt": [
+   "ORDEM DO CAPITÃO",
+   "ORDENS"
+  ],
+  "en": [
+   "CAPTAIN ORIDER",
+   "CAPTAIN'S ORDERS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:19",
+  "nome": "Lista de prisioneiros",
+  "pt": [
+   "LISTA PRESOS"
+  ],
+  "en": [
+   "INMATE LIST",
+   "LIST OF INMATES"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:20",
+  "nome": "Chave pequena",
+  "pt": [
+   "CHAVE PEQUENA"
+  ],
+  "en": [
+   "SMALL KEY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:21",
+  "nome": "Carne podre",
+  "pt": [
+   "CARNE PODRE",
+   "CARNE APODRECIDA"
+  ],
+  "en": [
+   "ROTTEN MEAT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:22",
+  "nome": "Diário do capitão I",
+  "pt": [
+   "DIÁRIO 1",
+   "DIÁRIO CAPITÃO 1",
+   "DIÁRIO CAPITÃO1"
+  ],
+  "en": [
+   "CAPTAIN DIARY1"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:23",
+  "nome": "Ma'havre",
+  "pt": [],
+  "en": [
+   "MA'HAVRE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:24",
+  "nome": "Estudos de Gro-goroth I",
+  "pt": [],
+  "en": [
+   "GRO-GOROTH"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:25",
+  "nome": "A Irmandade I",
+  "pt": [
+   "IRMANDADE1",
+   "IRMANDADE 1",
+   "A IRMANDADE CH1",
+   "A IRMANDADE I"
+  ],
+  "en": [
+   "FELLOWSHIP1"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:26",
+  "nome": "Pinha",
+  "pt": [
+   "PINHA",
+   "PINHAS"
+  ],
+  "en": [
+   "PINECONE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:27",
+  "nome": "Graveto",
+  "pt": [
+   "GALHO",
+   "GRAVETO"
+  ],
+  "en": [
+   "STICK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:28",
+  "nome": "Frasco azul",
+  "pt": [
+   "FRASCO AZUL"
+  ],
+  "en": [
+   "BLUE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:29",
+  "nome": "Lanterna do sacerdote",
+  "pt": [
+   "LANTERNA"
+  ],
+  "en": [
+   "LANTERN",
+   "PRIEST'S LANTERN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:30",
+  "nome": "Garrafa de uísque",
+  "pt": [
+   "UÍSQUE"
+  ],
+  "en": [
+   "WHISKEY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:31",
+  "nome": "Pão mofado",
+  "pt": [
+   "PÃO MOFADO"
+  ],
+  "en": [
+   "MOLDY BREAD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:33",
+  "nome": "Frasco amarelo",
+  "pt": [
+   "FRASCO AMARELO"
+  ],
+  "en": [
+   "YELLOW VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:34",
+  "nome": "Frasco de sangue",
+  "pt": [
+   "FRASCO DE SANGUE"
+  ],
+  "en": [
+   "BLOOD VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:35",
+  "nome": "Notas do torturador I",
+  "pt": [
+   "NOTAS TORTURADOR",
+   "NOTA TORTURADOR"
+  ],
+  "en": [
+   "TORTURERS NOTE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:36",
+  "nome": "Estudos de Alll-mer I",
+  "pt": [],
+  "en": [
+   "ALLL-MER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:37",
+  "nome": "Queijo",
+  "pt": [
+   "QUEIJO"
+  ],
+  "en": [
+   "CHEESE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:38",
+  "nome": "Cerveja",
+  "pt": [
+   "CERVEJA"
+  ],
+  "en": [
+   "ALE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:39",
+  "nome": "Estudos de Sylvian I",
+  "pt": [],
+  "en": [
+   "SYLVIAN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:40",
+  "nome": "Livro do esclarecimento",
+  "pt": [
+   "ESCLARECIMENTO"
+  ],
+  "en": [
+   "ENLIGHTENMENT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:41",
+  "nome": "Torta de legumes",
+  "pt": [
+   "TORTA DE LEGUMES"
+  ],
+  "en": [
+   "VEGETABLE PIE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:42",
+  "nome": "Cenoura",
+  "pt": [
+   "CENOURA"
+  ],
+  "en": [
+   "CARROT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:43",
+  "nome": "Repolho",
+  "pt": [
+   "REPOLHO"
+  ],
+  "en": [
+   "CABBAGE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:44",
+  "nome": "Faca de esfolar",
+  "pt": [
+   "FACA DE ESFOLAR"
+  ],
+  "en": [
+   "SKINNING KNIFE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:45",
+  "nome": "Pele de guarda",
+  "pt": [
+   "PELE DE GUARDA",
+   "COURO DE GUARDA"
+  ],
+  "en": [
+   "GUARD SKIN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:46",
+  "nome": "Pele pálida",
+  "pt": [
+   "PELE PÁLIDA"
+  ],
+  "en": [
+   "PALE SKIN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:47",
+  "nome": "Manual do assassino I",
+  "pt": [
+   "LIVRO ASSASSINO",
+   "MANUAL ASSASSINO"
+  ],
+  "en": [
+   "ASSASSINS BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:48",
+  "nome": "Chave da cela F3",
+  "pt": [
+   "CHAVES CELA F3",
+   "CHAVE CELA F3",
+   "CHAVE DA CELA F3"
+  ],
+  "en": [
+   "CELL KEYS F3"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:49",
+  "nome": "Livro falso",
+  "pt": [
+   "LIVRO FALSO"
+  ],
+  "en": [
+   "MOCKUP BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:51",
+  "nome": "Chave 2F",
+  "pt": [
+   "CHAVES 2F",
+   "CHAVE 2F"
+  ],
+  "en": [
+   "2F KEYS",
+   "2F KEY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:52",
+  "nome": "Frasco branco",
+  "pt": [
+   "FRASCO BRANCO"
+  ],
+  "en": [
+   "WHITE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:53",
+  "nome": "Frasco roxo",
+  "pt": [
+   "FRASCO ROXO"
+  ],
+  "en": [
+   "PURPLE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:54",
+  "nome": "Frasco vermelho",
+  "pt": [
+   "FRASCO VERMELHO"
+  ],
+  "en": [
+   "RED VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:55",
+  "nome": "Feto",
+  "pt": [
+   "FETO"
+  ],
+  "en": [
+   "FETUS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:56",
+  "nome": "A criação da vida I",
+  "pt": [
+   "LIVRO DA CRIAÇÃO",
+   "CRIAÇÃO DA VIDA"
+  ],
+  "en": [
+   "CREATION BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:57",
+  "nome": "Leite de gnomo",
+  "pt": [
+   "LEITE DE GNOMO"
+  ],
+  "en": [
+   "GNOME MILK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:58",
+  "nome": "Terra",
+  "pt": [
+   "TERRA"
+  ],
+  "en": [
+   "DIRT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:59",
+  "nome": "Moeda de prata",
+  "pt": [
+   "MOEDA DE PRATA"
+  ],
+  "en": [
+   "SILVER COIN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:60",
+  "nome": "Ovo de gnomo",
+  "pt": [
+   "OVO DE GNOMO"
+  ],
+  "en": [
+   "GNOME EGG"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:61",
+  "nome": "Frasco verde",
+  "pt": [
+   "FRASCO VERDE"
+  ],
+  "en": [
+   "GREEN VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:62",
+  "nome": "Ovo com bacon",
+  "pt": [
+   "BACON E OVOS",
+   "BACON & OVOS",
+   "BACON COM OVO",
+   "OVO COM BACON"
+  ],
+  "en": [
+   "BACON & EGGS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:63",
+  "nome": "Ensopado diverso",
+  "pt": [
+   "ENSOPADO DIVERSO",
+   "ENSOPADO"
+  ],
+  "en": [
+   "MIX'N'MATCH",
+   "MIX'N'MATCH STEW"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:64",
+  "nome": "Tomate",
+  "pt": [
+   "TOMATE"
+  ],
+  "en": [
+   "TOMATO"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:65",
+  "nome": "Cogumelo seco",
+  "pt": [
+   "COGUMELO SECO"
+  ],
+  "en": [
+   "DRIED MUSHROOM"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:66",
+  "nome": "Cogumelo brilhante",
+  "pt": [
+   "COGUMELO BRILHO"
+  ],
+  "en": [
+   "GLOW MUSHROOM"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:67",
+  "nome": "Frasco azul-claro",
+  "pt": [],
+  "en": [
+   "LIGHTBLUE VIAL",
+   "LIGHT BLUE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:68",
+  "nome": "Salame",
+  "pt": [
+   "SALAME"
+  ],
+  "en": [
+   "SALAMI"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:69",
+  "nome": "Mirtilos",
+  "pt": [
+   "MIRTILOS",
+   "AMORAS"
+  ],
+  "en": [
+   "BLUEBERRIES"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:70",
+  "nome": "Torta de mirtilo",
+  "pt": [
+   "TORTA DE MIRTILO"
+  ],
+  "en": [
+   "BLUEBERRY PIE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:71",
+  "nome": "Nitroglicerina em pó",
+  "pt": [
+   "NITROGLICERINA"
+  ],
+  "en": [
+   "NITROGLYCERIN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:72",
+  "nome": "Pó de ópio",
+  "pt": [
+   "ÓPIO EM PÓ",
+   "ÓPIO",
+   "PÓ DE ÓPIO"
+  ],
+  "en": [
+   "OPIUM POWDER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:73",
+  "nome": "Cachimbo",
+  "pt": [
+   "CACHIMBO"
+  ],
+  "en": [
+   "PIPE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:74",
+  "nome": "Tabaco",
+  "pt": [
+   "TABACO"
+  ],
+  "en": [
+   "TOBACCO"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:76",
+  "nome": "Armadilha de urso",
+  "pt": [
+   "ARMADILHA"
+  ],
+  "en": [
+   "BEAR TRAP"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:77",
+  "nome": "Diamante",
+  "pt": [
+   "DIAMANTE"
+  ],
+  "en": [
+   "DIAMOND"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:78",
+  "nome": "Frasco laranja",
+  "pt": [
+   "FRASCO LARANJA"
+  ],
+  "en": [
+   "ORANGE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:79",
+  "nome": "Frasco explosivo",
+  "pt": [
+   "FRASCO EXPLOSIVO"
+  ],
+  "en": [
+   "EXPLOSIVE VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:80",
+  "nome": "O Conto do Pocketcat I",
+  "pt": [
+   "LIVRO POCKETCAT"
+  ],
+  "en": [
+   "POCKETCAT BOOK"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:81",
+  "nome": "Diário do capitão II",
+  "pt": [
+   "DIÁRIO 2",
+   "DIÁRIO CAPITÃO 2"
+  ],
+  "en": [
+   "CAPTAIN DIARY2"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:82",
+  "nome": "Diário do capitão III",
+  "pt": [
+   "DIÁRIO 3",
+   "DIÁRIO CAPITÃO 3"
+  ],
+  "en": [
+   "CAPTAIN DIARY3"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:83",
+  "nome": "Magia de Sangue e Flor I",
+  "pt": [
+   "SANGUE & FLOR",
+   "SANGUE E FLOR"
+  ],
+  "en": [
+   "BLOOD & FLOWER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:84",
+  "nome": "Pedra",
+  "pt": [
+   "PEDRA"
+  ],
+  "en": [
+   "STONE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:85",
+  "nome": "Frasco com água",
+  "pt": [
+   "FRASCO DE ÁGUA",
+   "FRASCO COM ÁGUA"
+  ],
+  "en": [
+   "WATER VIAL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:86",
+  "nome": "Página rasgada",
+  "pt": [
+   "PÁGINA RASGADA"
+  ],
+  "en": [
+   "TORN PAGE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:87",
+  "nome": "Pena",
+  "pt": [
+   "PENA"
+  ],
+  "en": [
+   "QUILL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:88",
+  "nome": "Pergaminho vazio",
+  "pt": [
+   "PERGAMINHO VAZIO"
+  ],
+  "en": [
+   "EMPTY SCROLL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:13",
+  "nome": "Alquemila II",
+  "pt": [
+   "ALQUEMILA 2",
+   "ALQUEMILA2",
+   "ALQUEMILA VOL. 2",
+   "ALQUEMILA II"
+  ],
+  "en": [
+   "ALCHEMILLIA 2"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:90",
+  "nome": "Frasco marrom",
+  "pt": [
+   "FRASCO MARROM"
+  ],
+  "en": [
+   "Brown vial"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:91",
+  "nome": "Carne de Cobra-Salmão",
+  "pt": [
+   "COBRA-SALMÃO",
+   "COBRA SALMÃO"
+  ],
+  "en": [
+   "SALMONSNAKE",
+   "SALMONSNAKE MEAT",
+   "SALMONSNAKE SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:1",
+  "nome": "Espada curta",
+  "pt": [
+   "ESPADA CURTA"
+  ],
+  "en": [
+   "SHORT SWORD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:2",
+  "nome": "Cutelo",
+  "pt": [
+   "CUTELO"
+  ],
+  "en": [
+   "MEAT CLEAVER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:3",
+  "nome": "Maça de ferro",
+  "pt": [
+   "MAÇA DE FERRO"
+  ],
+  "en": [
+   "IRON MACE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:4",
+  "nome": "Espada bruta",
+  "pt": [
+   "ESPADA BRUTA",
+   "ESPADA RÚSTICA"
+  ],
+  "en": [
+   "CRUDE SWORD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:5",
+  "nome": "Claymore",
+  "pt": [],
+  "en": [
+   "CLAYMORE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:6",
+  "nome": "Adaga",
+  "pt": [
+   "ADAGA"
+  ],
+  "en": [
+   "DAGGER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:7",
+  "nome": "Espada longa",
+  "pt": [
+   "ESPADA LONGA"
+  ],
+  "en": [
+   "LONG SWORD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:8",
+  "nome": "Espada oriental",
+  "pt": [
+   "ESPADA ORIENTAL"
+  ],
+  "en": [
+   "EASTERN SWORD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:10",
+  "nome": "Lança de ferro",
+  "pt": [
+   "LANÇA DE FERRO"
+  ],
+  "en": [
+   "IRON SPEAR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:11",
+  "nome": "Arco curto",
+  "pt": [
+   "ARCO CURTO"
+  ],
+  "en": [
+   "SHORT BOW"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:1",
+  "nome": "Vestes de couro",
+  "pt": [
+   "VESTE DE COURO",
+   "VESTES DE COURO"
+  ],
+  "en": [
+   "LEATHER VEST"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:2",
+  "nome": "Tanga",
+  "pt": [
+   "TANGA"
+  ],
+  "en": [
+   "LOINCLOTH"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:3",
+  "nome": "Vestes de sacerdote",
+  "pt": [
+   "VESTES DO PADRE",
+   "VESTES SACERDOTE"
+  ],
+  "en": [
+   "PRIEST'S ROBE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:4",
+  "nome": "Armadura de couro rígido",
+  "pt": [
+   "ARMADURA COURO"
+  ],
+  "en": [
+   "LEATHER ARMOR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:5",
+  "nome": "Traje de carniçal",
+  "pt": [
+   "TRAJE CARNIÇAL"
+  ],
+  "en": [
+   "GHOUL OUTFIT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:6",
+  "nome": "Traje de guarda",
+  "pt": [
+   "TRAJE DE GUARDA"
+  ],
+  "en": [
+   "GUARD OUTFIT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:7",
+  "nome": "Capuz de pano",
+  "pt": [
+   "CAPUZ DE PANO"
+  ],
+  "en": [
+   "CLOTH HOOD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:8",
+  "nome": "Capacete de couro",
+  "pt": [
+   "ELMO DE COURO"
+  ],
+  "en": [
+   "LEATHER HELMET"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:9",
+  "nome": "Capa de pano",
+  "pt": [
+   "CAPA DE PANO"
+  ],
+  "en": [
+   "CLOTH CAPE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:10",
+  "nome": "Talismã do eclipse",
+  "pt": [],
+  "en": [
+   "ECLIPSE",
+   "ECLIPSE TALISMAN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:11",
+  "nome": "Coroa de pedra",
+  "pt": [
+   "COROA DE PEDRA"
+  ],
+  "en": [
+   "STONE CROWN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:12",
+  "nome": "Armadura de pelo",
+  "pt": [
+   "ARMADURA DE PELE",
+   "ARMADURA DE PELO"
+  ],
+  "en": [
+   "FUR ARMOR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:13",
+  "nome": "Vestes de alto sacerdote",
+  "pt": [
+   "ALTO SACERDOTE"
+  ],
+  "en": [
+   "HIGH PRIEST'S"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:14",
+  "nome": "Armadura de placa",
+  "pt": [
+   "ARMADURA PLACA"
+  ],
+  "en": [
+   "PLATE MAIL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:15",
+  "nome": "Vestido preto",
+  "pt": [
+   "VESTIDO PRETO"
+  ],
+  "en": [
+   "BLACK DRESS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:16",
+  "nome": "Escudo de madeira",
+  "pt": [
+   "BROQUEL"
+  ],
+  "en": [
+   "WOODEN BUCKLER"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:17",
+  "nome": "Escudo de aranha",
+  "pt": [
+   "ESCUDO DE ARANHA",
+   "ESCUDO DA ARANHA"
+  ],
+  "en": [
+   "SPIDER SHIELD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:18",
+  "nome": "Escudo da crista d'águia",
+  "pt": [
+   "ESCUDO DE ÁGUIA"
+  ],
+  "en": [
+   "EAGLE SHIELD"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:19",
+  "nome": "Boneca peculiar",
+  "pt": [
+   "BONECA PECULIAR"
+  ],
+  "en": [
+   "PECULIAR DOLL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:92",
+  "nome": "Pele de lobo das cavernas",
+  "pt": [
+   "PELICA DE LOBO"
+  ],
+  "en": [
+   "CAVEWOLF FUR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:93",
+  "nome": "As passagens de Ma'habre",
+  "pt": [
+   "AS PASSAGENS"
+  ],
+  "en": [
+   "THE PASSAGES"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:115",
+  "nome": "Pedra da alma",
+  "pt": [
+   "PEDRA DA ALMA"
+  ],
+  "en": [
+   "SOUL STONE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:116",
+  "nome": "Alma menor",
+  "pt": [
+   "ALMA MENOR"
+  ],
+  "en": [
+   "LESSER SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:32",
+  "nome": "Porco-pinha",
+  "pt": [
+   "PORCO PINHA",
+   "PORCO-PINHA"
+  ],
+  "en": [
+   "PINECONE PIG"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:166",
+  "nome": "Elixir da mente",
+  "pt": [
+   "ELIXIR DA MENTE"
+  ],
+  "en": [
+   "ELIXIR OF MIND"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:167",
+  "nome": "Elixir do corpo",
+  "pt": [
+   "ELIXIR DO CORPO"
+  ],
+  "en": [
+   "ELIXIR OF BODY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:126",
+  "nome": "Alma infinita",
+  "pt": [
+   "INFINITA",
+   "INFINITO",
+   "ALMA INFINITA",
+   "ALMA SEM FUNDO"
+  ],
+  "en": [
+   "ENDLESS",
+   "ENDLESS SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:127",
+  "nome": "Alma de dominação",
+  "pt": [
+   "DOMINAÇÃO",
+   "ALMA DOMINADORA"
+  ],
+  "en": [
+   "DOMINATION",
+   "DOMINATION SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:128",
+  "nome": "Alma esclarecida",
+  "pt": [
+   "ESCLARECIDA",
+   "ESCLARECIDO",
+   "ALMA ESCLARECIDA",
+   "ALMA ILUMINADA"
+  ],
+  "en": [
+   "ENLIGHTENED",
+   "ENLIGHTENED SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:129",
+  "nome": "Alma atormentada",
+  "pt": [
+   "ATORMENTADA",
+   "ATORMENTADO",
+   "ALMA ATORMENTADA"
+  ],
+  "en": [
+   "TORMENTED",
+   "TORMENTED SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:36",
+  "nome": "Alma do Crow Mauler",
+  "pt": [],
+  "en": [
+   "CROW MAULER",
+   "CROW MAULER SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:41",
+  "nome": "Alma da Mãe das cavernas",
+  "pt": [
+   "MÃE DA CAVERNA",
+   "MÃE DAS CAVERNAS"
+  ],
+  "en": [
+   "CAVEMOTHER",
+   "CAVEMOTHER SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:39",
+  "nome": "Alma do Anjo branco",
+  "pt": [
+   "ANJO BRANCO"
+  ],
+  "en": [
+   "WHITE ANGEL",
+   "WHITE ANGEL SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:37",
+  "nome": "Alma de Shakespeare de Aço",
+  "pt": [],
+  "en": [
+   "SHAKESPEARE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:40",
+  "nome": "Alma da Bruxa negra",
+  "pt": [
+   "BRUXA NEGRA"
+  ],
+  "en": [
+   "BLACK WITCH",
+   "BLACK WITCH SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:42",
+  "nome": "Alma da Borboleta",
+  "pt": [
+   "BORBOLETA"
+  ],
+  "en": [
+   "BUTTERFLY",
+   "BUTTERFLY SOUL"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:21",
+  "nome": "Protetores de braço",
+  "pt": [
+   "BRAÇADEIRAS"
+  ],
+  "en": [
+   "ARM GUARDS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:22",
+  "nome": "Protetores de perna",
+  "pt": [
+   "PERNEIRAS"
+  ],
+  "en": [
+   "LEG GUARDS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:27",
+  "nome": "Pedra do feiticeiro",
+  "pt": [
+   "PEDRA FILOSOFAL"
+  ],
+  "en": [
+   "SORCERERSSTONE",
+   "SORCERER'S STONE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:33",
+  "nome": "Armadura de placa magra",
+  "pt": [
+   "ARMADURA MAGRA"
+  ],
+  "en": [
+   "GAUNT ARMOR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:34",
+  "nome": "Bascinet magro",
+  "pt": [
+   "BACINETE MAGRO",
+   "BASCINET MAGRO"
+  ],
+  "en": [
+   "GAUNT BASCINET"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:171",
+  "nome": "Suco de minhoca",
+  "pt": [
+   "SUCO DE MINHOCA"
+  ],
+  "en": [
+   "WORM JUICE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:147",
+  "nome": "Cubo das profundezas",
+  "pt": [
+   "CUBO PROFUNDEZAS",
+   "CUBO"
+  ],
+  "en": [
+   "CUBE OF DEPTHS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:89",
+  "nome": "Alquemila III",
+  "pt": [
+   "ALQUEMILA3",
+   "ALQUEMILA 3",
+   "ALQUEMILA VOL. 3",
+   "ALQUEMILA III"
+  ],
+  "en": [
+   "ALCHEMILLIA3"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:29",
+  "nome": "Anel dos espectros",
+  "pt": [
+   "ANEL ESPECTRAL"
+  ],
+  "en": [
+   "RING OF WRAITHS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:43",
+  "nome": "Alma do Velho Guardião",
+  "pt": [
+   "VELHO GUARDIÃO"
+  ],
+  "en": [
+   "OLD GUARDIAN"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:179",
+  "nome": "Chave de passagem antiga",
+  "pt": [
+   "CHAVE ANTIGA"
+  ],
+  "en": [
+   "OLD PASSAGE KEY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:180",
+  "nome": "Chave de passagem do rei",
+  "pt": [
+   "CHAVE DO REI"
+  ],
+  "en": [
+   "KING PASSAGE KEY"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:52",
+  "nome": "Perfume oriental",
+  "pt": [
+   "PERFUME ORIENTAL"
+  ],
+  "en": [
+   "EASTERN PERFUME"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:50",
+  "nome": "Monóculo",
+  "pt": [
+   "MONÓCULO"
+  ],
+  "en": [
+   "MONOCLE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:51",
+  "nome": "Óculos de grau",
+  "pt": [
+   "ÓCULOS",
+   "ÓCULOS DE GRAU"
+  ],
+  "en": [
+   "EYEGLASSES"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:48",
+  "nome": "Traje peludo",
+  "pt": [
+   "TRAJE DE PELE",
+   "TRAJE PELUDO"
+  ],
+  "en": [
+   "FUR OUTFIT"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:47",
+  "nome": "Colar devorador de almas",
+  "pt": [
+   "DEVORA-ALMAS",
+   "DEVORA ALMAS"
+  ],
+  "en": [
+   "SOUL DEVOUR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:32",
+  "nome": "Dentes de tubarão",
+  "pt": [
+   "DENTES TUBARÃO",
+   "DENTE DE TUBARÃO"
+  ],
+  "en": [
+   "SHARK TEETH"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:36",
+  "nome": "Foice de guerra",
+  "pt": [
+   "FOICE DE GUERRA"
+  ],
+  "en": [
+   "WAR SCYTHE"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:34",
+  "nome": "Tesoura de osso",
+  "pt": [
+   "TESOURA DE OSSO"
+  ],
+  "en": [
+   "BONE SHEARS"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:38",
+  "nome": "Estrela-d'alva",
+  "pt": [
+   "ESTRELA DA MANHÃ",
+   "MANGUAL",
+   "ESTRELA-D'ALVA"
+  ],
+  "en": [
+   "MORNING STAR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "arma:40",
+  "nome": "Lança ritualística",
+  "pt": [
+   "LANÇA RITUAL"
+  ],
+  "en": [
+   "RITUAL SPEAR"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "item:5",
+  "nome": "Tocha",
+  "pt": [
+   "TOCHA"
+  ],
+  "en": [
+   "TORCH"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:57",
+  "nome": "Jingasa kabuto",
+  "pt": [],
+  "en": [
+   "JINGASA KABUTO"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:56",
+  "nome": "Túnicas orientais de seda",
+  "pt": [
+   "ROBES DE SEDA",
+   "ROBE DE SEDA"
+  ],
+  "en": [
+   "SILK ROBES"
+  ]
+ },
+ {
+  "acao": "dar",
+  "id": "armadura:58",
+  "nome": "Amuleto do Yggaegetsu",
+  "pt": [
+   "AMULETO"
+  ],
+  "en": [
+   "YGGAEGETSU CHARM"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:294",
+  "nome": "Passo espectral",
+  "pt": [
+   "PASSO ESPECTRAL",
+   "PASSO"
+  ],
+  "en": [
+   "PHASE",
+   "PHASE STEP"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:12",
+  "nome": "Flagelo",
+  "pt": [
+   "FLAGELO"
+  ],
+  "en": [
+   "HURTING"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:21",
+  "nome": "Necromancia",
+  "pt": [
+   "NECROMANCIA"
+  ],
+  "en": [
+   "NECROMANCY"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:48",
+  "nome": "Enxame de gafanhotos",
+  "pt": [
+   "GAFANHOTOS",
+   "ENXAME"
+  ],
+  "en": [
+   "LOCUST SWARM"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:51",
+  "nome": "Golem de sangue",
+  "pt": [
+   "GOLEM DE SANGUE"
+  ],
+  "en": [
+   "BLOOD GOLEM"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:54",
+  "nome": "Semente demônio",
+  "pt": [
+   "SEMENTE DEMÔNIO"
+  ],
+  "en": [
+   "DEMON SEED"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:55",
+  "nome": "Feromônios",
+  "pt": [
+   "FEROMÔNIOS"
+  ],
+  "en": [
+   "PHEROMONES"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:56",
+  "nome": "Domínio sobre insetos",
+  "pt": [
+   "DOMÍNIO"
+  ],
+  "en": [
+   "MASTERY"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:66",
+  "nome": "Ataque ágil",
+  "pt": [
+   "ATAQUE ÁGIL",
+   "ATAQUE RÁPIDO"
+  ],
+  "en": [
+   "FAST ATTACK"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:67",
+  "nome": "Contra-ataque",
+  "pt": [
+   "CONTRA-ATAQUE",
+   "CONTRA ATAQUE",
+   "CONTRA"
+  ],
+  "en": [
+   "COUNTER"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:68",
+  "nome": "Postura defensiva",
+  "pt": [
+   "DEFESA",
+   "POSTURA"
+  ],
+  "en": [
+   "DEFENCE STANCE"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:70",
+  "nome": "Roubar",
+  "pt": [
+   "ROUBAR",
+   "ROUBO"
+  ],
+  "en": [
+   "STEAL"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:71",
+  "nome": "Corrida",
+  "pt": [
+   "CORRIDA"
+  ],
+  "en": [
+   "DASH"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:72",
+  "nome": "Arrombamento",
+  "pt": [
+   "ARROMBAMENTO",
+   "ARROMBAR"
+  ],
+  "en": [
+   "LOCKPICKING"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:74",
+  "nome": "Magia de sangue superior",
+  "pt": [
+   "MAGIA SUPERIOR"
+  ],
+  "en": [
+   "GREATER MAGIC"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:75",
+  "nome": "Sacrifício de sangue",
+  "pt": [
+   "SACRIFÍCIO"
+  ],
+  "en": [
+   "BLOODSACRIFICE",
+   "BLOOD SACRIFICE"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:76",
+  "nome": "Rezar",
+  "pt": [
+   "REZAR",
+   "ORAR"
+  ],
+  "en": [
+   "PRAY"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:78",
+  "nome": "Devorar",
+  "pt": [
+   "DEVORAR"
+  ],
+  "en": [
+   "DEVOUR"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:79",
+  "nome": "Pontaria",
+  "pt": [
+   "PONTARIA"
+  ],
+  "en": [
+   "MARKSMANSHIP"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:80",
+  "nome": "Sede de sangue",
+  "pt": [
+   "SEDE DE SANGUE"
+  ],
+  "en": [
+   "BLOODLUST"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:146",
+  "nome": "Em guarda",
+  "pt": [
+   "EM GUARDA",
+   "EMGUARDA"
+  ],
+  "en": [
+   "ENGARDE",
+   "EN GARDE"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:136",
+  "nome": "Rasteira",
+  "pt": [
+   "RASTEIRA"
+  ],
+  "en": [
+   "LEG SWEEP"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:115",
+  "nome": "Contra-magia",
+  "pt": [
+   "CONTRA-MAGIA",
+   "CONTRAMAGIA",
+   "CONTRA MAGIA"
+  ],
+  "en": [
+   "COUNTER-MAGIC"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:122",
+  "nome": "Verme agulha",
+  "pt": [
+   "VERME AGULHA"
+  ],
+  "en": [
+   "NEEDLE WORM"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:148",
+  "nome": "Portal de sangue",
+  "pt": [
+   "PORTAL DE SANGUE"
+  ],
+  "en": [
+   "BLOOD PORTAL"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:149",
+  "nome": "Bando de corvos",
+  "pt": [
+   "BANDO DE CORVOS"
+  ],
+  "en": [
+   "FLOCK OF CROWS"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:150",
+  "nome": "Orbe negro",
+  "pt": [
+   "ORBE NEGRO"
+  ],
+  "en": [
+   "BLACK ORB"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:151",
+  "nome": "Sussurros de cura",
+  "pt": [
+   "SUSSURRO DE CURA"
+  ],
+  "en": [
+   "HEALING WHISPERS"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:238",
+  "nome": "Sussurros de amor",
+  "pt": [
+   "SUSSURRO DE AMOR",
+   "SUSSURRO AMOROSO"
+  ],
+  "en": [
+   "LOVING WHISPERS"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:240",
+  "nome": "Correntes do tormento",
+  "pt": [
+   "CORRENTES"
+  ],
+  "en": [
+   "CHAINS"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:199",
+  "nome": "Truque de piromancia",
+  "pt": [
+   "TRUQUEPIROMANCIA"
+  ],
+  "en": [
+   "PYROMANCYTRICK",
+   "PYROMANCY TRICK"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:200",
+  "nome": "Combustão",
+  "pt": [
+   "COMBUSTÃO"
+  ],
+  "en": [
+   "COMBUSTION"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:188",
+  "nome": "Andar sobre as águas",
+  "pt": [
+   "ANDAR NA ÁGUA",
+   "ANDAR SOBRE ÁGUA"
+  ],
+  "en": [
+   "WALK ON WATER"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:189",
+  "nome": "Transmutação simples",
+  "pt": [
+   "TRANSMUTAÇÃO"
+  ],
+  "en": [
+   "TRANSMUTATION"
+  ]
+ },
+ {
+  "acao": "ensinar",
+  "id": "habilidade:283",
+  "nome": "Grito de Guerra",
+  "pt": [
+   "GRITO DE GUERRA"
+  ],
+  "en": [
+   "WAR CRY"
+  ]
+ }
+]

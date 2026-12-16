@@ -1,0 +1,1568 @@
+[
+ {
+  "tema": "Inimigos",
+  "respostas": [
+   {
+    "falas": [
+     "\"A pobre criatura quer receber o dom do Deus das Profundezas...\"",
+     "\"Certa vez, ele foi persuadido pelo rei dos insetos.\"",
+     "\"Desnecessário dizer que suas buscas são em vão.\""
+    ],
+    "palavras": [
+     {
+      "en": "Butterfly",
+      "pt": [
+       "BORBOLETA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Certa vez, ele foi condenado às prisões.\"",
+     "\"Ele adorava machucar mulheres. Agora ele é o epítome de suas perversões.\""
+    ],
+    "palavras": [
+     {
+      "en": "Night lurch",
+      "pt": [
+       "ESPREITADOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Força física esmagadora e luxúria sem fim, enfraquecidas apenas por sua solidão. Isso se manifesta em sua forma final.\""
+    ],
+    "palavras": [
+     {
+      "en": "Guard",
+      "pt": [
+       "GUARDA"
+      ]
+     },
+     {
+      "en": "Ballista",
+      "pt": [
+       "BALISTA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Aqueles cuja fortaleza física e mental não suportou a escuridão sempre opressora.\"",
+     "\"Eles perderam a cabeça.\""
+    ],
+    "palavras": [
+     {
+      "en": "Ghoul",
+      "pt": [
+       "CARNIÇAL"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Francóis, o dominador, treinou cães de caça para assediar todos aqueles que invadem seu domínio. Ele os batizou com o nome da besta mítica Dentes-de-serra.\"",
+     "\"Essas bestas irracionais só conhecem o sabor do sangue. Isso é tudo o que elas sabem.\""
+    ],
+    "palavras": [
+     {
+      "en": "Hound",
+      "pt": [
+       "CÃO DE CAÇA",
+       "CÃO"
+      ]
+     },
+     {
+      "en": "Jaggedjaw",
+      "pt": [
+       "DENTES-DE-SERRA",
+       "DENTES DE SERRA",
+       "MANDÍBULA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Eles vieram do verde. Nem mesmo nós sabemos seu verdadeiro propósito.\"",
+     "\"Eles se manifestam perto de doenças e carcaças.\""
+    ],
+    "palavras": [
+     {
+      "en": "Maneba",
+      "pt": [
+       "Maneba"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Ele é um humano que se perdeu para a magia de sangue. A escuridão fez dele o que quis.\"",
+     "\"Apenas um escravo de Gro-goroth.\""
+    ],
+    "palavras": [
+     {
+      "en": "Black witch",
+      "pt": [
+       "BRUXA NEGRA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Quando as coisas começaram a ficar caóticas nas masmorras do medo e da fome, ele foi enviado do Reino de Rondon para ajudar.\"",
+     "\"Em pouco tempo ele também perdeu a cabeça. Agora ele tenta proteger a área até seu último suspiro de qualquer um que ponha os pés na fortaleza.\""
+    ],
+    "palavras": [
+     {
+      "en": "Iron Shakespeare",
+      "pt": [
+       "SHAKESPEARE DE FERRO",
+       "SHAKESPEARE DE AÇO",
+       "SHAKESPEARE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os sacerdotes vinham em peregrinação às masmorras. Eles são adoradores de novos e antigos deuses.\""
+    ],
+    "palavras": [
+     {
+      "en": "Priest",
+      "pt": [
+       "SACERDOTE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os pequenos halflings paridos pela Mãe das cavernas. Até a própria mãe os despreza e os usa para fazer seu trabalho sujo.\""
+    ],
+    "palavras": [
+     {
+      "en": "Cavegnome",
+      "pt": [
+       "GNOMO DAS CAVERNAS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os guardas restantes da fortaleza. Eles tentaram salvar a si mesmos com um ato de amor.\""
+    ],
+    "palavras": [
+     {
+      "en": "Human hydra",
+      "pt": [
+       "HIDRA HUMANA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Mãe das cavernas, um ser que ficou na escuridão por muito tempo. Anseia que a espécie humana a engravide.\""
+    ],
+    "palavras": [
+     {
+      "en": "Cavemother",
+      "pt": [
+       "MÃE DAS CAVERNAS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma loba das cavernas solitária que certa vez foi expulsa de sua matilha por causa de sua força superior.\"",
+     "\"A escuridão tem seu jeito de mudar a natureza dos lobos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Moonless",
+      "pt": [
+       "Moonless"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Muito tempo atrás, antes que os homens tomassem as masmorras como suas, habitava uma raça diferente no escuro.\""
+    ],
+    "palavras": [
+     {
+      "en": "Lizardman",
+      "pt": [
+       "HOMEM-LAGARTO",
+       "HOMEM LAGARTO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um cavaleiro virtuoso que estava a caminho do escuro das masmorras.\"",
+     "\"No caminho, ele conheceu o alquimista Nosramus, que salvou sua vida. O velho cavaleiro então decidiu servir a Nosramus por toda a vida e além dela.\""
+    ],
+    "palavras": [
+     {
+      "en": "Old knight",
+      "pt": [
+       "VELHO CAVALEIRO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A verdade do velho cavaleiro.\""
+    ],
+    "palavras": [
+     {
+      "en": "Knight spectre",
+      "pt": [
+       "CAVALEIRO ESPECTRAL"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Criações do escuro. A escuridão fez o que quis com incontáveis vítimas.\"",
+     "\"Eles estão totalmente eretos, apesar de não terem sido tocados por décadas.\""
+    ],
+    "palavras": [
+     {
+      "en": "Mumbler",
+      "pt": [
+       "MURMURADORA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Seres primitivos e selvagens. As pobres almas ficaram presas no escuro por causa de um desmoronamento.\""
+    ],
+    "palavras": [
+     {
+      "en": "Cavedweller",
+      "pt": [
+       "HABITANTE DAS CAVERNAS",
+       "HABITANTES DAS CAVERNAS",
+       "MORADOR DAS CAVERNAS",
+       "HABITANTE",
+       "MORADOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um ser antigo que nada nas águas subterrâneas. Existem muitas lendas humanas que mencionam esta besta.\""
+    ],
+    "palavras": [
+     {
+      "en": "Salmonsnake",
+      "pt": [
+       "COBRA-SALMÃO",
+       "COBRA SALMÃO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Ele estava empenhado em purificar as masmorras da imundície e depravação. Mal sabia ele que faria parte da própria escuridão.\""
+    ],
+    "palavras": [
+     {
+      "en": "Crow Mauler",
+      "pt": [
+       "Crow Mauler"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Incapaz de satisfazer as necessidades de suas vítimas, ele recorre a formas mais violentas de prazer.\""
+    ],
+    "palavras": [
+     {
+      "en": "Harvestman",
+      "pt": [
+       "COLETOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Ele viajou desde o extremo leste apenas para deter o avanço da escuridão inevitável.\"",
+     "\"Sua vontade de ferro se manifesta em sua lâmina até hoje.\""
+    ],
+    "palavras": [
+     {
+      "en": "Assassin spectre",
+      "pt": [
+       "ESPECTRO ASSASSINO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Discípulos de Nas'hrah, o destruidor. Eles usam a força de Gro-goroth em favor de seu mestre.\""
+    ],
+    "palavras": [
+     {
+      "en": "Yellow mage",
+      "pt": [
+       "MAGO AMARELO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um simples esqueleto reanimado. A necromancia precisa ser mais forte para animar meros pó e ossos, por isso sua força também é maior que a dos carniçais.\""
+    ],
+    "palavras": [
+     {
+      "en": "Skeleton",
+      "pt": [
+       "ESQUELETO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Aquele que sofreu a tortura do atormentado por centenas de anos. A cada ano que passa, sua dor fica mais forte.\""
+    ],
+    "palavras": [
+     {
+      "en": "Red man",
+      "pt": [
+       "HOMEM VERMELHO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Valteil, o esclarecido, em suas tentativas de entender os segredos da vida, acabou criando este ser por acidente.\""
+    ],
+    "palavras": [
+     {
+      "en": "Lord of flies",
+      "pt": [
+       "SENHOR DAS MOSCAS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os homens são maus. Maldade condensada pode se manifestar de muitos jeitos. Os escaravelhos estão aí para nos lembrar disso.\""
+    ],
+    "palavras": [
+     {
+      "en": "Scarab",
+      "pt": [
+       "ESCARAVELHO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O tolo viajou por toda parte, mas não ficou nem um pouco mais sábio.\""
+    ],
+    "palavras": [
+     {
+      "en": "Nameless",
+      "pt": [
+       "SEM NOME"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma manifestação de seu rancor durante sua estadia nas masmorras.\""
+    ],
+    "palavras": [
+     {
+      "en": "White angel",
+      "pt": [
+       "ANJO BRANCO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Valteil, o esclarecido, criou muitas formas de vida para muitos propósitos diferentes.\"",
+     "\"Os úteros também servem a um propósito e, todas as noites, Valteil convocava um deles para seus aposentos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Uterus",
+      "pt": [
+       "ÚTERO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um ato de amor entre um lobo das cavernas e um guarda.\""
+    ],
+    "palavras": [
+     {
+      "en": "Moonless guard",
+      "pt": [
+       "GUARDA MOONLESS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Apenas vestígios dos deuses antigos permanecem neste plano de existência. Nas'hrah foi capaz de curvar um ser poderoso à sua vontade.\""
+    ],
+    "palavras": [
+     {
+      "en": "Darkness",
+      "pt": [
+       "ESCURIDÃO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O miserável ficou trancado atrás da porta selada quando saqueava objetos de valor da masmorra.\"",
+     "\"Ele recorreu ao Deus das profundezas em busca de salvação...\""
+    ],
+    "palavras": [
+     {
+      "en": "Body snatcher",
+      "pt": [
+       "LADRÃO DE CORPOS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Não sabemos muito sobre ela. Ela é a serva do deus da lua. Um dos deuses antigos.\"",
+     "\"O deus da lua tem suas motivações para se intrometer no ato em progresso, mas nós não o entendemos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Lady of Moon",
+      "pt": [
+       "DAMA DA LUA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A estatueta criada pelos deuses antigos para proteger o templo dourado do verdadeiro rei.\"",
+     "\"Ele viu milênios passarem, mas ainda assim o tolo espera por uma falsa profecia.\""
+    ],
+    "palavras": [
+     {
+      "en": "Old guardian",
+      "pt": [
+       "VELHO GUARDIÃO",
+       "GUARDIÃO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os deuses antigos, antes de sua partida, nomearam um rei para governar Ma'habre e a humanidade.\"",
+     "\"É tudo falácia. Nós, os novos deuses, governamos Ma'habre agora.\""
+    ],
+    "palavras": [
+     {
+      "en": "King",
+      "pt": [
+       "REI"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A criação miserável que é apenas uma zombaria de seres humanos.\"",
+     "\"Um simples ser criado por um novo deus que outrora existiu e tentava alcançar o poder dos deuses antigos com compreensão limitada.\""
+    ],
+    "palavras": [
+     {
+      "en": "Molded",
+      "pt": [
+       "MOLDADO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Antes dos homens, os homens-lagarto vagavam a terra como a forma de vida dominante.\"",
+     "\"Como nós, eles também desejavam ascender mais alto.\"",
+     "\"O que resta daqueles tempos antigos são as formas.\""
+    ],
+    "palavras": [
+     {
+      "en": "Blight",
+      "pt": [
+       "PRAGA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Antes dos homens, os homens-lagarto vagavam a terra como a forma de vida dominante.\"",
+     "\"Como nós, eles também desejavam ascender mais alto.\"",
+     "\"O que resta daqueles tempos antigos são as formas.\"",
+     "\"A Praga maior é algo que rivaliza com os poderes dos novos deuses até hoje.\"",
+     "\"É realmente curioso o quão poderosas essas relíquias antigas eram em seu auge.\""
+    ],
+    "palavras": [
+     {
+      "en": "Greater blight",
+      "pt": [
+       "PRAGA MAIOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Essas figuras horríveis são apenas ecos das pessoas que habitaram aquelas masmorras antes.\"",
+     "\"Muitos deles tiveram seu fim quando o atual reinado nas masmorras terminou há pouco tempo.\""
+    ],
+    "palavras": [
+     {
+      "en": "Miner spectre",
+      "pt": [
+       "MINERADOR",
+       "ESPECTRO DE MINERADOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Assim como a escuridão muda os humanos, ela também afeta as plantas.\"",
+     "\"Neste solo, que viu incontáveis mortes, aquela curiosa flor certa vez começou a florescer.\"",
+     "\"Ela requer solo fértil para crescer até sua plena floração e não há melhor fonte de fomento do que os humanos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Brain flower",
+      "pt": [
+       "FLOR CEREBRAL"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os guardas de elite que servem o reino de Rondon, ou pelo menos serviram quando ainda tinham sanidade.\"",
+     "\"Eles carregam 2 penas vermelhas em seus capacetes para indicar sua patente.\"",
+     "\"Uma pena branca de águia é dada aos escudeiros quando eles iniciam o serviço militar.\"",
+     "\"Quando a pena muda de cor para vermelho por causa de todo o sangue que absorveu no campo de batalha, é nesse momento que o escudeiro se torna cavaleiro.\"",
+     "\"Pelo menos, foi assim que a tradição surgiu. Com o passar do tempo, ela se tornou mais civilizada.\"",
+     "\"Hoje em dia você só precisa mergulhar a pena em uma poça de sangue de seu oponente para subir de patente.\""
+    ],
+    "palavras": [
+     {
+      "en": "Elite guard",
+      "pt": [
+       "GUARDA DE ELITE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Criações do escuro. Uma vez que uma murmuradora desenvolve uma consciência, ela pode finalmente se libertar das amarras do deus das profundezas.\"",
+     "\"Ou seria mais consciência ou esclarecimento? É difícil dizer. Essas criaturas não funcionam da mesma maneira que os humanos.\"",
+     "\"Já não mais presa ao papel de serva irracional do deus, ninguém conhece suas verdadeiras ambições.\""
+    ],
+    "palavras": [
+     {
+      "en": "Greater mumbler",
+      "pt": [
+       "MURMURADORA MAIOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Valteil, o esclarecido, sucumbiu aos prazeres carnais com suas próprias criações.\"",
+     "\"Os embriões são a bastardização que veio desse ato.\""
+    ],
+    "palavras": [
+     {
+      "en": "Embryo",
+      "pt": [
+       "EMBRIÃO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um ato de amor entre um homem-lagarto e um mago amarelo. O ser que veio desse ato parece compartilhar a inteligência dos dois mundos.\"",
+     "\"No entanto, ele não sabe ao certo a qual tribo realmente pertence. Assim, ele vagueia sozinho na escuridão.\""
+    ],
+    "palavras": [
+     {
+      "en": "Lizardmage",
+      "pt": [
+       "MAGO LAGARTO",
+       "MAGO-LAGARTO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma pobre alma que foi distorcida pelo deus da lua, o trapaceiro sempre à espreita.\"",
+     "\"Nem mesmo nós temos certeza se seu apêndice cresceu e criou vida própria ou se foi um parasita que piorou a malformação...\""
+    ],
+    "palavras": [
+     {
+      "en": "Woodsman",
+      "pt": [
+       "LENHADOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um ser que espreita nas sombras. Diferentes histórias sobre Ronteal foram transmitidas por muitas gerações.\"",
+     "\"Diz-se que Ronteal aparece primeiro em pesadelos, apenas para alimentar sua própria materialização para o mundo físico com o medo que instila.\""
+    ],
+    "palavras": [
+     {
+      "en": "Ronteal",
+      "pt": [
+       "Ronteal"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um mito transmitido pelos homens selvagens do norte e por aqueles que vivem em Oldegård e regiões adjacentes.\"",
+     "\"Costuma-se contar esse mito às novas gerações como conto preventivo sobre o que acontece se você abandonar sua família e partir para coisas melhores.\"",
+     "\"Diz-se que a escuridão rasteja dos cantos sombrios de sua cabana, mordiscando lentamente a forma de seus entes queridos.\"",
+     "\"A criatura é, claro, apenas um mito, mas o conto vive forte na consciência do povo do norte e muitas vezes em pesadelos a criatura tem uma presença vívida.\""
+    ],
+    "palavras": [
+     {
+      "en": "Skin granny",
+      "pt": [
+       "SENHORA ESCALPELADORA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma velha divindade guerreira adorada nos confins dos Santuários Orientais.\"",
+     "\"Yggaegetsu parece se tornar mais significativo durante os tempos de paz, quando os guerreiros ficam ociosos e sem propósito.\"",
+     "\"Guerreiros de todos os tipos viajavam pelo mundo em busca desta divindade para desafiá-la a um duelo e dar propósito à sua existência, de outro modo vazia.\""
+    ],
+    "palavras": [
+     {
+      "en": "Yggaegetsu",
+      "pt": [
+       "Yggaegetsu"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Que coisa estranhamente específica para se perguntar. O Marcado é um de nós, é claro. Um dos muitos que se sentam no grande salão.\"",
+     "\"Uma pessoa que nasceu com uma alma contaminada e que então ascendeu à condição de novo deus.\""
+    ],
+    "palavras": [
+     {
+      "en": "Tainted one",
+      "pt": [
+       "O MARCADO",
+       "MARCADO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Per'kele e o grupo associado a essa figura...\"",
+     "\"Você pode reconhecê-los pela pintura corporal cobrindo seus rostos e corpos.\"",
+     "\"Eles são apenas sanguessugas. Sugando os deuses antigos, perseguindo sua própria agenda.\"",
+     "\"Miseráveis.\""
+    ],
+    "palavras": [
+     {
+      "en": "Per'kele",
+      "pt": [
+       "Per'kele"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tema": "Termos",
+  "respostas": [
+   {
+    "falas": [
+     "\"Você só passa a perceber o esquema maior das coisas à medida que ascende para se tornar um novo deus.\"",
+     "\"O tempo é um ciclo, por mais clichê que pareça.\""
+    ],
+    "palavras": [
+     {
+      "en": "Greater scheme",
+      "pt": [
+       "ESQUEMA MAIOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O dom de Gro-goroth para a humanidade. À medida que sua presença desaparece, seu dom também se esvai.\""
+    ],
+    "palavras": [
+     {
+      "en": "Blood magic",
+      "pt": [
+       "MAGIA DE SANGUE",
+       "MAGIA DO SANGUE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os deuses antigos nos deixaram sem respostas em tempos de perigo. Para os homens fazerem justiça com as próprias mãos, tivemos que nos organizar.\"",
+     "\"Somos muitos, como você pode ver. Mas, por enquanto, tomamos assento no grande salão para deixar que os novos reinem durante o seu tempo.\""
+    ],
+    "palavras": [
+     {
+      "en": "New god",
+      "pt": [
+       "NOVO DEUS",
+       "NOVA DEUSA"
+      ]
+     },
+     {
+      "en": "New gods",
+      "pt": [
+       "NOVOS DEUSES"
+      ]
+     },
+     {
+      "en": "You",
+      "pt": [
+       "VOCÊ"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Os deuses originais. Eles abandonaram a humanidade. Devemos tomar as rédeas da situação com nossas próprias mãos.\"",
+     "\"Eles não estiveram presentes na memória tangível de nenhum de nós. Apenas seus vestígios permanecem.\""
+    ],
+    "palavras": [
+     {
+      "en": "Old gods",
+      "pt": [
+       "VELHOS DEUSES"
+      ]
+     },
+     {
+      "en": "Older gods",
+      "pt": [
+       "DEUSES ANTIGOS"
+      ]
+     },
+     {
+      "en": "Older god",
+      "pt": [
+       "DEUS ANTIGO",
+       "DEUSA ANTIGA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O presente que Sylvian deixou para a humanidade. Amor de sua perspectiva.\""
+    ],
+    "palavras": [
+     {
+      "en": "Love magic",
+      "pt": [
+       "MAGIA DE AMOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O que você vai se tornar depende de você.\""
+    ],
+    "palavras": [
+     {
+      "en": "Me",
+      "pt": [
+       "EU",
+       "MIM"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Homens e mulheres nascem para sofrer. Não importa o que você almeje, os humanos nunca estão contentes.\""
+    ],
+    "palavras": [
+     {
+      "en": "Life",
+      "pt": [
+       "VIDA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O amor é algo único para cada pessoa. Ele assume muitas formas.\"",
+     "\"Você pode criar o amor sozinho, ou ele pode surgir por conta própria entre várias pessoas.\""
+    ],
+    "palavras": [
+     {
+      "en": "Love",
+      "pt": [
+       "AMOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"É um termo comumente usado ao contar sobre a ascensão da atual geração de novos deuses.\""
+    ],
+    "palavras": [
+     {
+      "en": "Fellowship",
+      "pt": [
+       "IRMANDADE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Esta não é a hora e o lugar para tal. O trono da ascensão está noutro lugar.\"",
+     "\"Se você merece a ascensão ou não, ainda está para ser visto.\""
+    ],
+    "palavras": [
+     {
+      "en": "Join you",
+      "pt": [
+       "TE ACOMPANHAR",
+       "ACOMPANHAR",
+       "ACOMPANHAR VOCÊ",
+       "ACOMPANHAR VOCÊS"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A tonalidade que emana da verdadeira Ma'habre. O plano dos deuses antigos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Green hue",
+      "pt": [
+       "TOM VERDE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O festival de Termina é um evento organizado pelos deuses antigos.\"",
+     "\"Até onde sabemos, o deus da lua está frequentemente envolvido neste jubileu intrigante.\"",
+     "\"Não entendemos o significado oculto desse festival, mas, em resumo, é um vale-tudo, uma battle royale, por assim dizer, entre vários competidores.\"",
+     "\"Supostamente há um grande prêmio esperando no final.\""
+    ],
+    "palavras": [
+     {
+      "en": "Termina",
+      "pt": [
+       "Termina"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O deus antigo que surgiu da união de Sylvian e Gro-goroth.\"",
+     "\"Vinushka é sinônimo de natureza. O deus aparece em diferentes formas em diferentes regiões do mundo.\"",
+     "\"Isso é natural, já que a própria natureza também se apresenta de diferentes formas ao redor do mundo.\""
+    ],
+    "palavras": [
+     {
+      "en": "Vinushka",
+      "pt": [
+       "Vinushka"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Essas feras peculiares correm soltas nas mais profundas florestas da Europa.\"",
+     "\"Eles têm um claro alinhamento com o deus antigo Vinushka, mas exatamente qual é essa conexão... não sabemos.\"",
+     "\"O Iki-turso é conhecido por se levantar de seu sono durante os momentos em que a natureza está sob ameaça.\""
+    ],
+    "palavras": [
+     {
+      "en": "Iki-turso",
+      "pt": [
+       "Iki-turso"
+      ]
+     },
+     {
+      "en": "Iki-Turso",
+      "pt": [
+       "Iki-Turso"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tema": "Lugares",
+  "respostas": [
+   {
+    "falas": [
+     "\"O grande ocidental reino de Rondon. O centro da civilização ocidental.\"",
+     "\"Ele se formou a partir de centenas de pequenas nações e tribos em guerra, que passaram a lutar sob uma só bandeira.\""
+    ],
+    "palavras": [
+     {
+      "en": "Rondon",
+      "pt": [
+       "Rondon"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O reino do norte que permaneceu majoritariamente independente.\"",
+     "\"Conhecido por sua vontade de ferro e por seus navios avançados, que chegam até os continentes mais ocidentais.\""
+    ],
+    "palavras": [
+     {
+      "en": "Oldegård",
+      "pt": [
+       "Oldegård"
+      ]
+     },
+     {
+      "en": "Oldegard",
+      "pt": [
+       "Oldegard"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A cidade sagrada dos Santuários Orientais. Originalmente a pátria do deus antigo Alll-mer.\"",
+     "\"Um polo de todo o comércio, seja do leste ou do oeste.\""
+    ],
+    "palavras": [
+     {
+      "en": "Jettaiah",
+      "pt": [
+       "Jettaiah"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O continente da velha ordem mundial. Uma terra desconhecida pela maior parte do mundo ocidental.\"",
+     "\"Mesmo nós, os novos deuses, sabemos pouco sobre o continente.\""
+    ],
+    "palavras": [
+     {
+      "en": "Vinland",
+      "pt": [
+       "Vinland"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O continente da velha ordem mundial. Uma terra desconhecida pela maior parte do mundo ocidental.\"",
+     "\"Mesmo nós, os novos deuses, sabemos pouco desta parte do mundo. O continente está fortemente conectado aos deuses antigos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Dark continent",
+      "pt": [
+       "SOMBRIO CONTINENTE",
+       "CONTINENTE SOMBRIO",
+       "CONTINENTE ESCURO",
+       "CONTINENTE"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A cidade dos deuses. Depois que tomamos a cidade dos deuses antigos, decidimos residir aqui. Alguns remanescentes dos deuses antigos ainda permanecem na cidade.\"",
+     "\"Tempo e espaço não seguem as mesmas regras aqui. O sol não te aquece e a morte não é a mesma quando você anda por estas ruas.\""
+    ],
+    "palavras": [
+     {
+      "en": "Ma'habre",
+      "pt": [
+       "Ma'habre"
+      ]
+     },
+     {
+      "en": "Mahabre",
+      "pt": [
+       "Mahabre"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A linguagem, sempre em mudança, transformou Ma’habre em Mahavre.\"",
+     "\"A cidade dos deuses. Depois que tomamos a cidade dos deuses antigos, decidimos residir aqui. Alguns remanescentes dos deuses antigos ainda permanecem na cidade.\"",
+     "\"Tempo e espaço não seguem as mesmas regras aqui. O sol não te aquece e a morte não é a mesma quando você anda por estas ruas.\""
+    ],
+    "palavras": [
+     {
+      "en": "Mahavre",
+      "pt": [
+       "Mahavre"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"As masmorras do medo e da fome são antigas. Quase tão velhas quanto esta cidade.\"",
+     "\"Elas passaram por muitas eras diferentes. Elas sempre funcionaram como um nexo entre vários planos diferentes de existência.\"",
+     "\"Na era atual, o Reino de Rondon construiu seções prisionais sobre as antigas tumbas.\"",
+     "\"Eles provavelmente tentaram usar os rumores aterrorizantes sobre as tumbas a seu favor.\"",
+     "\"Mas mal sabiam eles que tal escuridão não poderia ser contida.\""
+    ],
+    "palavras": [
+     {
+      "en": "Dungeons",
+      "pt": [
+       "MASMORRAS",
+       "MASMORRA"
+      ]
+     },
+     {
+      "en": "Fear & hunger",
+      "pt": [
+       "MEDO & FOME"
+      ]
+     },
+     {
+      "en": "Fear and hunger",
+      "pt": [
+       "MEDO E FOME",
+       "MEDO E DA FOME"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Este é o grande salão, é claro.\"",
+     "\"Os novos deuses residem aqui depois que seu reinado chega ao fim.\""
+    ],
+    "palavras": [
+     {
+      "en": "This place",
+      "pt": [
+       "ESTE LUGAR",
+       "ESSE LUGAR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Você viu o mundo lá fora, certo?\"",
+     "\"Foi de lá que você veio, afinal.\"",
+     "\"Você já esqueceu?\"",
+     "\"O mundo dos humanos está um caos. Eles estão esperando pelo seu salvador.\"",
+     "\"Alguém para tirá-los da miséria e da agonia. Alguém para parar guerras intermináveis, alguém para limpá-los de suas doenças.\"",
+     "\"Alguém para destruir a velha ordem mundial e os deuses antigos que causaram os tempos sombrios.\""
+    ],
+    "palavras": [
+     {
+      "en": "Outside",
+      "pt": [
+       "LÁ FORA",
+       "FORA"
+      ]
+     },
+     {
+      "en": "Outside world",
+      "pt": [
+       "MUNDO LÁ FORA",
+       "MUNDO EXTERIOR"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Abissônia, que é a origem da civilização ocidental. Muitos de nós vêm da terra onde as oliveiras florescem e as pessoas tomam banho de sol.\""
+    ],
+    "palavras": [
+     {
+      "en": "Abyssonia",
+      "pt": [
+       "ABISSÔNIA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Como você sabe sobre o vazio?\"",
+     "\"Isso é realmente curioso.\"",
+     "\"O vazio é... É o outro lado da moeda, por assim dizer. Isto é, se o seu mundo é o outro.\"",
+     "\"Alguns também o chamam de 'A verdadeira Ma'habre'... Em certo sentido, o termo é correto, pois dizem que esse é o plano onde os deuses antigos existiram um dia.\"",
+     "\"Receio que até nosso conhecimento seja limitado quando se trata do vazio. É o plano onde a ascensão é finalmente possível.\"",
+     "\"Assim, todos nós passamos uma eternidade vasculhando seus cantos vazios...\""
+    ],
+    "palavras": [
+     {
+      "en": "Void",
+      "pt": [
+       "VAZIO"
+      ]
+     },
+     {
+      "en": "The void",
+      "pt": [
+       "O VAZIO"
+      ]
+     },
+     {
+      "en": "The Void",
+      "pt": [
+       "The Void"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O reino situado na parte oriental da Europa.\"",
+     "\"O reino da Boêmia esteve no meio do fogo cruzado entre o reino de Rondon e os Santuários Orientais várias vezes na história recente.\""
+    ],
+    "palavras": [
+     {
+      "en": "Bohemia",
+      "pt": [
+       "BOÊMIA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma cidade de médio porte situada no norte da Boêmia.\"",
+     "\"Os cidadãos de Prehevil são conhecidos por serem crentes fervorosos de Alll-mer e dos desconhecidos deuses antigos de além do céu azul.\"",
+     "\"Os estudiosos da região sabem surpreendentemente muito sobre astrologia. Para humanos, é claro.\""
+    ],
+    "palavras": [
+     {
+      "en": "Prehevil",
+      "pt": [
+       "Prehevil"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "tema": "Pessoas e deuses",
+  "respostas": [
+   {
+    "falas": [
+     "\"Francóis, o dominador. O novo deus da era atual. Ele ascendeu ao poder em busca de mais força para unificar as terras em guerra.\"",
+     "\"Egoisticamente, ele assumiu o controle do templo dourado e tenta governar Ma'habre com seu punho de ferro.\"",
+     "\"Ele merece morrer.\""
+    ],
+    "palavras": [
+     {
+      "en": "Francois",
+      "pt": [
+       "Francois"
+      ]
+     },
+     {
+      "en": "Francóis",
+      "pt": [
+       "Francóis"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Nos livros e lendas ele atende pelo nome de 'o esquecido' ou 'o quinto', mas seu nome de nascimento é Nosramus.\""
+    ],
+    "palavras": [
+     {
+      "en": "Forgotten one",
+      "pt": [
+       "O ESQUECIDO",
+       "ESQUECIDO"
+      ]
+     },
+     {
+      "en": "Fifth one",
+      "pt": [
+       "O QUINTO",
+       "QUINTO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Ele fazia parte da irmandade que consistia em 4 dos novos deuses atuais.\"",
+     "\"Supostamente, ele entendeu a verdadeira natureza do esquema maior e, por isso, recusou sua ascensão.\"",
+     "\"Desde então, ele foi esquecido por nós e deve ser deixado na escuridão, apodrecendo pelo tempo que for.\""
+    ],
+    "palavras": [
+     {
+      "en": "Nosramus",
+      "pt": [
+       "Nosramus"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um ser puro, em que a força dos novos deuses e uma semente do homem das profecias se unem.\"",
+     "\"Nunca na história escrita houve situação semelhante. É realmente emocionante, não é?\"",
+     "\"Podemos esperar grandes coisas dela.\""
+    ],
+    "palavras": [
+     {
+      "en": "Girl",
+      "pt": [
+       "GAROTA",
+       "MENINA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Existem coisas e seres sobre os quais nem mesmo nós falamos.\"",
+     "\"Seres que vêm do desconhecido além dos céus azuis.\""
+    ],
+    "palavras": [
+     {
+      "en": "Miro",
+      "pt": [
+       "Miro"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A nova deusa. Ela acredita no potencial infinito da humanidade. Que qualquer coisa pode estar ao seu alcance, se você se esforçar o suficiente.\"",
+     "\"Ela está ciente do fim de uma era e procura desesperadamente uma maneira de continuar seu reinado além do tempo de vida que lhe foi destinado.\"",
+     "\"Ela acredita que Le'garde detém a chave para a existência eterna.\""
+    ],
+    "palavras": [
+     {
+      "en": "Nilvan",
+      "pt": [
+       "Nilvan"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O novo deus do esclarecimento. Valteil é o atual mestre das grandes bibliotecas.\"",
+     "\"Ele é obcecado pela criação de vida artificial. Ele desperdiçou seu ciclo nas bibliotecas sem muito sucesso.\"",
+     "\"Ele acredita que esta seja a chave para a verdadeira divindade. Ele acredita que a criação da vida fecha a lacuna entre os novos deuses e os antigos.\""
+    ],
+    "palavras": [
+     {
+      "en": "Valteil",
+      "pt": [
+       "Valteil"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Também conhecido como Ronn Chambara quando ainda andava entre os homens como um mero mortal.\"",
+     "\"Outrora poeta, ele acredita que nenhuma grande arte pode ser alcançada sem dor e sofrimento. Agora, como novo deus, ele segue os mesmos princípios.\""
+    ],
+    "palavras": [
+     {
+      "en": "Tormented one",
+      "pt": [
+       "O ATORMENTADO",
+       "ATORMENTADO"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Ronn Chambara quando ele ainda andava entre os homens como um mero mortal.\"",
+     "\"Outrora poeta, ele acredita que nenhuma grande arte pode ser alcançada sem dor e sofrimento. Agora, como novo deus, ele segue os mesmos princípios.\""
+    ],
+    "palavras": [
+     {
+      "en": "Chambara",
+      "pt": [
+       "Chambara"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um servo do deus trapaceiro - a Lua. Suas motivações seguem o caminho traçado pelo deus antigo.\"",
+     "\"Infelizmente, nem nós entendemos seus caminhos misteriosos...\""
+    ],
+    "palavras": [
+     {
+      "en": "Pocketcat",
+      "pt": [
+       "Pocketcat"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma alma que irradia a luz de um deus antigo. A alma formou-se dentro do corpo de uma garotinha.\"",
+     "\"A mãe do ser ancestral é a Infinita, e o pai é o homem das profecias.\"",
+     "\"Os resultados de tal união profana não são familiares para nós.\""
+    ],
+    "palavras": [
+     {
+      "en": "Ancient one",
+      "pt": [
+       "SER ANCESTRAL",
+       "ANCESTRAL"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O deus trapaceiro, também conhecido como deus da Lua. Ele é um dos últimos deuses antigos que ainda observam a humanidade.\"",
+     "\"Ele é um tipo ciumento. Não compartilharia a divindade e a ordem mundial com os humanos e os novos deuses.\"",
+     "\"Ele tem muitos estratagemas para diminuir nossa influência.\""
+    ],
+    "palavras": [
+     {
+      "en": "Trickster god",
+      "pt": [
+       "DEUS TRAPACEIRO",
+       "TRAPACEIRO"
+      ]
+     },
+     {
+      "en": "Moon",
+      "pt": [
+       "LUA"
+      ]
+     },
+     {
+      "en": "The Moon",
+      "pt": [
+       "A LUA"
+      ]
+     },
+     {
+      "en": "Moon god",
+      "pt": [
+       "DEUS DA LUA"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O novo deus do esclarecimento que precedeu Nas'hrah nas grandes bibliotecas.\"",
+     "\"Ele criou as grandes bibliotecas para armazenar o imenso conhecimento que o mundo comporta.\"",
+     "\"Ele desejava que um dia os arquivos superassem o conhecimento e a sabedoria dos deuses antigos.\"",
+     "\"A partir de então, cada novo deus do esclarecimento dedicaria seu ciclo nas bibliotecas a um assunto que ele mesmo escolhesse.\""
+    ],
+    "palavras": [
+     {
+      "en": "Bethel",
+      "pt": [
+       "Bethel"
+      ]
+     },
+     {
+      "en": "Betel",
+      "pt": [
+       "Betel"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Cahara do Sul... É originário dos Santuários Orientais. Um filho bastardo deixado sozinho em tenra idade.\"",
+     "\"De alguma forma, essa pobre alma encontrou o caminho para essas masmorras...\""
+    ],
+    "palavras": [
+     {
+      "en": "Cahara",
+      "pt": [
+       "Cahara"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Uma figura intimidadora, com certeza. Parece que até mesmo um bruto do norte como ele sabe apreciar sutileza e conhecimento.\""
+    ],
+    "palavras": [
+     {
+      "en": "Ragnvaldr",
+      "pt": [
+       "Ragnvaldr"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"Um dos sacerdotes sombrios mais notórios da era moderna. Não ficaríamos surpresos se ele se levantasse e se tornasse o novo esclarecido.\""
+    ],
+    "palavras": [
+     {
+      "en": "Enki",
+      "pt": [
+       "Enki"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"A cavaleira de confiança do profetizado. Ela parece terrivelmente apagada ao lado do brilho ofuscante dele...\"",
+     "\"Mas seria um erro subestimar o potencial dela...\""
+    ],
+    "palavras": [
+     {
+      "en": "D'arce",
+      "pt": [
+       "D'arce"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O profetizado... Já em vida, muitos contos foram escritos e cantados sobre ele.\"",
+     "\"Não sabemos onde a profecia começou, mas nem precisamos dizer que é tudo falácia.\"",
+     "\"Mas o homem... é um tipo curioso.\"",
+     "\"Definitivamente há algo diferente nele. Qualquer que seja seu papel no esquema maior, no mínimo ele deu início a algo maior...\""
+    ],
+    "palavras": [
+     {
+      "en": "Le'garde",
+      "pt": [
+       "Le'garde"
+      ]
+     }
+    ]
+   },
+   {
+    "falas": [
+     "\"O novo deus anterior, que tomou as bibliotecas para si depois do grande Bethel.\"",
+     "\"Como Bethel caiu nos truques patéticos de Nas'hrah é um completo mistério para nós.\"",
+     "\"Nas'hrah não estava contente com o que temos aqui. Verme miserável...\"",
+     "\"O velho tolo... Sua mente estava fraca, seu corpo estava fraco e acima de tudo, ele não aguentou a pressão que este lugar tem sobre as pessoas.\"",
+     "\"Sem razão, ele costumava sodomizar todos os que estavam em seu caminho...\"",
+     "\"Era assim que ele desejava passar seus dias, em vez de desfrutar da verdadeira divindade que temos aqui.\""
+    ],
+    "palavras": [
+     {
+      "en": "Nas'hrah",
+      "pt": [
+       "Nas'hrah"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

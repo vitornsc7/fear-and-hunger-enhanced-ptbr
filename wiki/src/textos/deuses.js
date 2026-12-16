@@ -1,0 +1,8 @@
+export const DEUSES = [
+  { slug: 'gro-goroth', nome: 'Gro-goroth', sub: 'Deus antigo da destruição', pergunta: 'Blood magic', icone: 17, texto: ['Deu à humanidade a magia de sangue. Suas magias ferem, queimam e trazem mortos de volta.'], livros: ['Estudos de Gro-goroth I', 'Magia de Sangue e Flor I'] },
+  { slug: 'sylvian', nome: 'Sylvian', sub: 'Deusa antiga do amor e da fertilidade', pergunta: 'Love magic', icone: 20, texto: ['Deixou a magia de amor, segundo a visão dela do que é amor. É a principal fonte de cura por magia.'], livros: ['Estudos de Sylvian I', 'A criação da vida I', 'A criação da vida II', 'Instruções de Renascimento'] },
+  { slug: 'alll-mer', nome: 'Alll-mer', sub: 'O deus que andou entre os homens', icone: 19, texto: ['Ocupa neste mundo o lugar de Cristo. Sua terra de origem é Jettaiah, a cidade sagrada dos Santuários Orientais. Suas habilidades são de movimento e transformação.'], livros: ['Estudos de Alll-mer I', 'Os Cavaleiros da Penitência'] },
+  { slug: 'deus-das-profundezas', nome: 'Deus das Profundezas', sub: 'O que dorme no Altar da escuridão', icone: 21, texto: ['Uma criatura colossal adormecida no sexto nível. Suas magias são de insetos, vermes e corvos.', 'É possível entrar no corpo dele. Destruir os três corações abre o caminho para A Manopla e para os [[Finais|finais A e B]].'], livros: [] },
+  { slug: 'deus-da-lua', nome: 'Deus da lua', sub: 'O trapaceiro', pergunta: 'Moon god', texto: ['Um dos últimos deuses antigos que ainda observam a humanidade. Age por meio de servos, como o [[Pocketcat]] e a [[Dama da lua]].'], livros: [] },
+  { slug: 'vinushka', nome: 'Vinushka', sub: 'A natureza', pergunta: 'Vinushka', texto: ['Nasceu da união de [[Sylvian]] e [[Gro-goroth]].'], livros: [] },
+];
