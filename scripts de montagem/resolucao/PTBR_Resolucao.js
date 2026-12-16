@@ -565,4 +565,18 @@
         _titleCommandWindow.call(this);
         this._commandWindow.setHandler('options', this.commandOptions.bind(this));
     };
+
+    function pularSeparador(janela, mover, args) {
+        var antes = janela.index();
+        for (var i = 0; i < janela.maxItems(); i++) {
+            mover.apply(janela, args);
+            if (janela.currentSymbol() !== 'none' || janela.index() === antes) break;
+        }
+        if (janela.currentSymbol() === 'none') janela.select(antes);
+    }
+
+    ['cursorDown', 'cursorUp', 'cursorPagedown', 'cursorPageup'].forEach(function (f) {
+        var antigo = Window_Options.prototype[f];
+        Window_Options.prototype[f] = function () { pularSeparador(this, antigo, arguments); };
+    });
 })();

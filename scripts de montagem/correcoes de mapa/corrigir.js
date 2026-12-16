@@ -8,7 +8,7 @@ const JOGO = (function () {
   }
 })();
 const PACOTE = path.join(RAIZ, 'www');
-const DESTINOS = [[JOGO, 'jogo']].concat(fs.existsSync(path.join(PACOTE, 'js', 'plugins.js')) ? [[PACOTE, 'pacote']] : []);
+const DESTINOS = [[JOGO, 'jogo']].concat(!process.argv.includes('--so-jogo') && fs.existsSync(path.join(PACOTE, 'js', 'plugins.js')) ? [[PACOTE, 'pacote']] : []);
 const PLUGIN = { nome: 'PTBR_Colisao', desc: '[PTBR] Bloqueia bordas de pedra que dava para atravessar.' };
 const gravar = process.argv.includes('--gravar');
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
@@ -48,13 +48,24 @@ const CORRECOES = [
       { x: 44, y: 48, de: [1587, 0, 216, 116], para: [1587, 116, 216, 0] },
     ],
   })),
+  ...[[37, 'level3_B'], [172, 'Prisons']].map(([mapa, nome]) => ({
+    mapa, nome,
+    desc: 'Corrimão da escada (x=35, y=22) subia um quadrado a mais e fechava a passagem para trás da grade ' +
+      '(x=36, y=22). Agora a grade começa com o canto próprio dela, como no Map006 e no Map059.',
+    celulas: [
+      { x: 35, y: 22, de: [0, 0, 513, 538], para: [0, 0, 0, 513] },
+      { x: 36, y: 22, de: [0, 0, 513, 514], para: [0, 0, 513, 531] },
+    ],
+  })),
 ];
 
-const log = [], saidas = {};
-const mapas = {};
+const log = [], saidas = [];
+for (const [base, destino] of DESTINOS) {
+const mapas = {}, mudou = {};
+log.push(`[${destino}] ${base}`);
 for (const c of CORRECOES) {
   const rel = 'data/Map' + String(c.mapa).padStart(3, '0') + '.json';
-  const m = mapas[rel] || (mapas[rel] = JSON.parse(fs.readFileSync(path.join(JOGO, rel), 'utf8')));
+  const m = mapas[rel] || (mapas[rel] = JSON.parse(fs.readFileSync(path.join(base, rel), 'utf8')));
   const W = m.width, H = m.height, idx = (x, y, z) => (z * H + y) * W + x;
   const cam = (x, y) => [0, 1, 2, 3].map(z => m.data[idx(x, y, z)]);
   const pg = k => m.events[k.ev] && m.events[k.ev].pages[k.pag - 1];
@@ -75,8 +86,10 @@ for (const c of CORRECOES) {
       else p[campo] = v;
     }
   }
-  saidas[rel] = m;
+  mudou[rel] = m;
   log.push(`  Map${c.mapa} ${c.nome}: ${c.desc}`);
+}
+for (const rel in mudou) saidas.push({ base, nome: destino, rel, m: mudou[rel] });
 }
 
 const plugin = [];
@@ -93,16 +106,17 @@ for (const [base, nome] of DESTINOS) {
 }
 for (const p of plugin) log.push(`  [${p.nome}] ${p.rel}: ${p.msg} ${PLUGIN.nome} (bordas de pedra atravessáveis)`);
 
-if (DESTINOS.length < 2) log.push('  (pacote www/ não existe no repositório: só o jogo instalado é alterado)');
+if (DESTINOS.length < 2) log.push(process.argv.includes('--so-jogo') ? '  (--so-jogo: o pacote www/ não foi alterado)' : '  (pacote www/ não existe no repositório: só o jogo instalado é alterado)');
 console.log(log.join('\n') || '  nada a fazer');
-if (!Object.keys(saidas).length && !plugin.length) { console.log('\nTudo já está corrigido.'); process.exit(0); }
-if (!gravar) { console.log(`\n(simulação: ${Object.keys(saidas).length + plugin.length} arquivo(s) mudariam. Rode com --gravar para aplicar.)`); process.exit(0); }
+if (!saidas.length && !plugin.length) { console.log('\nTudo já está corrigido.'); process.exit(0); }
+if (!gravar) { console.log(`\n(simulação: ${saidas.length + plugin.length} arquivo(s) mudariam. Rode com --gravar para aplicar.)`); process.exit(0); }
 const bk = path.join(__dirname, 'backups', stamp);
 const backup = (base, nome, rel) => { const alvo = path.join(base, rel), b = path.join(bk, nome, rel); if (fs.existsSync(alvo)) { fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(alvo, b); } };
-for (const [rel, m] of Object.entries(saidas)) {
+for (const { base, nome, rel, m } of saidas) {
   const txt = enc(m);
   JSON.parse(txt);
-  for (const [base, nome] of DESTINOS) { backup(base, nome, rel); fs.writeFileSync(path.join(base, rel), txt); }
+  backup(base, nome, rel);
+  fs.writeFileSync(path.join(base, rel), txt);
 }
 for (const p of plugin) { backup(p.base, p.nome, p.rel); fs.mkdirSync(path.dirname(path.join(p.base, p.rel)), { recursive: true }); fs.writeFileSync(path.join(p.base, p.rel), p.conteudo); }
 console.log(`\nGravado em: ${DESTINOS.map(d => d[1]).join(' e ')}. Backup em ${bk}`);

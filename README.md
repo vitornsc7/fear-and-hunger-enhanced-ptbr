@@ -19,6 +19,7 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 - [Opção de resolução](#opção-de-resolução)
 - [Corrida e tocha](#corrida-e-tocha)
 - [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu)
+- [Cama e cara ou coroa](#cama-e-cara-ou-coroa)
 - [Correções de bugs do jogo](#correções-de-bugs-do-jogo)
 - [Limitações conhecidas](#limitações-conhecidas)
 - [Para quem quer contribuir: ferramentas](#para-quem-quer-contribuir-ferramentas)
@@ -54,6 +55,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Correções de bugs** | Correções do motor, de batalha, de itens, de mapas e da navegação da Hexen. Veja [Correções de bugs](#correções-de-bugs-do-jogo). |
 | **Corrida e tocha** | Segurar Shift (X no controle de Xbox, Quadrado no de PlayStation) faz o personagem andar (no original ele corria o tempo todo), e a tocha apaga quando o personagem perde os dois braços. Veja [Corrida e tocha](#corrida-e-tocha). |
 | **Itens no menu** | Comer, ler livros e usar a maioria dos itens não fecha mais o menu. Veja [Itens usados sem fechar o menu](#itens-usados-sem-fechar-o-menu). |
+| **Cama e moeda** | A cama só pede cara ou coroa se ainda houver um monstro vivo que possa te acordar, e a moeda aparece também em lugares escuros. Veja [Cama e cara ou coroa](#cama-e-cara-ou-coroa). |
 | **Pergaminho em português** | O Pergaminho vazio e o "Pergunte o que quiser" aceitam o que o jogador digita em português (ainda sendo possível digitar em inglês caso queira), com limite de 26 letras e a tela de digitar corrigida. Veja [Pergaminho](#pergaminho-vazio-e-pergunte-o-que-quiser-em-português). |
 
 ---
@@ -72,6 +74,7 @@ A tradução original (do Emílio, ver [Créditos](#créditos)) foi revisada int
 - **Consistência**: o mesmo termo em inglês passou a ter sempre a mesma tradução (ver [Padronização de nomes](#padronização-de-nomes)). Um glossário com cerca de 80 termos é conferido automaticamente em todos os textos.
 - **Revisão geral por sugestões**: o jogo inteiro foi relido em blocos, gerando cerca de 2.700 sugestões de melhoria (erros, trechos com sentido trocado, frases traduzidas ao pé da letra e termos inconsistentes). Cada sugestão foi conferida na ferramenta de revisão antes de entrar no jogo.
 - **"Deixar para lá"**: nas escolhas que só fecham um menu, a opção é "Deixar para lá", sem aspas. Quando o personagem responde a alguém, vira fala, entre aspas ("Deixa pra lá...", "Esquece.").
+- **Quantidades fora da cor**: nos avisos de item, só o nome do item fica colorido, e a quantidade fica na cor normal do texto.
 - **Estados** (32 correções): nomes e mensagens de estado revisados para caber na linha de batalha, focando em escrever os atributos de forma neutra.
 
 ### Números
@@ -164,7 +167,7 @@ Detalhes em [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescree
 
 ## Opção de resolução
 
-Em *Opções → Geral → Resolução* dá para escolher a tela do jogo. A troca vale na hora e fica salva nas configurações. A tela inicial voltou a ter **Opções** (o jogo original tinha tirado), então dá para escolher antes de começar.
+Em *Opções → Geral → Resolução* dá para escolher a tela do jogo. A troca vale na hora e fica salva nas configurações. A tela inicial voltou a ter **Opções** (o jogo original tinha tirado), então dá para escolher antes de começar. Na tela de Opções, o cursor agora pula as linhas em branco.
 
 | Resolução | Como fica |
 |---|---|
@@ -199,11 +202,27 @@ Detalhes em [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corr
 No original, usar no menu qualquer item que chama um evento (comida, livros, frascos, mapas...) fecha o menu e volta para o mapa. Não é uma regra do jogo: é uma limitação do RPG Maker MV, que só roda eventos no mapa. O plugin `PTBR_ItensNoMenu.js` roda o mesmo evento do original, comando por comando, dentro do menu:
 
 - **Comida:** o menu continua aberto na escolha do personagem. O aviso do jogo ("... sente menos fome.") aparece no menu e o número de **Fome** no retrato muda na hora.
+- **Quando o item acaba:** a escolha do personagem fecha e volta para a lista de itens. Enquanto houver mais dele, o menu continua no mesmo item.
 - **Livros, diários, cartas e mapas:** o menu some enquanto a imagem e as mensagens aparecem e volta na lista de itens quando termina a leitura.
 
 Para não quebrar nada, o plugin confere cada comando do evento antes de rodar. Só roda no menu o que não depende do mapa (mensagens, escolhas, interruptores, variáveis, imagens, sons, esperas, itens, estados, habilidades e fome). Qualquer outra coisa faz o menu fechar como no original. Continuam fechando: Livro antigo, Tocha, Lanterna, Livro do esclarecimento, Cachimbo, Pergaminho vazio, As passagens de Ma'habre, Serra de osso e Cubo das profundezas.
 
 Detalhes em [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu).
+
+---
+
+## Cama e cara ou coroa
+
+Dois plugins novos, que corrigem problemas do jogo original:
+
+1. **Cama** (`PTBR_Cama.js`)
+   - Cada cama tem uma lista de monstros que podem acordar o jogador, e a moeda deveria aparecer só se um deles estivesse vivo. No original, a marcação de "tem monstro vivo" nunca era desligada: depois da primeira vez, a moeda aparecia para sempre, mesmo com todos mortos.
+   - Agora, com todos os monstros daquela cama mortos, o personagem dorme e salva direto. Com algum vivo, tudo continua como no original.
+   - A cama do porão do andar 3 (Crow Mauler) tem lógica própria e não muda.
+2. **Moeda no escuro** (`PTBR_Moeda.js`)
+   - A animação do cara ou coroa era desenhada embaixo da escuridão, então em lugar escuro não dava para ver a moeda. Agora ela aparece por cima da sombra, em todos os mapas.
+
+Detalhes em [`scripts de montagem/cama`](scripts%20de%20montagem/cama) e [`scripts de montagem/moeda`](scripts%20de%20montagem/moeda).
 
 ---
 
@@ -232,7 +251,8 @@ Essas correções são originais desse patch e esses bugs já se encontravam no 
 - **Level2_Basement_B**: pedras na sala do círculo de ritual que podiam ser atravessadas.
 - **Level2_Basement_A**: barril que sumia depois de revistado e deixava andar por cima dele.
 - **Level2_Basement_A, Flipside_Basement_A e Level2_Basement_B**: pilha de barris na borda da sala que podia ser atravessada.
-- **Bordas de pedra das paredes** (60 pontos em 16 mapas, quase todos nas variações dos níveis 1 e 3): a peça de borda de pedra é marcada como passável e fica por cima da parede; o jogo bloqueava só a última célula de cada coluna, e dava para andar por cima das outras. Corrigido pelo plugin `PTBR_Colisao.js`, sem mexer nos mapas (vale também para saves feitos dentro do mapa).
+- **level3_B e Prisons**: o corrimão da escada subia um quadrado a mais e fechava a passagem para trás da grade.
+- **Paredes, pedras e troncos atravessáveis** (178 quadrados em 41 mapas): em vários lugares a peça da borda é marcada como passável e fica por cima da parede, e dava para andar sobre ela. Os pontos foram achados em teste e com uma [varredura de todos os mapas](ferramentas/varredura%20de%20colisao), e escolhidos um por um. Nos achados pela varredura, só entraram lugares em que nenhum caminho se fecha e nenhum evento ou cena passa. Corrigido pelo plugin `PTBR_Colisao.js`, sem mexer nos mapas (vale também para saves feitos dentro do mapa).
 
 Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no jogo que já era do original, mas não consegui identificar. Pelo que busquei, todos os barris agora estão corretos e não vão sumir mais ao serem abertos.
 
@@ -257,12 +277,15 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | Ferramenta | Para que serve |
 |---|---|
 | [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
+| [`ferramentas/varredura de colisao`](ferramentas/varredura%20de%20colisao) | Procura em todos os mapas paredes que dá para atravessar e monta uma página para responder caso a caso se é erro ou não. Só aponta: não altera o jogo. |
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
 | [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida (Shift para andar) e da tocha sem braços. |
 | [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
+| [`scripts de montagem/cama`](scripts%20de%20montagem/cama) | Instala o plugin que tira a moeda da cama quando os monstros dela já morreram. |
+| [`scripts de montagem/moeda`](scripts%20de%20montagem/moeda) | Instala o plugin que mostra a moeda do cara ou coroa no escuro. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
-| [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das bordas de pedra (`PTBR_Colisao.js`). |
+| [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das paredes atravessáveis (`PTBR_Colisao.js`). |
 | [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
 | [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa) | Instala o plugin das bordas suaves nos mapas menores que a tela. |
 | [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao) | Instala a opção de resolução (1280x720, 1280x800 e original) e copia as imagens e o vídeo do modo original. Usa o backup do jogo original (`_BACKUP original (antes do PTBR+Widescreen)`) ao lado da pasta do jogo. |
@@ -277,12 +300,16 @@ Todos os scripts que gravam alguma coisa **simulam por padrão** e só gravam co
 ## Estrutura do repositório
 
 ```
-ferramentas/                 ferramenta de revisão de texto (e glossário de termos)
+ferramentas/
+  revisao de texto/          página de revisão de texto (e glossário de termos)
+  varredura de colisao/      procura paredes atravessáveis nos mapas
 scripts de montagem/         scripts que montam e corrigem o pacote
   pergaminho/                dicionário do Pergaminho vazio em português
   widescreen/                correções de posição do widescreen
   corrida e tocha/           Shift para andar e tocha sem braços
   itens no menu/             comida e livros sem fechar o menu
+  cama/                      cama sem moeda quando os monstros já morreram
+  moeda/                     moeda do cara ou coroa visível no escuro
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
   correcoes de mapa/         correções de colisão dos mapas
   hexen/                     contador de almas e navegação da Hexen

@@ -1,8 +1,14 @@
 const fs = require('fs'), path = require('path');
 
 const RAIZ = path.resolve(__dirname, '..', '..');
-const JOGO = path.resolve(RAIZ, '..', '..', 'www');
+const JOGO = (function () {
+  for (let d = __dirname; ; d = path.dirname(d)) {
+    if (fs.existsSync(path.join(d, 'Game.exe')) && fs.existsSync(path.join(d, 'www', 'index.html'))) return path.join(d, 'www');
+    if (path.dirname(d) === d) throw new Error('Pasta do jogo (Game.exe + www/index.html) não encontrada acima de ' + __dirname);
+  }
+})();
 const PACOTE = path.join(RAIZ, 'www');
+const DESTINOS = [['jogo', JOGO]].concat(!process.argv.includes('--so-jogo') && fs.existsSync(path.join(PACOTE, 'js', 'plugins.js')) ? [['pacote', PACOTE]] : []);
 const gravar = process.argv.includes('--gravar');
 const stamp = new Date().toISOString().replace(/[-:T]/g, '').slice(0, 12);
 
@@ -28,7 +34,7 @@ function pluginsJs(s, log) {
 }
 
 let total = 0;
-for (const [nome, www] of [['jogo', JOGO], ['pacote', PACOTE]]) {
+for (const [nome, www] of DESTINOS) {
   const log = [], muda = [];
   const bkDir = path.join(__dirname, 'backups', stamp, nome);
 

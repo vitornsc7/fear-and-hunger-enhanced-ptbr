@@ -1,0 +1,22 @@
+VARREDURA DE COLISÃO
+====================
+
+Procura em todos os mapas lugares onde a parede aparece na tela, mas dá para andar em cima
+dela, e becos escondidos atrás das paredes. Só aponta: não altera nada no jogo. Quem decide
+o que é erro é você, na página varredura.html.
+
+Como usar
+---------
+  1. npm install --no-save @napi-rs/canvas   (só na primeira vez, nesta pasta)
+  2. node varrer.js                          gera o varredura.html (lê o jogo instalado)
+  3. Abra o varredura.html, responda os casos e clique em "Exportar respostas".
+     O arquivo varredura-colisao_....json vai para a pasta Downloads.
+
+As correções vão para scripts de montagem/correcoes de mapa/PTBR_Colisao.js. O que já está
+corrigido lá não aparece de novo na varredura.
+
+Limites
+-------
+  - Testada com 94 quadrados já corrigidos, ela acha 85. Não garante todos os erros.
+  - Não procura o contrário: lugares livres que bloqueiam sem motivo.
+  - Desenha só a primeira página de cada evento, sem conferir se ele bloqueia no jogo.

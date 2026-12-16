@@ -2,6 +2,7 @@ OPÇÃO DE RESOLUÇÃO (1280x720 / 1280x800 / Original 816x624)
 ============================================================
 
 Adiciona "Resolução" em Configurações > Geral. A troca vale na hora e fica salva no config.
+Na tela de Opções, o cursor pula as linhas em branco.
 
 Como funciona em 1280x800
 -------------------------

@@ -107,6 +107,25 @@
         this._gabWindow = this._ptbrAviso;
     };
 
+    Scene_Item.prototype.ptbrVoltarAoItem = function (item) {
+        var lista = this._itemWindow;
+        var acabou = !item || $gameParty.numItems(item) <= 0;
+        var posicao = lista.index();
+        lista.refresh();
+        var nova = acabou ? -1 : lista._data.indexOf(item);
+        if (nova < 0) nova = Math.max(0, Math.min(posicao, lista.maxItems() - 1));
+        lista.select(nova);
+        if (acabou && this._actorWindow.visible) this.hideSubWindow(this._actorWindow);
+        return acabou;
+    };
+
+    var _useItem = Scene_Item.prototype.useItem;
+    Scene_Item.prototype.useItem = function () {
+        this._ptbrItem = this.item();
+        _useItem.call(this);
+        if (!this._ptbrInterp && !SceneManager.isSceneChanging()) this.ptbrVoltarAoItem(this._ptbrItem);
+    };
+
     var _checkCommonEvent = Scene_Item.prototype.checkCommonEvent;
     Scene_Item.prototype.checkCommonEvent = function () {
         if ($gameTemp.isCommonEventReserved() && !this._ptbrInterp) {
@@ -168,11 +187,11 @@
     Scene_Item.prototype.ptbrTerminar = function () {
         this._ptbrInterp = null;
         this._windowLayer.visible = true;
-        this._itemWindow.refresh();
         this._actorWindow.refresh();
         var janelas = this._ptbrJanelas || [];
         this._ptbrJanelas = null;
-        if (this._actorWindow.visible && janelas.indexOf(this._actorWindow) >= 0) {
+        var acabou = this.ptbrVoltarAoItem(this._ptbrItem);
+        if (!acabou && this._actorWindow.visible && janelas.indexOf(this._actorWindow) >= 0) {
             this._actorWindow.activate();
         } else {
             if (this._actorWindow.visible) this.hideSubWindow(this._actorWindow);

@@ -12,3 +12,6 @@ www/
 
 # Imagens originais do jogo (em inglês), usadas só como base para traduzir
 imagens para traduzir (PNG)/
+
+# Varredura de colisão: a página é gerada pelo varrer.js (tem arte do jogo)
+ferramentas/varredura de colisao/varredura.html

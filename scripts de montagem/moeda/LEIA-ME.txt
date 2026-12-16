@@ -1,0 +1,20 @@
+MOEDA: APARECE TAMBÉM NO ESCURO
+===============================
+
+O problema (também existe no jogo original)
+-------------------------------------------
+  A moeda do cara ou coroa é uma animação (coin_flip) desenhada dentro da camada do
+  mapa. A escuridão do TerraxLighting é desenhada por cima dessa camada, então em lugar
+  escuro a sombra escondia a moeda.
+
+A correção (PTBR_Moeda.js)
+--------------------------
+  A animação da moeda vai para uma camada própria, acima da escuridão e abaixo das
+  imagens e mensagens. Vale para todos os mapas e resoluções. As outras animações
+  continuam como estavam, e nenhum mapa é alterado.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)

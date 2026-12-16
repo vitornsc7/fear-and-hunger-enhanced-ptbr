@@ -10,6 +10,8 @@ RPG Maker MV, que só roda eventos no mapa.
 O plugin roda o mesmo evento do original, comando por comando, dentro do menu de itens:
   - Comida: o menu continua aberto na escolha do personagem. O aviso do jogo ("... sente
     menos fome.") aparece no menu, e o número de Fome no retrato muda na hora.
+  - Quando o item usado acaba, a escolha do personagem fecha e volta para a lista de itens.
+    Enquanto houver mais dele, o menu continua sempre no mesmo item.
   - Livros, diários, cartas e mapas: o menu some enquanto a imagem e as mensagens aparecem,
     e volta na lista de itens quando termina a leitura.
   - Enquanto o evento roda, o menu fica travado: a tecla que fecha as mensagens não usa
@@ -28,5 +30,6 @@ Como usar
 ---------
   node corrigir.js            simula e mostra o que mudaria
   node corrigir.js --gravar   grava no jogo instalado e no pacote (www/), com backup em backups/
+  node corrigir.js --gravar --so-jogo   grava só no jogo instalado (para testar)
 
 Pode rodar de novo quando quiser: o que já está instalado não muda.
