@@ -531,7 +531,7 @@ function runChecks(e, lines) {
   { const m = joined.match(/(?<![\wÀ-ÿ])([\wÀ-ÿ]+)\s+\1(?![\wÀ-ÿ])/i); if (m && !/^(ha|he|hi|ho|hum|não|la|bla|blá|mais|muito|muitos|tic|tac)$/i.test(m[1]) && isNaN(m[1])) add('repetida', '"' + m[0] + '"'); }
   if (isSentence) {
     const m = joined.match(/(?<!\.)[.!?]["”')]*\s+["“(]*[a-zà-ÿ][a-zà-ÿ]/); if (m) add('minuscula', '"' + m[0] + '"');
-    const first = joined.replace(/^[\s"“'(\-—*….]+/, ''); if (/^[a-zà-ÿ]/.test(first) && !/^\.\.\./.test(joined.trim()) && e.k !== 'db') add('inicioMin', '');
+    const first = joined.replace(/^[\s"“'(\-—*….]+/, ''); if (/^[a-zà-ÿ]/.test(first) && !/^\.\.\./.test(joined.trim()) && (e.k !== 'db' || e.id.startsWith('System.json:terms.messages.'))) add('inicioMin', '');
     const end = joined.trim().slice(-1); if (end && !/[.!?…"”'’)\]*~:\-—>»♪]/.test(end) && (e.k !== 'db' || /Descri|Perfil/.test(e.ctx.field || ''))) add('semFinal', '…' + joined.trim().slice(-15));
   }
   { const m = joined.match(/(?<!\.)\.\.(?!\.)|\.{4,}/); if (m) add('reticencias', '"' + m[0] + '"'); }
@@ -601,24 +601,51 @@ function fillSelects() {
 }
 function ignLabel() { const n = CHECKS.filter(c => S.cfg.ign && S.cfg.ign[c[0]]).map(c => c[1]); $('qIgnN').textContent = n.length ? (n.length > 2 ? n.length + ' alertas' : n.join(', ')) : 'nenhum'; }
 document.addEventListener('change', ev => { const c = ev.target.closest('[data-ign]'); if (!c) return; S.cfg.ign = S.cfg.ign || {}; if (c.checked) S.cfg.ign[c.dataset.ign] = 1; else delete S.cfg.ign[c.dataset.ign]; save(); ignLabel(); applyFilter(); });
+// Textos que o jogo junta com outro na hora de mostrar (ex.: "Grupo de %1" + "%1 foi vitorioso!"): monta a frase como aparece na tela.
+const NOME_EX = 'Mercenário', INIMIGO_EX = 'Guarda', COM_GRUPO = ['preemptive', 'surprise', 'victory', 'defeat', 'escapeStart'];
+const ARGS_EX = {
+  partyName: [NOME_EX], emerge: [INIMIGO_EX], obtainExp: ['30', 'EXP'], obtainGold: ['10'], obtainItem: ['Pão'], obtainSkill: ['Arrombamento'],
+  levelUp: [NOME_EX, 'Nível', '2'], useItem: [NOME_EX, 'Pão'], substitute: [NOME_EX, 'Cavaleira'], actionFailure: [INIMIGO_EX],
+  buffAdd: [NOME_EX, 'Ataque'], debuffAdd: [NOME_EX, 'Ataque'], buffRemove: [NOME_EX, 'Ataque'], expTotal: ['EXP'], expNext: ['Nível']
+};
+const poe = (t, a) => String(t).replace(/%(\d+)/g, (m, n) => a[n - 1] ?? m);
+function naTela(e) {
+  if (e.k !== 'db') return [];
+  const txt = x => (editOf(x) || x.pt).join('\n'), t = txt(e);
+  const st = e.f === 'States.json' && /\.message([1-4])$/.exec(e.id);
+  if (st) return (st[1] === '1' ? [NOME_EX] : st[1] === '2' ? [INIMIGO_EX] : [NOME_EX, INIMIGO_EX]).map(n => n + t);
+  if (!e.id.startsWith('System.json:terms.messages.')) return [];
+  const k = e.id.split('.').pop(), de = c => byId.get('System.json:terms.messages.' + c);
+  if (k === 'partyName') return COM_GRUPO.map(de).filter(Boolean).map(x => poe(txt(x), [poe(t, [NOME_EX])]));
+  if (COM_GRUPO.includes(k)) return [poe(t, [de('partyName') ? poe(txt(de('partyName')), [NOME_EX]) : NOME_EX])];
+  if (!/%\d/.test(t)) return [];
+  return [poe(t, ARGS_EX[k] || [/^enemy/.test(k) ? INIMIGO_EX : NOME_EX, '12', 'Corpo'])];
+}
+let escondidos = 0; // textos que a busca achou, mas os outros filtros escondem
 function applyFilter(keepPage) {
   const q = $('qText').value, rx = $('qRegex').checked, cs = $('qCase').checked, inEn = $('qEn').checked, raw = $('qRaw').checked;
   let re = null; if (q) { try { re = new RegExp(rx ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), cs ? '' : 'i'); $('qText').style.borderColor = ''; } catch (err) { $('qText').style.borderColor = 'var(--er)'; return; } }
   const fl = $('qFlag').value, st = $('qStatus').value, kd = $('qKind').value, fi = $('qFile').value;
-  filtered = U.filter(u => {
+  const passa = u => {
     const e = u.e;
     if (kd && e.k !== kd) return false; if (fi && !u.m.some(x => x.f === fi)) return false;
     if (st && uStatus(u) !== st) return false;
     const fls = u.fl.filter(f => !(S.cfg.ign && S.cfg.ign[f[0]])); // alertas que contam para o filtro
     if (fl === '*' && !fls.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl === '-' && fls.some(f => !INFO_CHECKS.has(f[0]))) return false; if (fl && fl !== '*' && fl !== '-' && !u.fl.some(f => f[0] === fl)) return false;
-    if (re) { const t = (editOf(e) || e.pt).join('\n'); const hay = raw ? t : t.split('\n').map(visible).join('\n'); if (!re.test(hay) && !(inEn && e.en && re.test(e.en.join('\n')))) return false; }
     return true;
-  });
+  };
+  const acha = u => {
+    const e = u.e;
+    if (re) { const t = (editOf(e) || e.pt).join('\n'); const hay = raw ? t : t.split('\n').map(visible).join('\n'); if (!re.test(hay) && !(inEn && e.en && re.test(e.en.join('\n'))) && !naTela(e).some(x => re.test(visible(x)))) return false; }
+    return true;
+  };
+  const achados = re ? U.filter(acha) : U;
+  filtered = achados.filter(passa); escondidos = re ? achados.length - filtered.length : 0;
   if (!keepPage) page = 0; drawList(); stats();
 }
 function stats() {
   const c = { pend: 0, ok: 0, fix: 0, ign: 0, chg: 0, del: 0 }; for (const u of U) c[uStatus(u)]++;
-  $('stats').innerHTML = `<b>${U.length}</b> textos${U.length !== E.length ? ' únicos' : ''} · <b>${c.ok}</b> OK · <b>${c.fix}</b> corrigir · <b>${c.ign}</b> ignorar · <b>${c.pend}</b> pendentes` + (c.del ? ` · <b>${c.del}</b> balões a excluir` : '') + (c.chg ? ` · <b>${c.chg}</b> mudaram` : '') + ` · filtro: <b>${filtered.length}</b>`;
+  $('stats').innerHTML = `<b>${U.length}</b> textos${U.length !== E.length ? ' únicos' : ''} · <b>${c.ok}</b> OK · <b>${c.fix}</b> corrigir · <b>${c.ign}</b> ignorar · <b>${c.pend}</b> pendentes` + (c.del ? ` · <b>${c.del}</b> balões a excluir` : '') + (c.chg ? ` · <b>${c.chg}</b> mudaram` : '') + ` · filtro: <b>${filtered.length}</b>` + (escondidos ? ` · <a class="lk" id="verEsc">mais ${escondidos} achado(s) na busca, escondido(s) pelos filtros: mostrar</a>` : '');
 }
 function where(e) {
   const c = e.ctx; const parts = [];
@@ -642,7 +669,7 @@ function cardHTML(u) {
   return `<div class="card s-${s}" data-id="${esc(u.id)}">
     <div class="meta"><span class="badge">${esc(KIND[e.k] || e.k)}</span>${u.m.length > 1 ? `<span class="badge" style="border-color:var(--ac)">×${u.m.length}</span>` : ''}${e.ctx.face ? `<span class="badge" title="imagem do rosto (indica quem fala)">rosto: ${esc(e.ctx.face)}</span>` : ''}<span>${where(e)}</span>${s === 'chg' ? '<span class="flag">o texto mudou desde a sua revisão</span>' : ''}${s === 'del' ? '<span class="flag">balão marcado para EXCLUIR</span>' : ''}${flags}</div>
     <div class="cols${D.temIngles ? '' : ' noen'}">
-      <div><div class="lbl"><span>Português${ed ? ' (com sua correção)' : ''}</span></div><div class="txt">${ptH}</div></div>
+      <div><div class="lbl"><span>Português${ed ? ' (com sua correção)' : ''}</span></div><div class="txt">${ptH}</div>${naTela(e).map(x => `<div class="small" title="O jogo junta este texto com outro. Os nomes são só exemplos.">Na tela: ${esc(visible(x))}</div>`).join('')}</div>
       ${D.temIngles ? `<div><div class="lbl"><span>Inglês original${e.enParte ? ` <span class="flag info" title="Os tradutores dividiram um balão do inglês em ${e.enParte[1]}. O inglês ao lado é o balão inteiro.">balão dividido: parte ${e.enParte[0]} de ${e.enParte[1]}</span>` : ''}${e.enJunta ? ` <span class="flag info" title="Este balão em português junta ${e.enJunta} balões do inglês.">junta ${e.enJunta} balões do inglês</span>` : ''}</span></div><div class="txt en">${enH || '<span class="small">— não emparelhado —</span>'}</div></div>` : ''}
     </div>
     ${gramHTML(e, lines)}
@@ -904,6 +931,7 @@ $('bTxt').onclick = () => {
   download('textos-filtrados.txt', '\ufeff' + out, 'text/plain;charset=utf-8');
 };
 $('bPageOk').onclick = () => { const per = +$('qPer').value; const pg = filtered.slice(page * per, page * per + per).filter(u => uStatus(u) === 'pend'); if (!pg.length) return; if (!confirm(`Marcar ${pg.length} texto(s) pendente(s) desta página como OK?`)) return; pg.forEach(u => uSet(u, 'ok')); applyFilter(true); };
+$('stats').addEventListener('click', ev => { if (ev.target.id !== 'verEsc') return; ['qFlag', 'qStatus', 'qKind', 'qFile'].forEach(i => $(i).value = ''); applyFilter(); });
 $('bClear').onclick = () => { ['qText'].forEach(i => $(i).value = ''); ['qFlag', 'qStatus', 'qKind', 'qFile'].forEach(i => $(i).value = ''); ['qRegex', 'qCase', 'qEn', 'qRaw'].forEach(i => $(i).checked = false); applyFilter(); };
 
 // ---------------- Abas ----------------

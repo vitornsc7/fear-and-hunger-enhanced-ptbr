@@ -80,6 +80,7 @@ A tradução original (do Emílio, ver [Créditos](#créditos)) foi revisada int
 - **"Deixar para lá"**: nas escolhas que só fecham um menu, a opção é "Deixar para lá", sem aspas. Quando o personagem responde a alguém, vira fala, entre aspas ("Deixa pra lá...", "Esquece.").
 - **Quantidades fora da cor**: nos avisos de item, só o nome do item fica colorido, e a quantidade fica na cor normal do texto.
 - **Estados** (32 correções): nomes e mensagens de estado revisados para caber na linha de batalha, focando em escrever os atributos de forma neutra.
+- **Mensagens do sistema**: os avisos de batalha que o jogo monta juntando textos ("Grupo de Mercenário foi vitorioso!", atributo reduzido, proteger um aliado, aprender habilidade) foram corrigidos conferindo a frase já montada.
 
 ### Números
 
@@ -307,7 +308,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 
 | Ferramenta | Para que serve |
 |---|---|
-| [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, e aplicação das correções aprovadas no jogo e no pacote. |
+| [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, frase montada das mensagens do sistema e dos estados (como aparece na tela), e aplicação das correções aprovadas no jogo e no pacote. |
 | [`ferramentas/varredura de colisao`](ferramentas/varredura%20de%20colisao) | Procura em todos os mapas paredes que dá para atravessar e monta uma página para responder caso a caso se é erro ou não. Só aponta: não altera o jogo. |
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |

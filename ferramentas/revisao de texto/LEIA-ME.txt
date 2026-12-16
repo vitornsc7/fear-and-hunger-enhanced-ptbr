@@ -45,6 +45,11 @@ O QUE A PÁGINA TEM
     (exclusões sempre ficam só na conversa e nas cópias dela).
   - Filtros por alerta, status, tipo, mapa/arquivo e busca (aceita expressão regular,
     pode buscar no inglês e no texto com códigos).
+  - A página abre mostrando só os textos pendentes e com alerta. Se a busca achar textos que
+    esses filtros escondem, aparece um aviso com o link "mostrar" ao lado do total.
+  - "Na tela": alguns textos só fazem sentido juntos ("Grupo de %1" + "%1 foi vitorioso!").
+    Nas mensagens do sistema e dos estados, a página mostra a frase montada, com nomes de
+    exemplo (Mercenário, Guarda), e a busca também procura nela.
   - "Baixar filtro (.txt)": exporta os textos filtrados para ler fora da página.
 
 * Alertas automáticos (só apontam; erram para os dois lados — você decide):
