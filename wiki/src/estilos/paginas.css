@@ -4,8 +4,7 @@
 
 .livro img {
   display: block;
-  max-height: 22rem;
-  width: auto;
+  width: min(100%, var(--l) * 1px, 22rem * var(--l) / var(--a));
 }
 
 .pagina {
@@ -196,9 +195,7 @@
 
 .galeria img {
   display: block;
-  max-height: 24rem;
-  width: auto;
-  max-width: 100%;
+  width: min(100%, var(--l) * 1px, 24rem * var(--l) / var(--a));
 }
 
 .galeria .velada {

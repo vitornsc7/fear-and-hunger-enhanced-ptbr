@@ -16,7 +16,7 @@ export default function Pergaminho() {
       <h2>Como escrever</h2>
       <p>São três versos:</p>
       <ol className="versos">
-        <li><Tecla>O SENHOR</Tecla><span>A quem você pede.</span></li>
+        <li><Tecla>Ó SENHOR</Tecla><span>A quem você pede.</span></li>
         <li><Tecla>CONCEDA</Tecla> ou <Tecla>ENSINE</Tecla><span>Conceda para itens, ensine para habilidades. <Tecla>DAR</Tecla>, <Tecla>ME DE</Tecla>, <Tecla>ENSINAR</Tecla> e <Tecla>ME ENSINE</Tecla> também valem.</span></li>
         <li><Tecla>FLECHA</Tecla><span>O que você quer, com uma das palavras das tabelas abaixo.</span></li>
       </ol>

@@ -3,8 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 const raiz = () => document.documentElement;
 const noCliente = typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
+const SAIDA = 900;
+
 export default function Portao({ children }) {
-  const [liberado, setLiberado] = useState(false), [recusou, setRecusou] = useState(false);
+  const [liberado, setLiberado] = useState(false), [recusou, setRecusou] = useState(false), [saindo, setSaindo] = useState(false);
   const escolhas = useRef(null);
 
   noCliente(() => { if ('maior' in raiz().dataset) setLiberado(true); }, []);
@@ -12,8 +14,10 @@ export default function Portao({ children }) {
 
   function entrar() {
     try { localStorage.setItem('maior-de-18', 'sim'); } catch { }
-    raiz().dataset.maior = '';
-    setLiberado(true);
+    const abrir = () => { raiz().dataset.maior = ''; setLiberado(true); };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return abrir();
+    setSaindo(true);
+    setTimeout(abrir, SAIDA);
   }
   function teclar(e) {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -26,8 +30,8 @@ export default function Portao({ children }) {
     <>
       <div inert={!liberado}>{children}</div>
       {!liberado && (
-        <div className="portao" role="dialog" aria-modal="true" aria-labelledby="portao-titulo" aria-describedby="portao-texto">
-          <div className="janela">
+        <div className={'portao' + (saindo ? ' saindo' : '')} role="dialog" aria-modal="true" aria-labelledby="portao-titulo" aria-describedby="portao-texto">
+          <div className="janela" key={recusou ? 'nao' : 'pergunta'}>
             <h2 id="portao-titulo">{recusou ? 'As portas continuam fechadas' : 'Você tem 18 anos ou mais?'}</h2>
             <p id="portao-texto">{recusou ? 'Esta wiki é só para maiores de 18 anos.' : 'Fear & Hunger é um jogo para adultos. Esta wiki tem nudez, violência extrema e temas pesados.'}</p>
             <div className="escolhas" ref={escolhas} onKeyDown={teclar}>

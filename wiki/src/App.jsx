@@ -20,6 +20,7 @@ import { coisas, deuses, inimigos, locais, personagens } from './wiki.js';
 import './estilos/base.css';
 import './estilos/componentes.css';
 import './estilos/paginas.css';
+import './estilos/animacoes.css';
 
 const fichas = (lista, nome, Pagina) => lista.map(x => <Route key={x.endereco} path={x.endereco} element={<Pagina key={x.endereco} {...{ [nome]: x }} />} />);
 

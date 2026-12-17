@@ -163,7 +163,7 @@ export const INIMIGOS = [
     texto: ['Uma das formas de vida artificiais de [[Valteil]].'], dicas: ['Ataca com uma garra enferrujada e tem juntas que se deslocam.']
   },
   {
-    slug: 'embriao', nome: 'Embrião', en: 'Embryo', img: null, tropas: [212], pergunta: 'Embryo', grupo: 'Ma\'habre',
+    slug: 'embriao', nome: 'Embrião', en: 'Embryo', img: 'uterus_embryo_standing', tropas: [212], pergunta: 'Embryo', grupo: 'Ma\'habre',
     texto: ['Resultado das experiências de [[Valteil]]. Vive na [[Grande biblioteca]].'], dicas: ['Suas facadas podem ser críticas.']
   },
   {

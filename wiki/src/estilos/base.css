@@ -37,7 +37,8 @@ body {
 body::before {
   content: "";
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100lvh;
   z-index: -1;
   background: linear-gradient(#0b0a0ab0, #0b0a0ae6), url(/img/corredor.webp) center / cover;
 }

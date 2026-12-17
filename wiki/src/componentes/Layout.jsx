@@ -43,8 +43,11 @@ export default function Layout() {
       <div className="corpo">
         <Menu pagina={pagina} aberto={menuAberto} />
         <main id="conteudo">
-          {pagina?.pai && <p className="migalha"><Link to={rota(pagina.pai)}>{pagina.pai.titulo}</Link></p>}
-          <Outlet />
+          {/* a key refaz o bloco a cada página, para repetir a animação de entrada */}
+          <div className="entrada" key={pathname}>
+            {pagina?.pai && <p className="migalha"><Link to={rota(pagina.pai)}>{pagina.pai.titulo}</Link></p>}
+            <Outlet />
+          </div>
         </main>
       </div>
       <footer className="rodape"><p>Projeto de fãs, sem fins lucrativos. Fear &amp; Hunger, sua arte e seus textos originais são de Miro Haverinen. <Ligacao nome="Sobre esta wiki" /></p></footer>

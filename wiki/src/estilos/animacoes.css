@@ -1,0 +1,126 @@
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: tocha 7s ease-in-out infinite;
+  }
+
+  .entrada {
+    animation: surgir .45s ease-out;
+  }
+
+  .portao .janela {
+    animation: abrir .25s ease-out;
+  }
+
+  #achados,
+  .menu.aberto {
+    transform-origin: top;
+    animation: abrir .16s ease-out;
+  }
+
+  .portao.saindo {
+    pointer-events: none;
+    animation: sumir .6s .3s ease-in both;
+  }
+
+  .portao.saindo .janela {
+    animation: fechar .25s ease-in both;
+  }
+
+  .opcao:hover,
+  .opcao:focus-visible,
+  .escolhas button:focus,
+  #achados .marcado a {
+    animation: cursor .7s ease-in-out infinite alternate;
+  }
+
+  .quadro img {
+    transition: transform .35s ease-out;
+  }
+
+  .cartao:hover .quadro img,
+  .cartao:focus-visible .quadro img {
+    transform: scale(1.06);
+  }
+
+  .cena img {
+    animation: sair-da-sombra .9s ease-out;
+  }
+
+  .revelada {
+    animation: revelar .7s ease-out;
+  }
+}
+
+@keyframes tocha {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  18% {
+    opacity: .86;
+  }
+
+  31% {
+    opacity: .95;
+  }
+
+  52% {
+    opacity: .8;
+  }
+
+  68% {
+    opacity: .97;
+  }
+
+  83% {
+    opacity: .88;
+  }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sumir {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes abrir {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes fechar {
+  to {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes cursor {
+  from {
+    background-color: var(--cursor);
+  }
+
+  to {
+    background-color: #45363d;
+  }
+}
+
+@keyframes sair-da-sombra {
+  from {
+    filter: brightness(0);
+  }
+}
+
+@keyframes revelar {
+  from {
+    filter: blur(16px) brightness(.6);
+  }
+}

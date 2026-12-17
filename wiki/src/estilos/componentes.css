@@ -86,8 +86,7 @@ a>.ic {
 
 .cena img {
   display: block;
-  max-height: 19rem;
-  width: auto;
+  width: min(100%, var(--l) * 1px, 19rem * var(--l) / var(--a));
   padding: .5rem;
 }
 
