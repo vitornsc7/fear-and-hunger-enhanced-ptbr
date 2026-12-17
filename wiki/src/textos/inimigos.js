@@ -56,7 +56,8 @@ export const INIMIGOS = [
   },
   {
     slug: 'isayah', nome: 'Isayah', en: 'Isayah', img: 'isayah', montar: 138, tropas: [138], grupo: 'Masmorras',
-    texto: ['Um "veterano destas masmorras" que vende mapas de tesouro por 50 [[Moeda de prata|moedas de prata]], logo na entrada. Se você achar os tesouros, ele pode reaparecer na Antiga cidade para ficar com eles.'],
+    texto: ['Um "veterano destas masmorras" que vende mapas de tesouro por 50 [[Moeda de prata|moedas de prata]], logo na entrada.'],
+    spoiler: ['Se você achar os tesouros, ele pode reaparecer na Antiga cidade para ficar com eles.'],
     dicas: ['Não brinque com ele na negociação: ele encerra a conversa.', 'Os mapas são [[Mapa #1]], [[Mapa #2]] e [[Mapa #3]].']
   },
   {
@@ -82,7 +83,7 @@ export const INIMIGOS = [
   {
     slug: 'velho-cavaleiro', nome: 'Velho cavaleiro', en: 'Old knight', img: 'tallknight', tropas: [21], pergunta: 'Old knight', grupo: 'Cavernas e minas',
     texto: ['O guardião do laboratório de [[Nosramus]], que salvou sua vida. Jurou servir ao alquimista por toda a vida e além dela.'],
-    dicas: ['Dentro da armadura só há uma alma: o [[Cavaleiro espectral]].']
+    spoiler: ['Dentro da armadura só há uma alma: o [[Cavaleiro espectral]].'], dicas: []
   },
   {
     slug: 'cavaleiro-espectral', nome: 'Cavaleiro espectral', en: 'Knight spectre', img: 'tallknight2', tropas: [22], pergunta: 'Knight spectre', grupo: 'Cavernas e minas',
@@ -123,7 +124,8 @@ export const INIMIGOS = [
   },
   {
     slug: 'crow-mauler', nome: 'Crow Mauler', en: 'Crow Mauler', img: 'mauler', tropas: [51, 52, 135], pergunta: 'Crow Mauler', grupo: 'Perseguidores',
-    texto: ['O capitão Rudimer quis purificar as masmorras e virou parte da escuridão. Hoje é uma figura com cabeça de corvo que pode surgir em quase qualquer andar e persegue você.', 'Os diários e cartas espalhados pelo caminho contam a queda dele: [[Diário do capitão I]], [[Diário do capitão II]], [[Diário do capitão III]] e [[Ordens do capitão]].'],
+    texto: ['Uma figura com cabeça de corvo que pode surgir em quase qualquer andar e persegue você.'],
+    spoiler: ['É o [[Capitão Rudimer|capitão Rudimer]], que quis purificar as masmorras e virou parte da escuridão. Os diários e cartas espalhados pelo caminho contam a queda dele: [[Diário do capitão I]], [[Diário do capitão II]], [[Diário do capitão III]] e [[Ordens do capitão]].'],
     dicas: ['Nos primeiros encontros, fugir é a melhor resposta. No Porão e no nono nível não dá para escapar da luta.', 'A [[Alma do Crow Mauler]] aumenta a força de quem a usa.']
   },
   {
@@ -213,15 +215,17 @@ export const INIMIGOS = [
   {
     slug: 'valteil', nome: 'Valteil', en: 'Valteil', img: 'valteil', tropas: [110], pergunta: 'Valteil', grupo: 'Novos deuses',
     texto: ['O novo deus do esclarecimento e mestre das grandes bibliotecas, obcecado por criar vida artificial. Antes de lutar, ele faz oito perguntas.'],
-    dicas: ['**Respostas do questionário:** a contraparte da existência é **Sylvian**; o tormento é **Chambara**; a irmandade partiu **no ano 809**; antes dele nas bibliotecas veio **Nas\'hrah**; o nascimento do novo eu foi no **ano 0**; o servo é do **trapaceiro deus da lua**; a terra na penumbra é **Vinlândia**; e o efeito nos humanos fracos é o **câncer do luar**.', 'Na luta, os dois lados do cérebro planejam os ataques. Destrua-os antes da cabeça.']
+    spoiler: ['**Respostas do questionário:** a contraparte da existência é **Sylvian**; o tormento é **Chambara**; a irmandade partiu **no ano 809**; antes dele nas bibliotecas veio **Nas\'hrah**; o nascimento do novo eu foi no **ano 0**; o servo é do **trapaceiro deus da lua**; a terra na penumbra é **Vinlândia**; e o efeito nos humanos fracos é o **câncer do luar**.'],
+    dicas: ['Na luta, os dois lados do cérebro planejam os ataques. Destrua-os antes da cabeça.']
   },
   {
     slug: 'francois', nome: 'Francóis', en: 'Francóis', img: 'francois', tropas: [115, 116], pergunta: 'Francois', grupo: 'Novos deuses',
     texto: ['O novo deus da dominação, dono do Templo dourado. Ascendeu para unificar as terras em guerra e tenta governar Ma\'habre com punho de ferro.'],
-    dicas: ['A luta tem duas formas. Na segunda, o corpo dourado cospe ouro derretido.', 'O agarrão pelo pescoço é decidido na moeda.', 'Vencê-lo libera o trono. Veja [[Finais]].']
+    dicas: ['A luta tem duas formas. Na segunda, o corpo dourado cospe ouro derretido.', 'O agarrão pelo pescoço é decidido na moeda.'],
+    spoiler: ['Vencê-lo libera o trono. Veja [[Finais]].']
   },
   {
-    slug: 'rei-amarelo', nome: 'O rei de amarelo', en: 'Yellow King', img: 'yellow_king', tropas: [126], grupo: 'Novos deuses',
+    slug: 'rei-amarelo', nome: 'O rei de amarelo', en: 'Yellow King', img: 'yellow_king', tropas: [126], grupo: 'Chefes finais',
     texto: ['[[Le\'garde]] depois da ascensão. É o adversário do [[Finais|final C]].'], dicas: ['Antes da luta, você pode escolher ajoelhar. Isso muda o final.']
   },
   {
@@ -233,15 +237,15 @@ export const INIMIGOS = [
     texto: ['Filho de um homem-lagarto e um mago amarelo. Une as artes marciais de um às magias do outro.'], dicas: ['Usa [[Flagelo]] e [[Enxame de gafanhotos]].']
   },
   {
-    slug: 'vestigios-de-gro-goroth', nome: 'Vestígios de Gro-goroth', en: 'Traces of Gro-goroth', img: 'gro_goroth', tropas: [169, 155], grupo: 'Deuses',
+    slug: 'vestigios-de-gro-goroth', nome: 'Vestígios de Gro-goroth', en: 'Traces of Gro-goroth', img: 'gro_goroth', tropas: [169, 155], grupo: 'Chefes finais',
     texto: ['O que sobrou do deus antigo da destruição, no nono nível. É o último confronto do [[Finais|final B]].'], dicas: ['A respiração profunda anuncia o próximo golpe forte.']
   },
   {
-    slug: 'deus-do-medo-e-da-fome', nome: 'Deus do medo e da fome', en: 'God of fear and hunger', img: 'fear_hunger4', tropas: [130], grupo: 'Deuses',
+    slug: 'deus-do-medo-e-da-fome', nome: 'Deus do medo e da fome', en: 'God of fear and hunger', img: 'fear_hunger4', tropas: [130], grupo: 'Chefes finais',
     texto: ['O último chefe do [[Finais|final A]] e o deus que dá nome ao jogo. Muda de forma ao longo da luta.'], dicas: ['Usa névoa tóxica e chamas purificadoras. Leve cura em quantidade.', 'Há um golpe decidido na moeda. Guarde uma [[Moeda da sorte]].']
   },
   {
-    slug: 'vestigios-de-sylvian', nome: 'Vestígios de Sylvian', en: 'Traces of Sylvian', img: 'gigaloth', tropas: [210], grupo: 'Deuses',
+    slug: 'vestigios-de-sylvian', nome: 'Vestígios de Sylvian', en: 'Traces of Sylvian', img: 'gigaloth', tropas: [210], grupo: 'Chefes finais',
     texto: ['O que sobrou de [[Sylvian]] no fundo do Vazio.'], dicas: ['Chicoteia com tentáculos e usa magias como [[Flagelo]] e [[Enxame de gafanhotos]].']
   },
   {

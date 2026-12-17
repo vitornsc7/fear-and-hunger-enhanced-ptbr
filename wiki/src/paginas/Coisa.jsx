@@ -2,6 +2,7 @@ import Ficha from '../componentes/Ficha.jsx';
 import Icone from '../componentes/Icone.jsx';
 import { Imagem } from '../componentes/Imagem.jsx';
 import Navegador, { nomes } from '../componentes/Navegador.jsx';
+import { Spoiler } from '../componentes/Spoiler.jsx';
 import { Ingredientes, TabelaDeReceitas } from '../componentes/Tabela.jsx';
 import { Juntos, Ligacao, LigacaoDaCoisa, Tecla, Teclas, Texto } from '../componentes/Texto.jsx';
 import { HEXEN } from '../textos/hexen.js';
@@ -83,7 +84,7 @@ export default function Coisa({ coisa: c }) {
       )}
       {ensina.length > 0 && <><h2>Receitas que ensina</h2><TabelaDeReceitas receitas={ensina} /></>}
       {usada.length > 0 && <><h2>Usado em</h2><TabelaDeReceitas receitas={usada} /></>}
-      {onde.length > 0 && <><h2>{habilidade ? 'Como aprender' : 'Onde encontrar'}</h2><Lista itens={onde} /></>}
+      {onde.length > 0 && <><h2>{habilidade ? 'Como aprender' : 'Onde encontrar'}</h2>{ORIGENS[c.nome] ? <Spoiler titulo="Mostrar onde fica"><Lista itens={onde} /></Spoiler> : <Lista itens={onde} />}</>}
       {pedido && (
         <>
           <h2>No pergaminho vazio</h2>

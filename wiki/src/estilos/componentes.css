@@ -90,28 +90,38 @@ a>.ic {
   padding: .5rem;
 }
 
-.velada {
-  position: relative;
-  display: block;
-  padding: 0;
-  font: inherit;
-  color: #fff;
-  background: none;
-  border: 0;
+.spoiler {
+  display: flow-root;
+  margin: 1rem 0;
+  border: 1px solid var(--linha);
+  background: #000;
+}
+
+.spoiler summary {
+  padding: .5rem .9rem;
   cursor: pointer;
-  overflow: hidden;
 }
 
-.velada img {
-  filter: blur(16px) brightness(.6);
+.spoiler summary:hover {
+  background: var(--cursor);
 }
 
-.velada span {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
+.spoiler .selo {
+  margin: 0 .4rem;
+  padding: .05rem .5rem;
+  border: 1px solid #8b8d2b;
+  background: #17170a;
+  color: #ecebc4;
+  font-size: .85em;
+}
+
+.segredo {
+  padding: .9rem;
+  border-top: 1px solid var(--linha);
+}
+
+.segredo> :last-child {
+  margin-bottom: 0;
 }
 
 blockquote {

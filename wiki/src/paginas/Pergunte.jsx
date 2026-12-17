@@ -17,6 +17,7 @@ export default function Pergunte() {
       titulo="Pergunte o que quiser" atalhos={GRUPOS.map(([tema]) => tema)}
       intro={['No [[Grande salão]], os novos deuses respondem perguntas. Você digita uma palavra e eles dizem o que sabem. Aqui estão todas as respostas.', 'Maiúsculas e acentos não importam. As palavras em português funcionam com o [[O patch em português|patch]], e as em inglês funcionam sempre.']}
     >
+      <p className="aviso">Spoiler: as respostas desta página contam boa parte da história.</p>
       {campo(visiveis)}
       {visiveis.map(([tema, respostas]) => (
         <Secao key={tema} titulo={tema}>

@@ -138,7 +138,9 @@
    "acao": "dar",
    "palavras": [
     "MEMÓRIAS",
-    "LIVRO MEMÓRIAS"
+    "LIVRO MEMÓRIAS",
+    "LIVRO DE MEMÓRIAS",
+    "LIVRO DO ESQUECIMENTO"
    ]
   }
  },
@@ -173,7 +175,9 @@
    "acao": "dar",
    "palavras": [
     "RECEITUÁRIO",
-    "RECEITAS"
+    "RECEITAS",
+    "LIVRO DE RECEITAS",
+    "RECEITAS DO SÉCULO XV"
    ]
   }
  },
@@ -207,7 +211,8 @@
    "palavras": [
     "LIVRO DE POEMAS",
     "LIVRO POEMAS",
-    "POEMAS"
+    "POEMAS",
+    "POEMAS DE AMOR E TORMENTO"
    ]
   }
  },
@@ -317,7 +322,8 @@
    "palavras": [
     "TECIDO",
     "PANO",
-    "RETALHO"
+    "RETALHO",
+    "RETALHO DE TECIDO"
    ]
   }
  },
@@ -608,7 +614,8 @@
    "acao": "dar",
    "palavras": [
     "ORDEM DO CAPITÃO",
-    "ORDENS"
+    "ORDENS",
+    "ORDENS DO CAPITÃO"
    ]
   }
  },
@@ -637,6 +644,7 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
+    "LISTA DE PRISIONEIROS",
     "LISTA PRESOS"
    ]
   }
@@ -737,7 +745,9 @@
    "palavras": [
     "DIÁRIO 1",
     "DIÁRIO CAPITÃO 1",
-    "DIÁRIO CAPITÃO1"
+    "DIÁRIO CAPITÃO1",
+    "DIÁRIO DO CAPITÃO 1",
+    "DIÁRIO DO CAPITÃO I"
    ]
   }
  },
@@ -811,7 +821,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "GRO-GOROTH"
+    "ESTUDOS DE GRO-GOROTH I",
+    "ESTUDOS DE GRO GOROTH I"
    ]
   }
  },
@@ -851,6 +862,7 @@
     "IRMANDADE1",
     "IRMANDADE 1",
     "A IRMANDADE CH1",
+    "A IRMANDADE CAP.1",
     "A IRMANDADE I"
    ]
   }
@@ -970,7 +982,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "LANTERNA"
+    "LANTERNA",
+    "LANTERNA DO SACERDOTE"
    ]
   }
  },
@@ -999,7 +1012,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "UÍSQUE"
+    "UÍSQUE",
+    "GARRAFA DE UÍSQUE"
    ]
   }
  },
@@ -1105,7 +1119,9 @@
    "acao": "dar",
    "palavras": [
     "NOTAS TORTURADOR",
-    "NOTA TORTURADOR"
+    "NOTA TORTURADOR",
+    "NOTAS DO TORTURADOR 1",
+    "NOTAS DO TORTURADOR I"
    ]
   }
  },
@@ -1143,7 +1159,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ALLL-MER"
+    "ESTUDOS DE ALLL-MER I",
+    "ESTUDOS DE ALLL MER I"
    ]
   }
  },
@@ -1229,7 +1246,7 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "SYLVIAN"
+    "ESTUDOS DE SYLVIAN I"
    ]
   }
  },
@@ -1274,7 +1291,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ESCLARECIMENTO"
+    "ESCLARECIMENTO",
+    "LIVRO DO ESCLARECIMENTO"
    ]
   }
  },
@@ -1464,7 +1482,8 @@
    "acao": "dar",
    "palavras": [
     "LIVRO ASSASSINO",
-    "MANUAL ASSASSINO"
+    "MANUAL ASSASSINO",
+    "MANUAL DO ASSASSINO I"
    ]
   }
  },
@@ -1692,7 +1711,8 @@
    "acao": "dar",
    "palavras": [
     "LIVRO DA CRIAÇÃO",
-    "CRIAÇÃO DA VIDA"
+    "CRIAÇÃO DA VIDA",
+    "A CRIAÇÃO DA VIDA I"
    ]
   }
  },
@@ -1951,7 +1971,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "COGUMELO BRILHO"
+    "COGUMELO BRILHO",
+    "COGUMELO BRILHANTE"
    ]
   }
  },
@@ -1986,7 +2007,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "LIGHTBLUE VIAL"
+    "FRASCO AZUL-CLARO",
+    "FRASCO AZUL CLARO"
    ]
   }
  },
@@ -2078,7 +2100,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "NITROGLICERINA"
+    "NITROGLICERINA",
+    "NITROGLICERINA EM PÓ"
    ]
   }
  },
@@ -2242,7 +2265,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ARMADILHA"
+    "ARMADILHA",
+    "ARMADILHA DE URSO"
    ]
   }
  },
@@ -2381,7 +2405,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "LIVRO POCKETCAT"
+    "LIVRO POCKETCAT",
+    "O CONTO DO POCKETCAT I"
    ]
   }
  },
@@ -2416,7 +2441,9 @@
    "acao": "dar",
    "palavras": [
     "DIÁRIO 2",
-    "DIÁRIO CAPITÃO 2"
+    "DIÁRIO CAPITÃO 2",
+    "DIÁRIO DO CAPITÃO 2",
+    "DIÁRIO DO CAPITÃO II"
    ]
   }
  },
@@ -2455,7 +2482,9 @@
    "acao": "dar",
    "palavras": [
     "DIÁRIO 3",
-    "DIÁRIO CAPITÃO 3"
+    "DIÁRIO CAPITÃO 3",
+    "DIÁRIO DO CAPITÃO 3",
+    "DIÁRIO DO CAPITÃO III"
    ]
   }
  },
@@ -2493,7 +2522,8 @@
    "acao": "dar",
    "palavras": [
     "SANGUE & FLOR",
-    "SANGUE E FLOR"
+    "SANGUE E FLOR",
+    "MAGIA DE SANGUE E FLOR I"
    ]
   }
  },
@@ -2722,7 +2752,10 @@
    "acao": "dar",
    "palavras": [
     "COBRA-SALMÃO",
-    "COBRA SALMÃO"
+    "COBRA SALMÃO",
+    "CARNE DE COBRA-SALMÃO",
+    "CARNE DE COBRA SALMÃO",
+    "ALMA DE COBRA-SALMÃO"
    ]
   }
  },
@@ -2744,7 +2777,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "PELICA DE LOBO"
+    "PELICA DE LOBO",
+    "PELE DE LOBO DAS CAVERNAS"
    ]
   }
  },
@@ -2769,7 +2803,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "AS PASSAGENS"
+    "AS PASSAGENS",
+    "AS PASSAGENS DE MA'HABRE"
    ]
   }
  },
@@ -3428,7 +3463,8 @@
    "acao": "dar",
    "palavras": [
     "DOMINAÇÃO",
-    "ALMA DOMINADORA"
+    "ALMA DOMINADORA",
+    "ALMA DE DOMINAÇÃO"
    ]
   }
  },
@@ -4002,7 +4038,8 @@
    "acao": "dar",
    "palavras": [
     "CUBO PROFUNDEZAS",
-    "CUBO"
+    "CUBO",
+    "CUBO DAS PROFUNDEZAS"
    ]
   }
  },
@@ -4650,7 +4687,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "CHAVE ANTIGA"
+    "CHAVE ANTIGA",
+    "CHAVE DE PASSAGEM ANTIGA"
    ]
   }
  },
@@ -4673,7 +4711,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "CHAVE DO REI"
+    "CHAVE DO REI",
+    "CHAVE DE PASSAGEM DO REI"
    ]
   }
  },
@@ -5702,7 +5741,8 @@
    "acao": "dar",
    "palavras": [
     "DENTES TUBARÃO",
-    "DENTE DE TUBARÃO"
+    "DENTE DE TUBARÃO",
+    "DENTES DE TUBARÃO"
    ]
   }
  },
@@ -5805,6 +5845,7 @@
    "palavras": [
     "ESTRELA DA MANHÃ",
     "MANGUAL",
+    "CHICOTE DE ROLDÃO",
     "ESTRELA-D'ALVA"
    ]
   }
@@ -5833,7 +5874,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "LANÇA RITUAL"
+    "LANÇA RITUAL",
+    "LANÇA RITUALÍSTICA"
    ]
   }
  },
@@ -6033,7 +6075,8 @@
    "acao": "dar",
    "palavras": [
     "VESTES DO PADRE",
-    "VESTES SACERDOTE"
+    "VESTES SACERDOTE",
+    "VESTES DE SACERDOTE"
    ]
   }
  },
@@ -6058,7 +6101,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ARMADURA COURO"
+    "ARMADURA COURO",
+    "ARMADURA DE COURO RÍGIDO"
    ]
   }
  },
@@ -6084,7 +6128,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "TRAJE CARNIÇAL"
+    "TRAJE CARNIÇAL",
+    "TRAJE DE CARNIÇAL"
    ]
   }
  },
@@ -6154,7 +6199,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ELMO DE COURO"
+    "ELMO DE COURO",
+    "CAPACETE DE COURO"
    ]
   }
  },
@@ -6196,7 +6242,7 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ECLIPSE"
+    "TALISMÃ DO ECLIPSE"
    ]
   }
  },
@@ -6289,7 +6335,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ALTO SACERDOTE"
+    "ALTO SACERDOTE",
+    "VESTES DE ALTO SACERDOTE"
    ]
   }
  },
@@ -6323,7 +6370,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ARMADURA PLACA"
+    "ARMADURA PLACA",
+    "ARMADURA DE PLACA"
    ]
   }
  },
@@ -6368,7 +6416,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "BROQUEL"
+    "BROQUEL",
+    "ESCUDO DE MADEIRA"
    ]
   }
  },
@@ -6431,7 +6480,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ESCUDO DE ÁGUIA"
+    "ESCUDO DE ÁGUIA",
+    "ESCUDO DA CRISTA D'ÁGUIA"
    ]
   }
  },
@@ -6503,7 +6553,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "BRAÇADEIRAS"
+    "BRAÇADEIRAS",
+    "PROTETORES DE BRAÇO"
    ]
   }
  },
@@ -6529,7 +6580,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "PERNEIRAS"
+    "PERNEIRAS",
+    "PROTETORES DE PERNA"
    ]
   }
  },
@@ -6658,7 +6710,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "PEDRA FILOSOFAL"
+    "PEDRA FILOSOFAL",
+    "PEDRA DO FEITICEIRO"
    ]
   }
  },
@@ -6709,7 +6762,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ANEL ESPECTRAL"
+    "ANEL ESPECTRAL",
+    "ANEL DOS ESPECTROS"
    ]
   }
  },
@@ -6791,7 +6845,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ARMADURA MAGRA"
+    "ARMADURA MAGRA",
+    "ARMADURA DE PLACA MAGRA"
    ]
   }
  },
@@ -6851,7 +6906,7 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "CROW MAULER"
+    "ALMA DO CROW MAULER"
    ]
   }
  },
@@ -6876,7 +6931,9 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "SHAKESPEARE"
+    "ALMA DE SHAKESPEARE",
+    "SHAKESPEARE DE FERRO",
+    "ALMA DE SHAKESPEARE DE AÇO"
    ]
   }
  },
@@ -6919,7 +6976,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "ANJO BRANCO"
+    "ANJO BRANCO",
+    "ALMA DO ANJO BRANCO"
    ]
   }
  },
@@ -6943,7 +7001,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "BRUXA NEGRA"
+    "BRUXA NEGRA",
+    "ALMA DA BRUXA NEGRA"
    ]
   }
  },
@@ -6968,7 +7027,8 @@
    "acao": "dar",
    "palavras": [
     "MÃE DA CAVERNA",
-    "MÃE DAS CAVERNAS"
+    "MÃE DAS CAVERNAS",
+    "ALMA DA MÃE DAS CAVERNAS"
    ]
   }
  },
@@ -6992,7 +7052,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "BORBOLETA"
+    "BORBOLETA",
+    "ALMA DA BORBOLETA"
    ]
   }
  },
@@ -7016,7 +7077,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "VELHO GUARDIÃO"
+    "VELHO GUARDIÃO",
+    "ALMA DO VELHO GUARDIÃO"
    ]
   }
  },
@@ -7089,7 +7151,8 @@
    "acao": "dar",
    "palavras": [
     "DEVORA-ALMAS",
-    "DEVORA ALMAS"
+    "DEVORA ALMAS",
+    "COLAR DEVORADOR DE ALMAS"
    ]
   }
  },
@@ -7267,7 +7330,8 @@
    "acao": "dar",
    "palavras": [
     "ROBES DE SEDA",
-    "ROBE DE SEDA"
+    "ROBE DE SEDA",
+    "TÚNICAS ORIENTAIS DE SEDA"
    ]
   }
  },
@@ -7317,7 +7381,8 @@
   "pedido": {
    "acao": "dar",
    "palavras": [
-    "AMULETO"
+    "AMULETO",
+    "AMULETO DO YGGAEGETSU"
    ]
   }
  },
@@ -7400,7 +7465,8 @@
    "acao": "ensinar",
    "palavras": [
     "DEFESA",
-    "POSTURA"
+    "POSTURA",
+    "POSTURA DEFENSIVA"
    ]
   }
  },
@@ -7503,7 +7569,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "MAGIA SUPERIOR"
+    "MAGIA SUPERIOR",
+    "MAGIA DE SANGUE SUPERIOR"
    ]
   }
  },
@@ -7521,7 +7588,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "SACRIFÍCIO"
+    "SACRIFÍCIO",
+    "SACRIFÍCIO DE SANGUE"
    ]
   }
  },
@@ -7870,7 +7938,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "TRUQUEPIROMANCIA"
+    "TRUQUEPIROMANCIA",
+    "TRUQUE DE PIROMANCIA"
    ]
   }
  },
@@ -7917,7 +7986,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "CORRENTES"
+    "CORRENTES",
+    "CORRENTES DO TORMENTO"
    ]
   }
  },
@@ -7992,7 +8062,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "SUSSURRO DE CURA"
+    "SUSSURRO DE CURA",
+    "SUSSURROS DE CURA"
    ]
   }
  },
@@ -8020,7 +8091,8 @@
    "acao": "ensinar",
    "palavras": [
     "SUSSURRO DE AMOR",
-    "SUSSURRO AMOROSO"
+    "SUSSURRO AMOROSO",
+    "SUSSURROS DE AMOR"
    ]
   }
  },
@@ -8062,7 +8134,8 @@
    "acao": "ensinar",
    "palavras": [
     "GAFANHOTOS",
-    "ENXAME"
+    "ENXAME",
+    "ENXAME DE GAFANHOTOS"
    ]
   }
  },
@@ -8087,7 +8160,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "DOMÍNIO"
+    "DOMÍNIO",
+    "DOMÍNIO SOBRE INSETOS"
    ]
   }
  },
@@ -8186,7 +8260,8 @@
    "acao": "ensinar",
    "palavras": [
     "ANDAR NA ÁGUA",
-    "ANDAR SOBRE ÁGUA"
+    "ANDAR SOBRE ÁGUA",
+    "ANDAR SOBRE AS ÁGUAS"
    ]
   }
  },
@@ -8204,7 +8279,8 @@
   "pedido": {
    "acao": "ensinar",
    "palavras": [
-    "TRANSMUTAÇÃO"
+    "TRANSMUTAÇÃO",
+    "TRANSMUTAÇÃO SIMPLES"
    ]
   }
  },

@@ -7,8 +7,9 @@ import Icone from './Icone.jsx';
 const INDICE = PAGINAS.filter(p => p.endereco).map(p => ({ ...p, pt: paraBusca(p.titulo), ingles: paraBusca(p.en || '') }));
 const EM_INGLES = 4;
 
-function nota({ pt, ingles }, q) {
+function nota({ pt, ingles, oculto }, q) {
   if (pt === q) return 0;
+  if (oculto) return ingles === q ? EM_INGLES : Infinity;
   if (pt.startsWith(q)) return 1;
   if (pt.includes(' ' + q)) return 2;
   if (pt.includes(q)) return 3;

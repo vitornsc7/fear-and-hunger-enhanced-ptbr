@@ -3,6 +3,7 @@ import Ficha from '../componentes/Ficha.jsx';
 import Navegador from '../componentes/Navegador.jsx';
 import NovosDeuses from '../componentes/NovosDeuses.jsx';
 import { Pagina } from '../componentes/Pagina.jsx';
+import { SpoilersDaFicha } from '../componentes/Spoiler.jsx';
 import { TabelaDeCoisas } from '../componentes/Tabela.jsx';
 import { Ligacao, ListaDeTextos, Paragrafos } from '../componentes/Texto.jsx';
 import { daSecao, deuses } from '../wiki.js';
@@ -30,6 +31,7 @@ export function Deus({ deus: d }) {
       <Paragrafos textos={d.texto} />
       {habilidades.length > 0 && <><h2>Habilidades ligadas a este deus</h2><TabelaDeCoisas coisas={habilidades} /></>}
       {d.livros.length > 0 && <><h2>Para ler</h2><ul>{d.livros.map(l => <li key={l}><Ligacao nome={l} comIcone /></li>)}</ul></>}
+      <SpoilersDaFicha textos={d.spoiler} />
       <NovosDeuses pergunta={d.pergunta} />
       <Navegador titulo="Deuses" grupos={[['Deuses antigos', deuses.map(x => x.nome)], ['Novos deuses', NOVOS.map(([nome]) => nome)]]} atual={d.nome} />
     </>

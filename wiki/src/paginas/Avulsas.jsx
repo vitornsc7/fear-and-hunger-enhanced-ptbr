@@ -1,6 +1,7 @@
 import { Pagina } from '../componentes/Pagina.jsx';
+import { Spoiler } from '../componentes/Spoiler.jsx';
 import { ListaDeTextos, Texto } from '../componentes/Texto.jsx';
-import { CURIOSIDADES } from '../textos/curiosidades.js';
+import { CURIOSIDADES, CURIOSIDADES_COM_SPOILER } from '../textos/curiosidades.js';
 import { PATCH } from '../textos/patch.js';
 import { SOBRE } from '../textos/sobre.js';
 import { REPOSITORIO } from '../wiki.js';
@@ -22,7 +23,12 @@ export function Patch() {
   );
 }
 
-export const Curiosidades = () => <Pagina titulo="Curiosidades"><ListaDeTextos className="curiosidades" textos={CURIOSIDADES} /></Pagina>;
+export const Curiosidades = () => (
+  <Pagina titulo="Curiosidades">
+    <ListaDeTextos className="curiosidades" textos={CURIOSIDADES} />
+    <Spoiler titulo="Curiosidades da história"><ListaDeTextos className="curiosidades" textos={CURIOSIDADES_COM_SPOILER} /></Spoiler>
+  </Pagina>
+);
 
 export const Sobre = () => (
   <Pagina titulo="Sobre esta wiki" intro={SOBRE}>

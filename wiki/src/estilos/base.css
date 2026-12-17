@@ -25,6 +25,7 @@ html {
   color-scheme: dark;
   background: var(--fundo);
   scrollbar-color: var(--cursor) #000;
+  scrollbar-gutter: stable;
   scroll-padding-top: 5rem;
 }
 

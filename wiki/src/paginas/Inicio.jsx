@@ -20,7 +20,7 @@ const EXPLORAR = [
   ['locais', 311, 'Da entrada ao fundo do mundo'],
   ['deuses', 260, 'Antigos e novos'],
   ['guias/hexen', 274, 'O que cada alma compra'],
-  ['guias/finais', 89, 'De A a S, com todos os segredos'],
+  ['guias/finais', 89, 'De A a S, fechados até você abrir'],
 ].map(([endereco, icone, texto]) => ({ endereco, icone, texto, titulo: paginaEm(endereco).titulo }));
 const PRIMEIRA_DESCIDA = [
   'Não fique parado esperando na porta da fortaleza.', 'Intereja com tudo e colete muitos itens.', 'Contra o [[Guarda]], corte primeiro o braço do cutelo.', 'Guarde [[Erva verde]] para lidar com infecções.',
@@ -40,8 +40,8 @@ export default function Inicio() {
         <img src={IMG + 'titulo.webp'} alt="Arte de abertura de Fear &amp; Hunger, com os quatro protagonistas entre caveiras" width="816" height="624" />
         <div className="sobrecapa"><h1>Fear &amp; Hunger</h1><p>Wiki em português do Brasil</p></div>
       </section>
-      <p className="abre">Fear &amp; Hunger é um RPG de terror e sobrevivência criado por Miro Haverinen. No ano de 1590, quatro pessoas descem às masmorras do medo e da fome atrás do capitão <Ligacao nome="Le'garde" />. O medo, a fome e a moeda decidem seus destinos.</p>
-      <p className="aviso">Jogo para adultos, com violência extrema e temas pesados. A wiki revela partes da história.</p>
+      <p className="abre">Fear &amp; Hunger é um RPG de terror e sobrevivência criado por Miro Haverinen. No ano de 1590, quatro pessoas descem às masmorras do medo e da fome atrás do capitão <Ligacao nome="Le'garde" />. O medo, a fome e a moeda decidrá seus destinos.</p>
+      <p className="aviso">Jogo para adultos, com violência extrema e temas pesados. O que revela a história fica fechado, com o selo Spoiler, até você abrir.</p>
       <h2>Escolha seu caminho</h2>
       <Cartoes tamanho="quatro" comSub itens={personagens.filter(p => p.grupo === 'Jogáveis')} />
       <h2>Explorar</h2>

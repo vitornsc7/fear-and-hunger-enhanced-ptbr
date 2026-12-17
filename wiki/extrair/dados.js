@@ -196,7 +196,7 @@ for (const o of original.item || jogo.item) for (const [, t, ids] of (o?.note ||
   }
 }
 
-const LIMITE_DO_VERSO = 16;
+const LIMITE_DO_VERSO = 26;
 const palavras = s => chave(s).split(/[^a-z0-9']+/);
 const semFicha = [];
 const pedidos = ['dar', 'ensinar'].flatMap(acao => Object.entries(dicionario[acao]).filter(([, v]) => !v.igual_a).map(([en, v]) => {
@@ -204,7 +204,8 @@ const pedidos = ['dar', 'ensinar'].flatMap(acao => Object.entries(dicionario[aca
   const ingles = new Set(palavras(en + ' ' + (tipo ? emIngles(tipo, id) : '')));
   const cabem = unicos((v.pt || []).filter(x => x.length <= LIMITE_DO_VERSO));
   const soIngles = cabem.filter(x => / (VIAL|SOUL)$/.test(x) || (palavras(x).every(w => ingles.has(w)) && chave(x) !== chave(nomeDe(tipo, jogo[tipo][id]))));
-  const pt = cabem.filter(x => !soIngles.includes(x));
+  const nome = tipo ? nomeDe(tipo, jogo[tipo][id]) : '';
+  const pt = cabem.filter(x => !soIngles.includes(x)).map(x => (chave(x) === chave(nome) ? nome.toUpperCase() : x));
   const coisa = coisas.get(tipo + ':' + id);
   if (coisa) coisa.pedido = { acao, palavras: pt.length ? pt : [en] };
   else semFicha.push(en);

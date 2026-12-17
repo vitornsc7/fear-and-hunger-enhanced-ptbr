@@ -1,15 +1,16 @@
 import { Cartoes } from '../componentes/Cartoes.jsx';
 import Ficha from '../componentes/Ficha.jsx';
-import { Imagem, ImagemSpoiler } from '../componentes/Imagem.jsx';
+import { Imagem } from '../componentes/Imagem.jsx';
 import Navegador, { nomes } from '../componentes/Navegador.jsx';
 import NovosDeuses from '../componentes/NovosDeuses.jsx';
 import { Pagina, Secao } from '../componentes/Pagina.jsx';
+import { SpoilersDaFicha } from '../componentes/Spoiler.jsx';
 import { Ligacao, ListaDeTextos, Paragrafos } from '../componentes/Texto.jsx';
 import { gruposDePersonagens } from '../wiki.js';
 
 export function Personagens() {
   return (
-    <Pagina titulo="Personagens" intro={['Quatro pessoas descem às masmorras, cada uma com seu motivo, atrás do mesmo homem. Quem você não escolher pode aparecer pelo caminho, como aliado ou inimigo.', 'Estas páginas revelam partes da história.']}>
+    <Pagina titulo="Personagens" intro={['Quatro pessoas descem às masmorras, cada uma com seu motivo, atrás do mesmo homem. Quem você não escolher pode aparecer pelo caminho, como aliado ou inimigo.']}>
       {gruposDePersonagens.map(([g, itens]) => <Secao key={g} titulo={g}><Cartoes itens={itens} comSub /></Secao>)}
     </Pagina>
   );
@@ -29,7 +30,6 @@ export function Personagem({ personagem: p }) {
         </>
       )}
       {p.dicas.length > 0 && <><h2>Bom saber</h2><ListaDeTextos textos={p.dicas} /></>}
-      {p.segredo && <><h2>Em que ele pode se tornar</h2><div className="galeria"><ImagemSpoiler nome={p.segredo} alt={'Outra forma de ' + p.nome} /></div></>}
       {p.noites && (
         <>
           <h2>Em Noites na Masmorra</h2>
@@ -37,6 +37,7 @@ export function Personagem({ personagem: p }) {
           <div className="galeria"><Imagem nome={p.noites} alt={p.nome + ' em Noites na Masmorra'} /></div>
         </>
       )}
+      <SpoilersDaFicha textos={p.spoiler} imagens={p.segredo} nome={p.nome} />
       <NovosDeuses pergunta={p.pergunta} />
       <Navegador titulo="Personagens" grupos={nomes(gruposDePersonagens)} atual={p.nome} />
     </>

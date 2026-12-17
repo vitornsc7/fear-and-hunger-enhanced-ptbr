@@ -46,8 +46,8 @@
     animation: sair-da-sombra .9s ease-out;
   }
 
-  .revelada {
-    animation: revelar .7s ease-out;
+  .spoiler[open] .segredo {
+    animation: revelar .35s ease-out;
   }
 }
 

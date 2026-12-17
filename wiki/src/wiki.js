@@ -35,6 +35,10 @@ export const daSecao = secao => coisas.filter(c => secaoDe(c) === secao);
 export const gruposDaSecao = secao => ORDEM[secao].map(g => [g, daSecao(secao).filter(c => c.grupo === g).sort(porNome)]);
 export const livros = coisas.filter(c => c.livro || RESUMOS[c.nome]).sort(porNome);
 
+// Grupos cujo próprio nome entrega a história: ficam fechados nas listas e só saem na busca pelo nome completo.
+export const GRUPOS_OCULTOS = ['Chefes finais'];
+export const oculto = x => GRUPOS_OCULTOS.includes(x.grupo);
+
 export const inimigos = INIMIGOS.map(i => ({
   ...i, ...inimigosDoJogo[i.slug], endereco: 'inimigos/' + i.slug, imagem: i.img && 'inimigo/' + i.slug,
   saque: coisas.filter(c => c.fontes.inimigos.includes(i.slug)),
@@ -75,7 +79,7 @@ export const PAGINAS = [
   { endereco: '', titulo: 'Início', descricao: 'Wiki de fãs de Fear & Hunger em português do Brasil: itens, inimigos, magias, pergaminho vazio, receitas e finais.' },
   ...fichas(coisas, c => `${c.nome}: ${c.descricao || c.grupo}`.slice(0, 155), c => ({ tipo: TIPO[secaoDe(c)], apelido: c.apelido })),
   ...MENU.flatMap(([tipo, ps]) => ps.map(p => ({ ...p, tipo }))),
-  ...fichas(inimigos, i => `${i.nome} (${i.en}): onde aparece, partes do corpo, fraquezas e dicas.`, () => ({ tipo: 'Inimigo' })),
+  ...fichas(inimigos, i => `${i.nome} (${i.en}): onde aparece, partes do corpo, fraquezas e dicas.`, i => ({ tipo: 'Inimigo', oculto: oculto(i) })),
   ...fichas(personagens, p => `${p.nome}, ${p.sub.toLowerCase()} em Fear & Hunger.`, () => ({ tipo: 'Personagem', en: '' })),
   ...fichas(locais, l => `${l.nome} em Fear & Hunger: inimigos e itens.`, () => ({ tipo: 'Local' })),
   ...fichas(deuses, d => `${d.nome}: ${d.sub}.`, () => ({ tipo: 'Deus', icone: undefined })),
