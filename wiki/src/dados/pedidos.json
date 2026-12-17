@@ -26,10 +26,7 @@
   "id": "item:2",
   "nome": "Livro do Esquecimento",
   "pt": [
-   "LIVRO DO ESQUECIMENTO",
-   "MEMÓRIAS",
-   "LIVRO MEMÓRIAS",
-   "LIVRO DE MEMÓRIAS"
+   "LIVRO DO ESQUECIMENTO"
   ],
   "en": [
    "MEMORIES BOOK"
@@ -41,9 +38,7 @@
   "nome": "Receitas do século XV",
   "pt": [
    "RECEITAS DO SÉCULO XV",
-   "RECEITUÁRIO",
-   "RECEITAS",
-   "LIVRO DE RECEITAS"
+   "RECEITAS"
   ],
   "en": [
    "RECIPE BOOK"
@@ -54,14 +49,11 @@
   "id": "item:4",
   "nome": "Poemas de amor e tormento",
   "pt": [
-   "POEMAS DE AMOR E TORMENTO",
-   "LIVRO DE POEMAS",
-   "LIVRO POEMAS",
-   "POEMAS"
+   "POEMAS DE AMOR E TORMENTO"
   ],
   "en": [
-   "POEMS OF LOVE AND TORMENT",
-   "POEMS BOOK"
+   "POEMS BOOK",
+   "POEMS OF LOVE AND TORMENT"
   ]
  },
  {
@@ -80,14 +72,11 @@
   "id": "item:8",
   "nome": "Retalho de tecido",
   "pt": [
-   "RETALHO DE TECIDO",
-   "TECIDO",
-   "PANO",
-   "RETALHO"
+   "RETALHO DE TECIDO"
   ],
   "en": [
-   "CLOTH FRAGMENT",
-   "CLOTH"
+   "CLOTH",
+   "CLOTH FRAGMENT"
   ]
  },
  {
@@ -95,8 +84,7 @@
   "id": "item:9",
   "nome": "Frasco de vidro",
   "pt": [
-   "FRASCO DE VIDRO",
-   "FRASCO VAZIO"
+   "FRASCO DE VIDRO"
   ],
   "en": [
    "GLASS VIAL"
@@ -140,14 +128,11 @@
   "id": "item:133",
   "nome": "Alquemila I",
   "pt": [
-   "ALQUEMILA I",
-   "ALQUEMILA1",
-   "ALQUEMILA 1",
-   "ALQUEMILA VOL. 1"
+   "ALQUEMILA I"
   ],
   "en": [
-   "ALCHEMILLIA VOL. 1",
-   "ALCHEMILLIA1"
+   "ALCHEMILLIA1",
+   "ALCHEMILLIA VOL. 1"
   ]
  },
  {
@@ -155,8 +140,7 @@
   "id": "item:14",
   "nome": "Torta de carne",
   "pt": [
-   "TORTA DE CARNE",
-   "TORTA CARNE"
+   "TORTA DE CARNE"
   ],
   "en": [
    "MEATPIE"
@@ -189,8 +173,7 @@
   "id": "item:17",
   "nome": "Farinha de trigo",
   "pt": [
-   "FARINHA DE TRIGO",
-   "FARINHA"
+   "FARINHA DE TRIGO"
   ],
   "en": [
    "WHEAT FLOUR"
@@ -202,12 +185,11 @@
   "nome": "Ordens do capitão",
   "pt": [
    "ORDENS DO CAPITÃO",
-   "ORDEM DO CAPITÃO",
-   "ORDENS"
+   "ORDEM DO CAPITÃO"
   ],
   "en": [
-   "CAPTAIN'S ORDERS",
-   "CAPTAIN ORIDER"
+   "CAPTAIN ORIDER",
+   "CAPTAIN'S ORDERS"
   ]
  },
  {
@@ -215,12 +197,11 @@
   "id": "item:19",
   "nome": "Lista de prisioneiros",
   "pt": [
-   "LISTA DE PRISIONEIROS",
-   "LISTA PRESOS"
+   "LISTA DE PRISIONEIROS"
   ],
   "en": [
-   "LIST OF INMATES",
-   "INMATE LIST"
+   "INMATE LIST",
+   "LIST OF INMATES"
   ]
  },
  {
@@ -239,8 +220,7 @@
   "id": "item:21",
   "nome": "Carne podre",
   "pt": [
-   "CARNE PODRE",
-   "CARNE APODRECIDA"
+   "CARNE PODRE"
   ],
   "en": [
    "ROTTEN MEAT"
@@ -251,22 +231,20 @@
   "id": "item:22",
   "nome": "Diário do capitão I",
   "pt": [
-   "DIÁRIO DO CAPITÃO I",
-   "DIÁRIO 1",
-   "DIÁRIO CAPITÃO 1",
-   "DIÁRIO CAPITÃO1",
-   "DIÁRIO DO CAPITÃO 1"
+   "DIÁRIO DO CAPITÃO I"
   ],
   "en": [
-   "CAPTAIN'S DIARY 1",
-   "CAPTAIN DIARY1"
+   "CAPTAIN DIARY1",
+   "CAPTAIN'S DIARY 1"
   ]
  },
  {
   "acao": "dar",
   "id": "item:23",
   "nome": "Ma'havre",
-  "pt": [],
+  "pt": [
+   "MA'HAVRE"
+  ],
   "en": [
    "MA'HAVRE"
   ]
@@ -280,8 +258,8 @@
    "ESTUDOS DE GRO GOROTH I"
   ],
   "en": [
-   "STUDIES OF GRO-GOROTH I",
-   "GRO-GOROTH"
+   "GRO-GOROTH",
+   "STUDIES OF GRO-GOROTH I"
   ]
  },
  {
@@ -289,15 +267,11 @@
   "id": "item:25",
   "nome": "A Irmandade I",
   "pt": [
-   "A IRMANDADE I",
-   "IRMANDADE1",
-   "IRMANDADE 1",
-   "A IRMANDADE CH1",
-   "A IRMANDADE CAP.1"
+   "A IRMANDADE I"
   ],
   "en": [
-   "THE FELLOWSHIP CH.1",
-   "FELLOWSHIP1"
+   "FELLOWSHIP1",
+   "THE FELLOWSHIP CH.1"
   ]
  },
  {
@@ -317,8 +291,7 @@
   "id": "item:27",
   "nome": "Graveto",
   "pt": [
-   "GRAVETO",
-   "GALHO"
+   "GRAVETO"
   ],
   "en": [
    "STICK"
@@ -340,12 +313,11 @@
   "id": "item:29",
   "nome": "Lanterna do sacerdote",
   "pt": [
-   "LANTERNA DO SACERDOTE",
-   "LANTERNA"
+   "LANTERNA DO SACERDOTE"
   ],
   "en": [
-   "PRIEST'S LANTERN",
-   "LANTERN"
+   "LANTERN",
+   "PRIEST'S LANTERN"
   ]
  },
  {
@@ -353,12 +325,11 @@
   "id": "item:30",
   "nome": "Garrafa de uísque",
   "pt": [
-   "GARRAFA DE UÍSQUE",
-   "UÍSQUE"
+   "GARRAFA DE UÍSQUE"
   ],
   "en": [
-   "BOTTLE OF WHISKEY",
-   "WHISKEY"
+   "WHISKEY",
+   "BOTTLE OF WHISKEY"
   ]
  },
  {
@@ -399,14 +370,11 @@
   "id": "item:35",
   "nome": "Notas do torturador I",
   "pt": [
-   "NOTAS DO TORTURADOR I",
-   "NOTAS TORTURADOR",
-   "NOTA TORTURADOR",
-   "NOTAS DO TORTURADOR 1"
+   "NOTAS DO TORTURADOR I"
   ],
   "en": [
-   "TORTURER'S NOTES 1",
-   "TORTURERS NOTE"
+   "TORTURERS NOTE",
+   "TORTURER'S NOTES 1"
   ]
  },
  {
@@ -418,8 +386,8 @@
    "ESTUDOS DE ALLL MER I"
   ],
   "en": [
-   "STUDIES OF ALLL-MER I",
-   "ALLL-MER"
+   "ALLL-MER",
+   "STUDIES OF ALLL-MER I"
   ]
  },
  {
@@ -452,8 +420,8 @@
    "ESTUDOS DE SYLVIAN I"
   ],
   "en": [
-   "STUDIES OF SYLVIAN I",
-   "SYLVIAN"
+   "SYLVIAN",
+   "STUDIES OF SYLVIAN I"
   ]
  },
  {
@@ -465,8 +433,8 @@
    "ESCLARECIMENTO"
   ],
   "en": [
-   "BOOK OF ENLIGHTENMENT",
-   "ENLIGHTENMENT"
+   "ENLIGHTENMENT",
+   "BOOK OF ENLIGHTENMENT"
   ]
  },
  {
@@ -518,8 +486,7 @@
   "id": "item:45",
   "nome": "Pele de guarda",
   "pt": [
-   "PELE DE GUARDA",
-   "COURO DE GUARDA"
+   "PELE DE GUARDA"
   ],
   "en": [
    "GUARD SKIN"
@@ -541,13 +508,11 @@
   "id": "item:47",
   "nome": "Manual do assassino I",
   "pt": [
-   "MANUAL DO ASSASSINO I",
-   "LIVRO ASSASSINO",
-   "MANUAL ASSASSINO"
+   "MANUAL DO ASSASSINO I"
   ],
   "en": [
-   "ASSASSIN'S HANDBOOK I",
-   "ASSASSINS BOOK"
+   "ASSASSINS BOOK",
+   "ASSASSIN'S HANDBOOK I"
   ]
  },
  {
@@ -555,9 +520,7 @@
   "id": "item:48",
   "nome": "Chave da cela F3",
   "pt": [
-   "CHAVE DA CELA F3",
-   "CHAVES CELA F3",
-   "CHAVE CELA F3"
+   "CHAVE DA CELA F3"
   ],
   "en": [
    "CELL KEYS F3"
@@ -583,8 +546,8 @@
    "CHAVES 2F"
   ],
   "en": [
-   "2F KEY",
-   "2F KEYS"
+   "2F KEYS",
+   "2F KEY"
   ]
  },
  {
@@ -636,13 +599,11 @@
   "id": "item:56",
   "nome": "A criação da vida I",
   "pt": [
-   "A CRIAÇÃO DA VIDA I",
-   "LIVRO DA CRIAÇÃO",
-   "CRIAÇÃO DA VIDA"
+   "A CRIAÇÃO DA VIDA I"
   ],
   "en": [
-   "CREATION OF LIFE I",
-   "CREATION BOOK"
+   "CREATION BOOK",
+   "CREATION OF LIFE I"
   ]
  },
  {
@@ -705,10 +666,7 @@
   "id": "item:62",
   "nome": "Ovo com bacon",
   "pt": [
-   "OVO COM BACON",
-   "BACON E OVOS",
-   "BACON & OVOS",
-   "BACON COM OVO"
+   "OVO COM BACON"
   ],
   "en": [
    "BACON & EGGS"
@@ -719,12 +677,11 @@
   "id": "item:63",
   "nome": "Ensopado diverso",
   "pt": [
-   "ENSOPADO DIVERSO",
-   "ENSOPADO"
+   "ENSOPADO DIVERSO"
   ],
   "en": [
-   "MIX'N'MATCH STEW",
-   "MIX'N'MATCH"
+   "MIX'N'MATCH",
+   "MIX'N'MATCH STEW"
   ]
  },
  {
@@ -754,8 +711,7 @@
   "id": "item:66",
   "nome": "Cogumelo brilhante",
   "pt": [
-   "COGUMELO BRILHANTE",
-   "COGUMELO BRILHO"
+   "COGUMELO BRILHANTE"
   ],
   "en": [
    "GLOW MUSHROOM"
@@ -770,8 +726,8 @@
    "FRASCO AZUL CLARO"
   ],
   "en": [
-   "LIGHT BLUE VIAL",
-   "LIGHTBLUE VIAL"
+   "LIGHTBLUE VIAL",
+   "LIGHT BLUE VIAL"
   ]
  },
  {
@@ -790,8 +746,7 @@
   "id": "item:69",
   "nome": "Mirtilos",
   "pt": [
-   "MIRTILOS",
-   "AMORAS"
+   "MIRTILOS"
   ],
   "en": [
    "BLUEBERRIES"
@@ -813,12 +768,11 @@
   "id": "item:71",
   "nome": "Nitroglicerina em pó",
   "pt": [
-   "NITROGLICERINA EM PÓ",
-   "NITROGLICERINA"
+   "NITROGLICERINA EM PÓ"
   ],
   "en": [
-   "NITROGLYCERIN POWDER",
-   "NITROGLYCERIN"
+   "NITROGLYCERIN",
+   "NITROGLYCERIN POWDER"
   ]
  },
  {
@@ -826,9 +780,7 @@
   "id": "item:72",
   "nome": "Pó de ópio",
   "pt": [
-   "PÓ DE ÓPIO",
-   "ÓPIO EM PÓ",
-   "ÓPIO"
+   "PÓ DE ÓPIO"
   ],
   "en": [
    "OPIUM POWDER"
@@ -861,8 +813,7 @@
   "id": "item:76",
   "nome": "Armadilha de urso",
   "pt": [
-   "ARMADILHA DE URSO",
-   "ARMADILHA"
+   "ARMADILHA DE URSO"
   ],
   "en": [
    "BEAR TRAP"
@@ -906,8 +857,7 @@
   "id": "item:80",
   "nome": "O Conto do Pocketcat I",
   "pt": [
-   "O CONTO DO POCKETCAT I",
-   "LIVRO POCKETCAT"
+   "O CONTO DO POCKETCAT I"
   ],
   "en": [
    "POCKETCAT BOOK"
@@ -918,14 +868,11 @@
   "id": "item:81",
   "nome": "Diário do capitão II",
   "pt": [
-   "DIÁRIO DO CAPITÃO II",
-   "DIÁRIO 2",
-   "DIÁRIO CAPITÃO 2",
-   "DIÁRIO DO CAPITÃO 2"
+   "DIÁRIO DO CAPITÃO II"
   ],
   "en": [
-   "CAPTAIN'S DIARY 2",
-   "CAPTAIN DIARY2"
+   "CAPTAIN DIARY2",
+   "CAPTAIN'S DIARY 2"
   ]
  },
  {
@@ -933,14 +880,11 @@
   "id": "item:82",
   "nome": "Diário do capitão III",
   "pt": [
-   "DIÁRIO DO CAPITÃO III",
-   "DIÁRIO 3",
-   "DIÁRIO CAPITÃO 3",
-   "DIÁRIO DO CAPITÃO 3"
+   "DIÁRIO DO CAPITÃO III"
   ],
   "en": [
-   "CAPTAIN'S DIARY 3",
-   "CAPTAIN DIARY3"
+   "CAPTAIN DIARY3",
+   "CAPTAIN'S DIARY 3"
   ]
  },
  {
@@ -948,13 +892,11 @@
   "id": "item:83",
   "nome": "Magia de Sangue e Flor I",
   "pt": [
-   "MAGIA DE SANGUE E FLOR I",
-   "SANGUE & FLOR",
-   "SANGUE E FLOR"
+   "MAGIA DE SANGUE E FLOR I"
   ],
   "en": [
-   "BLOOD & FLOWER MAGIC I",
-   "BLOOD & FLOWER"
+   "BLOOD & FLOWER",
+   "BLOOD & FLOWER MAGIC I"
   ]
  },
  {
@@ -973,8 +915,7 @@
   "id": "item:85",
   "nome": "Frasco com água",
   "pt": [
-   "FRASCO COM ÁGUA",
-   "FRASCO DE ÁGUA"
+   "FRASCO COM ÁGUA"
   ],
   "en": [
    "WATER VIAL"
@@ -1018,14 +959,11 @@
   "id": "item:13",
   "nome": "Alquemila II",
   "pt": [
-   "ALQUEMILA II",
-   "ALQUEMILA 2",
-   "ALQUEMILA2",
-   "ALQUEMILA VOL. 2"
+   "ALQUEMILA II"
   ],
   "en": [
-   "ALCHEMILLIA VOL. 2",
-   "ALCHEMILLIA 2"
+   "ALCHEMILLIA 2",
+   "ALCHEMILLIA VOL. 2"
   ]
  },
  {
@@ -1045,15 +983,11 @@
   "nome": "Carne de Cobra-Salmão",
   "pt": [
    "CARNE DE COBRA-SALMÃO",
-   "COBRA-SALMÃO",
-   "COBRA SALMÃO",
-   "CARNE DE COBRA SALMÃO",
-   "ALMA DE COBRA-SALMÃO"
+   "CARNE DE COBRA SALMÃO"
   ],
   "en": [
-   "SALMONSNAKE MEAT",
    "SALMONSNAKE",
-   "SALMONSNAKE SOUL"
+   "SALMONSNAKE MEAT"
   ]
  },
  {
@@ -1094,8 +1028,7 @@
   "id": "arma:4",
   "nome": "Espada bruta",
   "pt": [
-   "ESPADA BRUTA",
-   "ESPADA RÚSTICA"
+   "ESPADA BRUTA"
   ],
   "en": [
    "CRUDE SWORD"
@@ -1105,7 +1038,9 @@
   "acao": "dar",
   "id": "arma:5",
   "nome": "Claymore",
-  "pt": [],
+  "pt": [
+   "CLAYMORE"
+  ],
   "en": [
    "CLAYMORE"
   ]
@@ -1193,9 +1128,7 @@
   "id": "armadura:3",
   "nome": "Vestes de sacerdote",
   "pt": [
-   "VESTES DE SACERDOTE",
-   "VESTES DO PADRE",
-   "VESTES SACERDOTE"
+   "VESTES DE SACERDOTE"
   ],
   "en": [
    "PRIEST'S ROBE"
@@ -1206,12 +1139,11 @@
   "id": "armadura:4",
   "nome": "Armadura de couro rígido",
   "pt": [
-   "ARMADURA DE COURO RÍGIDO",
-   "ARMADURA COURO"
+   "ARMADURA DE COURO RÍGIDO"
   ],
   "en": [
-   "HARD LEATHER ARMOR",
-   "LEATHER ARMOR"
+   "LEATHER ARMOR",
+   "HARD LEATHER ARMOR"
   ]
  },
  {
@@ -1219,8 +1151,7 @@
   "id": "armadura:5",
   "nome": "Traje de carniçal",
   "pt": [
-   "TRAJE DE CARNIÇAL",
-   "TRAJE CARNIÇAL"
+   "TRAJE DE CARNIÇAL"
   ],
   "en": [
    "GHOUL OUTFIT"
@@ -1253,8 +1184,7 @@
   "id": "armadura:8",
   "nome": "Capacete de couro",
   "pt": [
-   "CAPACETE DE COURO",
-   "ELMO DE COURO"
+   "CAPACETE DE COURO"
   ],
   "en": [
    "LEATHER HELMET"
@@ -1279,8 +1209,8 @@
    "TALISMÃ DO ECLIPSE"
   ],
   "en": [
-   "ECLIPSE TALISMAN",
-   "ECLIPSE"
+   "ECLIPSE",
+   "ECLIPSE TALISMAN"
   ]
  },
  {
@@ -1299,8 +1229,7 @@
   "id": "armadura:12",
   "nome": "Armadura de pelo",
   "pt": [
-   "ARMADURA DE PELO",
-   "ARMADURA DE PELE"
+   "ARMADURA DE PELO"
   ],
   "en": [
    "FUR ARMOR"
@@ -1311,12 +1240,11 @@
   "id": "armadura:13",
   "nome": "Vestes de alto sacerdote",
   "pt": [
-   "VESTES DE ALTO SACERDOTE",
-   "ALTO SACERDOTE"
+   "VESTES DE ALTO SACERDOTE"
   ],
   "en": [
-   "HIGH PRIEST'S ROBE",
-   "HIGH PRIEST'S"
+   "HIGH PRIEST'S",
+   "HIGH PRIEST'S ROBE"
   ]
  },
  {
@@ -1324,8 +1252,7 @@
   "id": "armadura:14",
   "nome": "Armadura de placa",
   "pt": [
-   "ARMADURA DE PLACA",
-   "ARMADURA PLACA"
+   "ARMADURA DE PLACA"
   ],
   "en": [
    "PLATE MAIL"
@@ -1347,8 +1274,7 @@
   "id": "armadura:16",
   "nome": "Escudo de madeira",
   "pt": [
-   "ESCUDO DE MADEIRA",
-   "BROQUEL"
+   "ESCUDO DE MADEIRA"
   ],
   "en": [
    "WOODEN BUCKLER"
@@ -1359,8 +1285,7 @@
   "id": "armadura:17",
   "nome": "Escudo de aranha",
   "pt": [
-   "ESCUDO DE ARANHA",
-   "ESCUDO DA ARANHA"
+   "ESCUDO DE ARANHA"
   ],
   "en": [
    "SPIDER SHIELD"
@@ -1371,12 +1296,11 @@
   "id": "armadura:18",
   "nome": "Escudo da crista d'águia",
   "pt": [
-   "ESCUDO DA CRISTA D'ÁGUIA",
-   "ESCUDO DE ÁGUIA"
+   "ESCUDO DA CRISTA D'ÁGUIA"
   ],
   "en": [
-   "EAGLE CREST SHIELD",
-   "EAGLE SHIELD"
+   "EAGLE SHIELD",
+   "EAGLE CREST SHIELD"
   ]
  },
  {
@@ -1395,8 +1319,7 @@
   "id": "item:92",
   "nome": "Pele de lobo das cavernas",
   "pt": [
-   "PELE DE LOBO DAS CAVERNAS",
-   "PELICA DE LOBO"
+   "PELE DE LOBO DAS CAVERNAS"
   ],
   "en": [
    "CAVEWOLF FUR"
@@ -1407,12 +1330,11 @@
   "id": "item:93",
   "nome": "As passagens de Ma'habre",
   "pt": [
-   "AS PASSAGENS DE MA'HABRE",
-   "AS PASSAGENS"
+   "AS PASSAGENS DE MA'HABRE"
   ],
   "en": [
-   "THE PASSAGES OF MA'HABRE",
-   "THE PASSAGES"
+   "THE PASSAGES",
+   "THE PASSAGES OF MA'HABRE"
   ]
  },
  {
@@ -1476,14 +1398,11 @@
   "id": "item:126",
   "nome": "Alma infinita",
   "pt": [
-   "ALMA INFINITA",
-   "INFINITA",
-   "INFINITO",
-   "ALMA SEM FUNDO"
+   "ALMA INFINITA"
   ],
   "en": [
-   "ENDLESS SOUL",
-   "ENDLESS"
+   "ENDLESS",
+   "ENDLESS SOUL"
   ]
  },
  {
@@ -1492,12 +1411,11 @@
   "nome": "Alma de dominação",
   "pt": [
    "ALMA DE DOMINAÇÃO",
-   "DOMINAÇÃO",
-   "ALMA DOMINADORA"
+   "DOMINAÇÃO"
   ],
   "en": [
-   "DOMINATION SOUL",
-   "DOMINATION"
+   "DOMINATION",
+   "DOMINATION SOUL"
   ]
  },
  {
@@ -1505,14 +1423,11 @@
   "id": "item:128",
   "nome": "Alma esclarecida",
   "pt": [
-   "ALMA ESCLARECIDA",
-   "ESCLARECIDA",
-   "ESCLARECIDO",
-   "ALMA ILUMINADA"
+   "ALMA ESCLARECIDA"
   ],
   "en": [
-   "ENLIGHTENED SOUL",
-   "ENLIGHTENED"
+   "ENLIGHTENED",
+   "ENLIGHTENED SOUL"
   ]
  },
  {
@@ -1520,13 +1435,11 @@
   "id": "item:129",
   "nome": "Alma atormentada",
   "pt": [
-   "ALMA ATORMENTADA",
-   "ATORMENTADA",
-   "ATORMENTADO"
+   "ALMA ATORMENTADA"
   ],
   "en": [
-   "TORMENTED SOUL",
-   "TORMENTED"
+   "TORMENTED",
+   "TORMENTED SOUL"
   ]
  },
  {
@@ -1534,13 +1447,11 @@
   "id": "armadura:36",
   "nome": "Alma do Flagelo dos corvos",
   "pt": [
-   "ALMA DO FLAGELO DOS CORVOS",
-   "ALMA DO FLAGELO",
-   "FLAGELO DOS CORVOS"
+   "ALMA DO FLAGELO DOS CORVOS"
   ],
   "en": [
-   "CROW MAULER SOUL",
-   "CROW MAULER"
+   "CROW MAULER",
+   "CROW MAULER SOUL"
   ]
  },
  {
@@ -1548,13 +1459,11 @@
   "id": "armadura:41",
   "nome": "Alma da Mãe das cavernas",
   "pt": [
-   "ALMA DA MÃE DAS CAVERNAS",
-   "MÃE DA CAVERNA",
-   "MÃE DAS CAVERNAS"
+   "ALMA DA MÃE DAS CAVERNAS"
   ],
   "en": [
-   "CAVEMOTHER SOUL",
-   "CAVEMOTHER"
+   "CAVEMOTHER",
+   "CAVEMOTHER SOUL"
   ]
  },
  {
@@ -1562,12 +1471,11 @@
   "id": "armadura:39",
   "nome": "Alma do Anjo branco",
   "pt": [
-   "ALMA DO ANJO BRANCO",
-   "ANJO BRANCO"
+   "ALMA DO ANJO BRANCO"
   ],
   "en": [
-   "WHITE ANGEL SOUL",
-   "WHITE ANGEL"
+   "WHITE ANGEL",
+   "WHITE ANGEL SOUL"
   ]
  },
  {
@@ -1575,13 +1483,11 @@
   "id": "armadura:37",
   "nome": "Alma de Shakespeare de Aço",
   "pt": [
-   "ALMA DE SHAKESPEARE DE AÇO",
-   "ALMA DE SHAKESPEARE",
-   "SHAKESPEARE DE FERRO"
+   "ALMA DE SHAKESPEARE DE AÇO"
   ],
   "en": [
-   "IRON SHAKESPEARE SOUL",
-   "SHAKESPEARE"
+   "SHAKESPEARE",
+   "IRON SHAKESPEARE SOUL"
   ]
  },
  {
@@ -1593,8 +1499,8 @@
    "BRUXA NEGRA"
   ],
   "en": [
-   "BLACK WITCH SOUL",
-   "BLACK WITCH"
+   "BLACK WITCH",
+   "BLACK WITCH SOUL"
   ]
  },
  {
@@ -1602,12 +1508,11 @@
   "id": "armadura:42",
   "nome": "Alma da Borboleta",
   "pt": [
-   "ALMA DA BORBOLETA",
-   "BORBOLETA"
+   "ALMA DA BORBOLETA"
   ],
   "en": [
-   "BUTTERFLY SOUL",
-   "BUTTERFLY"
+   "BUTTERFLY",
+   "BUTTERFLY SOUL"
   ]
  },
  {
@@ -1615,8 +1520,7 @@
   "id": "armadura:21",
   "nome": "Protetores de braço",
   "pt": [
-   "PROTETORES DE BRAÇO",
-   "BRAÇADEIRAS"
+   "PROTETORES DE BRAÇO"
   ],
   "en": [
    "ARM GUARDS"
@@ -1627,8 +1531,7 @@
   "id": "armadura:22",
   "nome": "Protetores de perna",
   "pt": [
-   "PROTETORES DE PERNA",
-   "PERNEIRAS"
+   "PROTETORES DE PERNA"
   ],
   "en": [
    "LEG GUARDS"
@@ -1639,12 +1542,11 @@
   "id": "armadura:27",
   "nome": "Pedra do feiticeiro",
   "pt": [
-   "PEDRA DO FEITICEIRO",
-   "PEDRA FILOSOFAL"
+   "PEDRA DO FEITICEIRO"
   ],
   "en": [
-   "SORCERER'S STONE",
-   "SORCERERSSTONE"
+   "SORCERERSSTONE",
+   "SORCERER'S STONE"
   ]
  },
  {
@@ -1652,12 +1554,11 @@
   "id": "armadura:33",
   "nome": "Armadura de placa magra",
   "pt": [
-   "ARMADURA DE PLACA MAGRA",
-   "ARMADURA MAGRA"
+   "ARMADURA DE PLACA MAGRA"
   ],
   "en": [
-   "GAUNT PLATE ARMOR",
-   "GAUNT ARMOR"
+   "GAUNT ARMOR",
+   "GAUNT PLATE ARMOR"
   ]
  },
  {
@@ -1665,8 +1566,7 @@
   "id": "armadura:34",
   "nome": "Bascinet magro",
   "pt": [
-   "BASCINET MAGRO",
-   "BACINETE MAGRO"
+   "BASCINET MAGRO"
   ],
   "en": [
    "GAUNT BASCINET"
@@ -1688,9 +1588,7 @@
   "id": "item:147",
   "nome": "Cubo das profundezas",
   "pt": [
-   "CUBO DAS PROFUNDEZAS",
-   "CUBO PROFUNDEZAS",
-   "CUBO"
+   "CUBO DAS PROFUNDEZAS"
   ],
   "en": [
    "CUBE OF DEPTHS"
@@ -1701,14 +1599,11 @@
   "id": "item:89",
   "nome": "Alquemila III",
   "pt": [
-   "ALQUEMILA III",
-   "ALQUEMILA3",
-   "ALQUEMILA 3",
-   "ALQUEMILA VOL. 3"
+   "ALQUEMILA III"
   ],
   "en": [
-   "ALCHEMILLIA VOL. 3",
-   "ALCHEMILLIA3"
+   "ALCHEMILLIA3",
+   "ALCHEMILLIA VOL. 3"
   ]
  },
  {
@@ -1716,8 +1611,7 @@
   "id": "armadura:29",
   "nome": "Anel dos espectros",
   "pt": [
-   "ANEL DOS ESPECTROS",
-   "ANEL ESPECTRAL"
+   "ANEL DOS ESPECTROS"
   ],
   "en": [
    "RING OF WRAITHS"
@@ -1728,12 +1622,11 @@
   "id": "armadura:43",
   "nome": "Alma do Velho Guardião",
   "pt": [
-   "ALMA DO VELHO GUARDIÃO",
-   "VELHO GUARDIÃO"
+   "ALMA DO VELHO GUARDIÃO"
   ],
   "en": [
-   "OLD GUARDIAN SOUL",
-   "OLD GUARDIAN"
+   "OLD GUARDIAN",
+   "OLD GUARDIAN SOUL"
   ]
  },
  {
@@ -1741,8 +1634,7 @@
   "id": "item:179",
   "nome": "Chave de passagem antiga",
   "pt": [
-   "CHAVE DE PASSAGEM ANTIGA",
-   "CHAVE ANTIGA"
+   "CHAVE DE PASSAGEM ANTIGA"
   ],
   "en": [
    "OLD PASSAGE KEY"
@@ -1753,12 +1645,11 @@
   "id": "item:180",
   "nome": "Chave de passagem do rei",
   "pt": [
-   "CHAVE DE PASSAGEM DO REI",
-   "CHAVE DO REI"
+   "CHAVE DE PASSAGEM DO REI"
   ],
   "en": [
-   "KING'S PASSAGE KEY",
-   "KING PASSAGE KEY"
+   "KING PASSAGE KEY",
+   "KING'S PASSAGE KEY"
   ]
  },
  {
@@ -1788,8 +1679,7 @@
   "id": "armadura:51",
   "nome": "Óculos de grau",
   "pt": [
-   "ÓCULOS DE GRAU",
-   "ÓCULOS"
+   "ÓCULOS DE GRAU"
   ],
   "en": [
    "EYEGLASSES"
@@ -1800,8 +1690,7 @@
   "id": "armadura:48",
   "nome": "Traje peludo",
   "pt": [
-   "TRAJE PELUDO",
-   "TRAJE DE PELE"
+   "TRAJE PELUDO"
   ],
   "en": [
    "FUR OUTFIT"
@@ -1812,13 +1701,11 @@
   "id": "armadura:47",
   "nome": "Colar devorador de almas",
   "pt": [
-   "COLAR DEVORADOR DE ALMAS",
-   "DEVORA-ALMAS",
-   "DEVORA ALMAS"
+   "COLAR DEVORADOR DE ALMAS"
   ],
   "en": [
-   "SOUL DEVOUR NECKLACE",
-   "SOUL DEVOUR"
+   "SOUL DEVOUR",
+   "SOUL DEVOUR NECKLACE"
   ]
  },
  {
@@ -1827,7 +1714,6 @@
   "nome": "Dentes de tubarão",
   "pt": [
    "DENTES DE TUBARÃO",
-   "DENTES TUBARÃO",
    "DENTE DE TUBARÃO"
   ],
   "en": [
@@ -1862,9 +1748,7 @@
   "nome": "Estrela-d'alva",
   "pt": [
    "ESTRELA-D'ALVA",
-   "ESTRELA DA MANHÃ",
-   "MANGUAL",
-   "CHICOTE DE ROLDÃO"
+   "ESTRELA D'ALVA"
   ],
   "en": [
    "MORNING STAR"
@@ -1875,8 +1759,7 @@
   "id": "arma:40",
   "nome": "Lança ritualística",
   "pt": [
-   "LANÇA RITUALÍSTICA",
-   "LANÇA RITUAL"
+   "LANÇA RITUALÍSTICA"
   ],
   "en": [
    "RITUAL SPEAR"
@@ -1897,7 +1780,9 @@
   "acao": "dar",
   "id": "armadura:57",
   "nome": "Jingasa kabuto",
-  "pt": [],
+  "pt": [
+   "JINGASA KABUTO"
+  ],
   "en": [
    "JINGASA KABUTO"
   ]
@@ -1907,13 +1792,11 @@
   "id": "armadura:56",
   "nome": "Túnicas orientais de seda",
   "pt": [
-   "TÚNICAS ORIENTAIS DE SEDA",
-   "ROBES DE SEDA",
-   "ROBE DE SEDA"
+   "TÚNICAS ORIENTAIS DE SEDA"
   ],
   "en": [
-   "EASTERN SILK ROBES",
-   "SILK ROBES"
+   "SILK ROBES",
+   "EASTERN SILK ROBES"
   ]
  },
  {
@@ -1921,12 +1804,11 @@
   "id": "armadura:58",
   "nome": "Amuleto do Yggaegetsu",
   "pt": [
-   "AMULETO DO YGGAEGETSU",
-   "AMULETO"
+   "AMULETO DO YGGAEGETSU"
   ],
   "en": [
-   "CHARM OF THE YGGAEGETSU",
-   "YGGAEGETSU CHARM"
+   "YGGAEGETSU CHARM",
+   "CHARM OF THE YGGAEGETSU"
   ]
  },
  {
@@ -1934,12 +1816,11 @@
   "id": "habilidade:294",
   "nome": "Passo espectral",
   "pt": [
-   "PASSO ESPECTRAL",
-   "PASSO"
+   "PASSO ESPECTRAL"
   ],
   "en": [
-   "PHASE STEP",
-   "PHASE"
+   "PHASE",
+   "PHASE STEP"
   ]
  },
  {
@@ -1969,9 +1850,7 @@
   "id": "habilidade:48",
   "nome": "Enxame de gafanhotos",
   "pt": [
-   "ENXAME DE GAFANHOTOS",
-   "GAFANHOTOS",
-   "ENXAME"
+   "ENXAME DE GAFANHOTOS"
   ],
   "en": [
    "LOCUST SWARM"
@@ -2015,12 +1894,11 @@
   "id": "habilidade:56",
   "nome": "Domínio sobre insetos",
   "pt": [
-   "DOMÍNIO SOBRE INSETOS",
-   "DOMÍNIO"
+   "DOMÍNIO SOBRE INSETOS"
   ],
   "en": [
-   "MASTERY OVER INSECTS",
-   "MASTERY"
+   "MASTERY",
+   "MASTERY OVER INSECTS"
   ]
  },
  {
@@ -2028,8 +1906,7 @@
   "id": "habilidade:66",
   "nome": "Ataque ágil",
   "pt": [
-   "ATAQUE ÁGIL",
-   "ATAQUE RÁPIDO"
+   "ATAQUE ÁGIL"
   ],
   "en": [
    "FAST ATTACK"
@@ -2041,8 +1918,7 @@
   "nome": "Contra-ataque",
   "pt": [
    "CONTRA-ATAQUE",
-   "CONTRA ATAQUE",
-   "CONTRA"
+   "CONTRA ATAQUE"
   ],
   "en": [
    "COUNTER"
@@ -2053,9 +1929,7 @@
   "id": "habilidade:68",
   "nome": "Postura defensiva",
   "pt": [
-   "POSTURA DEFENSIVA",
-   "DEFESA",
-   "POSTURA"
+   "POSTURA DEFENSIVA"
   ],
   "en": [
    "DEFENCE STANCE"
@@ -2066,8 +1940,7 @@
   "id": "habilidade:70",
   "nome": "Roubar",
   "pt": [
-   "ROUBAR",
-   "ROUBO"
+   "ROUBAR"
   ],
   "en": [
    "STEAL"
@@ -2089,8 +1962,7 @@
   "id": "habilidade:72",
   "nome": "Arrombamento",
   "pt": [
-   "ARROMBAMENTO",
-   "ARROMBAR"
+   "ARROMBAMENTO"
   ],
   "en": [
    "LOCKPICKING"
@@ -2101,12 +1973,11 @@
   "id": "habilidade:74",
   "nome": "Magia de sangue superior",
   "pt": [
-   "MAGIA DE SANGUE SUPERIOR",
-   "MAGIA SUPERIOR"
+   "MAGIA DE SANGUE SUPERIOR"
   ],
   "en": [
-   "GREATER BLOOD MAGIC",
-   "GREATER MAGIC"
+   "GREATER MAGIC",
+   "GREATER BLOOD MAGIC"
   ]
  },
  {
@@ -2114,12 +1985,11 @@
   "id": "habilidade:75",
   "nome": "Sacrifício de sangue",
   "pt": [
-   "SACRIFÍCIO DE SANGUE",
-   "SACRIFÍCIO"
+   "SACRIFÍCIO DE SANGUE"
   ],
   "en": [
-   "BLOOD SACRIFICE",
-   "BLOODSACRIFICE"
+   "BLOODSACRIFICE",
+   "BLOOD SACRIFICE"
   ]
  },
  {
@@ -2172,12 +2042,11 @@
   "id": "habilidade:146",
   "nome": "Em guarda",
   "pt": [
-   "EM GUARDA",
-   "EMGUARDA"
+   "EM GUARDA"
   ],
   "en": [
-   "EN GARDE",
-   "ENGARDE"
+   "ENGARDE",
+   "EN GARDE"
   ]
  },
  {
@@ -2197,7 +2066,6 @@
   "nome": "Contra-magia",
   "pt": [
    "CONTRA-MAGIA",
-   "CONTRAMAGIA",
    "CONTRA MAGIA"
   ],
   "en": [
@@ -2266,8 +2134,7 @@
   "nome": "Sussurros de amor",
   "pt": [
    "SUSSURROS DE AMOR",
-   "SUSSURRO DE AMOR",
-   "SUSSURRO AMOROSO"
+   "SUSSURRO DE AMOR"
   ],
   "en": [
    "LOVING WHISPERS"
@@ -2278,12 +2145,11 @@
   "id": "habilidade:240",
   "nome": "Correntes do tormento",
   "pt": [
-   "CORRENTES DO TORMENTO",
-   "CORRENTES"
+   "CORRENTES DO TORMENTO"
   ],
   "en": [
-   "CHAINS OF TORMENT",
-   "CHAINS"
+   "CHAINS",
+   "CHAINS OF TORMENT"
   ]
  },
  {
@@ -2291,12 +2157,11 @@
   "id": "habilidade:199",
   "nome": "Truque de piromancia",
   "pt": [
-   "TRUQUE DE PIROMANCIA",
-   "TRUQUEPIROMANCIA"
+   "TRUQUE DE PIROMANCIA"
   ],
   "en": [
-   "PYROMANCY TRICK",
-   "PYROMANCYTRICK"
+   "PYROMANCYTRICK",
+   "PYROMANCY TRICK"
   ]
  },
  {
@@ -2315,9 +2180,7 @@
   "id": "habilidade:188",
   "nome": "Andar sobre as águas",
   "pt": [
-   "ANDAR SOBRE AS ÁGUAS",
-   "ANDAR NA ÁGUA",
-   "ANDAR SOBRE ÁGUA"
+   "ANDAR SOBRE AS ÁGUAS"
   ],
   "en": [
    "WALK ON WATER"
@@ -2328,12 +2191,11 @@
   "id": "habilidade:189",
   "nome": "Transmutação simples",
   "pt": [
-   "TRANSMUTAÇÃO SIMPLES",
-   "TRANSMUTAÇÃO"
+   "TRANSMUTAÇÃO SIMPLES"
   ],
   "en": [
-   "SIMPLE TRANSMUTATION",
-   "TRANSMUTATION"
+   "TRANSMUTATION",
+   "SIMPLE TRANSMUTATION"
   ]
  },
  {

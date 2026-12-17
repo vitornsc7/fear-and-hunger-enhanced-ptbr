@@ -45,7 +45,7 @@
      {
       "en": "Ballista",
       "pt": [
-       "BALISTA"
+       "GUARDA COM BALISTA"
       ]
      }
     ]
@@ -59,7 +59,7 @@
      {
       "en": "Ghoul",
       "pt": [
-       "CARNIÇAL"
+       "PRISIONEIRO"
       ]
      }
     ]
@@ -73,16 +73,14 @@
      {
       "en": "Hound",
       "pt": [
-       "CÃO DE CAÇA",
-       "CÃO"
+       "CÃO DE CAÇA"
       ]
      },
      {
       "en": "Jaggedjaw",
       "pt": [
        "DENTES-DE-SERRA",
-       "DENTES DE SERRA",
-       "MANDÍBULA"
+       "DENTES DE SERRA"
       ]
      }
     ]
@@ -124,7 +122,6 @@
      {
       "en": "Iron Shakespeare",
       "pt": [
-       "SHAKESPEARE DE FERRO",
        "SHAKESPEARE DE AÇO",
        "SHAKESPEARE"
       ]
@@ -261,10 +258,7 @@
       "en": "Cavedweller",
       "pt": [
        "HABITANTE DAS CAVERNAS",
-       "HABITANTES DAS CAVERNAS",
-       "MORADOR DAS CAVERNAS",
-       "HABITANTE",
-       "MORADOR"
+       "HABITANTES DAS CAVERNAS"
       ]
      }
     ]
@@ -492,8 +486,7 @@
      {
       "en": "Old guardian",
       "pt": [
-       "VELHO GUARDIÃO",
-       "GUARDIÃO"
+       "VELHO GUARDIÃO"
       ]
      }
     ]
@@ -521,6 +514,7 @@
      {
       "en": "Molded",
       "pt": [
+       "MOLDADOS",
        "MOLDADO"
       ]
      }
@@ -567,7 +561,6 @@
      {
       "en": "Miner spectre",
       "pt": [
-       "MINERADOR",
        "ESPECTRO DE MINERADOR"
       ]
      }
@@ -644,8 +637,8 @@
      {
       "en": "Lizardmage",
       "pt": [
-       "MAGO LAGARTO",
-       "MAGO-LAGARTO"
+       "MAGO-LAGARTO AMARELO",
+       "MAGO LAGARTO AMARELO"
       ]
      }
     ]
@@ -718,8 +711,7 @@
      {
       "en": "Tainted one",
       "pt": [
-       "O MARCADO",
-       "MARCADO"
+       "O MARCADO"
       ]
      }
     ]
@@ -767,8 +759,7 @@
      {
       "en": "Blood magic",
       "pt": [
-       "MAGIA DE SANGUE",
-       "MAGIA DO SANGUE"
+       "MAGIA DE SANGUE"
       ]
      }
     ]
@@ -821,8 +812,7 @@
      {
       "en": "Older god",
       "pt": [
-       "DEUS ANTIGO",
-       "DEUSA ANTIGA"
+       "DEUS ANTIGO"
       ]
      }
     ]
@@ -903,10 +893,7 @@
      {
       "en": "Join you",
       "pt": [
-       "TE ACOMPANHAR",
-       "ACOMPANHAR",
-       "ACOMPANHAR VOCÊ",
-       "ACOMPANHAR VOCÊS"
+       "TE ACOMPANHAR"
       ]
      }
     ]
@@ -1052,10 +1039,7 @@
      {
       "en": "Dark continent",
       "pt": [
-       "SOMBRIO CONTINENTE",
-       "CONTINENTE SOMBRIO",
-       "CONTINENTE ESCURO",
-       "CONTINENTE"
+       "SOMBRIO CONTINENTE"
       ]
      }
     ]
@@ -1120,8 +1104,7 @@
      {
       "en": "Fear and hunger",
       "pt": [
-       "MEDO E FOME",
-       "MEDO E DA FOME"
+       "MEDO E FOME"
       ]
      }
     ]
@@ -1135,8 +1118,7 @@
      {
       "en": "This place",
       "pt": [
-       "ESTE LUGAR",
-       "ESSE LUGAR"
+       "ESTE LUGAR"
       ]
      }
     ]
@@ -1161,8 +1143,7 @@
      {
       "en": "Outside world",
       "pt": [
-       "MUNDO LÁ FORA",
-       "MUNDO EXTERIOR"
+       "MUNDO LÁ FORA"
       ]
      }
     ]
@@ -1273,15 +1254,13 @@
      {
       "en": "Forgotten one",
       "pt": [
-       "O ESQUECIDO",
-       "ESQUECIDO"
+       "O ESQUECIDO"
       ]
      },
      {
       "en": "Fifth one",
       "pt": [
-       "O QUINTO",
-       "QUINTO"
+       "O QUINTO"
       ]
      }
     ]
@@ -1311,8 +1290,7 @@
      {
       "en": "Girl",
       "pt": [
-       "GAROTA",
-       "MENINA"
+       "GAROTA"
       ]
      }
     ]
@@ -1370,8 +1348,7 @@
      {
       "en": "Tormented one",
       "pt": [
-       "O ATORMENTADO",
-       "ATORMENTADO"
+       "O ATORMENTADO"
       ]
      }
     ]
@@ -1414,8 +1391,7 @@
      {
       "en": "Ancient one",
       "pt": [
-       "SER ANCESTRAL",
-       "ANCESTRAL"
+       "SER ANCESTRAL"
       ]
      }
     ]
@@ -1430,8 +1406,7 @@
      {
       "en": "Trickster god",
       "pt": [
-       "DEUS TRAPACEIRO",
-       "TRAPACEIRO"
+       "DEUS TRAPACEIRO"
       ]
      },
      {

@@ -48,3 +48,21 @@ gerar-dicionario.js gera/atualiza dicionario.json
 dicionario.json     o dicionário (o arquivo que você edita)
 verificar.js        confere tudo, não grava nada
 aplicar.js          grava o script nos eventos 84 e 188
+sincronizar.js      limpa o dicionário e deixa jogo, pacote/zip e wiki iguais (veja abaixo)
+
+
+SINCRONIZAR (dicionário = jogo = release = wiki)
+------------------------------------------------
+Regra das palavras em português (dar, ensinar e perguntas): só o nome da coisa como está no jogo
+(itens, armas, armaduras, habilidades) ou na wiki (inimigos), com e sem hífen, e as formas que só mudam
+singular/plural ("DENTES DE TUBARÃO" e "DENTE DE TUBARÃO"). Também ficam as palavras escritas nas dicas
+do próprio jogo (ex.: CONCEDA ESCLARECIMENTO) e as formas em inglês. O resto sai. Ó SENHOR / CONCEDA /
+ENSINE (verso1 e verso2) não mudam.
+
+   node sincronizar.js --jogo="D:/SteamLibrary/steamapps/common/Fear & Hunger/www/data"   (só mostra)
+   node sincronizar.js --jogo="..." --zip="C:/Users/Vitor/Desktop/Fear.Hunger.Melhorado.PT-BR.1.1.0.zip" --gravar
+
+Com --gravar ele: limpa dicionario.json, grava o script no jogo (e em --pacote=<pasta www/data>, se der),
+atualiza o CommonEvents.json dentro do zip (precisa do 7-Zip) e atualiza a wiki (pedidos.json,
+perguntas.json e as fichas em coisas.json). Rodar de novo sem mudanças não altera nada.
+Depois rode o verificar.js: as dicas do jogo devem aparecer todas como "ok".
