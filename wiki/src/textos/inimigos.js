@@ -123,10 +123,10 @@ export const INIMIGOS = [
     texto: ['Uma [[Murmuradora]] que ganhou consciência e se soltou do [[Deus das Profundezas]].'], dicas: ['Além dos ataques da murmuradora, usa chama verde e eco vazio.']
   },
   {
-    slug: 'crow-mauler', nome: 'Crow Mauler', en: 'Crow Mauler', img: 'mauler', tropas: [51, 52, 135], pergunta: 'Crow Mauler', grupo: 'Perseguidores',
+    slug: 'flagelo-dos-corvos', nome: 'Flagelo dos corvos', en: 'Crow Mauler', img: 'mauler', tropas: [51, 52, 135], pergunta: 'Crow Mauler', grupo: 'Perseguidores',
     texto: ['Uma figura com cabeça de corvo que pode surgir em quase qualquer andar e persegue você.'],
     spoiler: ['É o [[Capitão Rudimer|capitão Rudimer]], que quis purificar as masmorras e virou parte da escuridão. Os diários e cartas espalhados pelo caminho contam a queda dele: [[Diário do capitão I]], [[Diário do capitão II]], [[Diário do capitão III]] e [[Ordens do capitão]].'],
-    dicas: ['Nos primeiros encontros, fugir é a melhor resposta. No Porão e no nono nível não dá para escapar da luta.', 'A [[Alma do Crow Mauler]] aumenta a força de quem a usa.']
+    dicas: ['Nos primeiros encontros, fugir é a melhor resposta. No Porão e no nono nível não dá para escapar da luta.', 'A [[Alma do Flagelo dos corvos]] aumenta a força de quem a usa.']
   },
   {
     slug: 'espectro-assassino', nome: 'Espectro assassino', en: 'Assassin spectre', img: 'assassinghost', tropas: [56], pergunta: 'Assassin spectre', grupo: 'Perseguidores',

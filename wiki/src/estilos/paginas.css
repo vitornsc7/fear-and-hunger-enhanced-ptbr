@@ -7,15 +7,27 @@
   width: min(100%, var(--l) * 1px, 22rem * var(--l) / var(--a));
 }
 
-.pagina {
-  max-width: 46rem;
-  padding: 1.6rem 2rem .8rem;
-  color: var(--tinta);
-  background: radial-gradient(#e2d2ad, var(--papel) 60%, #bfa878);
+.trechos {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  max-width: 40rem;
 }
 
-.pagina p {
+.trecho {
+  border-width: 12px;
+  border-image-width: 12px;
+  box-shadow: none;
+  background: rgb(0 0 0 / .75);
+  padding: .55rem .9rem;
+}
+
+.trecho p {
   max-width: none;
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--texto);
 }
 
 .onde {
@@ -152,7 +164,7 @@
 
 .mecanica {
   display: grid;
-  grid-template-columns: 18rem minmax(0, 1fr);
+  grid-template-columns: 12rem minmax(0, 1fr);
   gap: 1.4rem;
   align-items: start;
   padding: 1.3rem 0;
@@ -163,10 +175,37 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.mecanica>img {
+.mecanica>.caixa {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: .3rem;
+  overflow: hidden;
+}
+
+.mecanica>.caixa.icones {
+  place-content: center;
+  gap: .5rem;
+}
+
+.mecanica>.caixa .ic {
+  margin: 0;
+}
+
+.mecanica>.caixa:not(.icones) {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+
+.mecanica>.caixa img {
   width: 100%;
-  height: auto;
-  border: 1px solid var(--moldura);
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.mecanica>.caixa.pixel img {
+  image-rendering: pixelated;
 }
 
 .mecanica h2 {
@@ -199,6 +238,10 @@
     gap: .8rem;
   }
 
+  .mecanica>.caixa {
+    width: 12rem;
+  }
+
   .final {
     flex-direction: column;
     align-items: stretch;
@@ -209,7 +252,7 @@
     width: 100%;
   }
 
-  .pagina {
-    padding: 1.1rem 1.1rem .2rem;
+  .trecho {
+    padding: .45rem .6rem;
   }
 }

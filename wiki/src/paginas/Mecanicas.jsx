@@ -10,10 +10,14 @@ const Fobias = () => (
   <Tabela empilhar colunas={['Fobia', 'Medo de', 'Exemplos']} linhas={FOBIAS.map(([fobia, medo, exemplos, temMais]) => [fobia, medo, <><Juntos itens={exemplos.map(e => <Ligacao nome={e} />)} />{temMais && ' e outros'}</>])} />
 );
 
-function Mecanica({ id, nome, img, texto }) {
+function Mecanica({ id, nome, img, pixel, icones, texto }) {
   return (
-    <section className={'mecanica' + (img ? '' : ' simples')}>
-      {img && <Imagem nome={img} />}
+    <section className={'mecanica' + (img || icones ? '' : ' simples')}>
+      {icones ? (
+        <div className="caixa janela icones" style={{ gridTemplateColumns: `repeat(${Math.ceil(Math.sqrt(icones.length))}, auto)` }}>
+          {icones.map(n => <Icone key={n} n={n} tamanho={icones.length > 1 ? 2 : 4} />)}
+        </div>
+      ) : img && <div className={'caixa janela' + (pixel ? ' pixel' : '')}><Imagem nome={img} /></div>}
       <div>
         <h2 id={slug(nome)}>{nome}</h2>
         <Paragrafos textos={texto} />

@@ -18,7 +18,7 @@ A correção (PTBR_Cama.js)
     é desligada. Assim, com todos os monstros daquela cama mortos, não há moeda: dorme e
     salva direto. Com algum vivo, tudo continua como no original.
   - Vale para as 17 páginas de cama que têm lista de monstros (andares 1, 1-3 e 3,
-    Mahabre e Cidade antiga). A cama do porão do andar 3 (Crow Mauler) tem lógica
+    Mahabre e Cidade antiga). A cama do porão do andar 3 (Flagelo dos corvos) tem lógica
     própria e não é afetada. Nenhum mapa é alterado.
 
 Monstros de cada cama

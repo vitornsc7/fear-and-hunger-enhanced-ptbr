@@ -5,6 +5,7 @@
 }
 
 :root {
+  --topo: 3.8rem;
   --fundo: #0b0a0a;
   --caixa: #000;
   --texto: #f1edea;
@@ -175,6 +176,8 @@ small {
 .topo {
   position: sticky;
   top: 0;
+  box-sizing: border-box;
+  min-height: var(--topo);
   z-index: 5;
   display: flex;
   align-items: center;
@@ -275,15 +278,22 @@ input::placeholder {
   align-items: start;
 }
 
+/* O espaçamento do menu encolhe com a altura da tela, para ele caber inteiro sem rolagem própria. */
 .menu {
+  --folga: clamp(0px, (100vh - 790px) * .018, 3.2px);
+  --respiro: clamp(6px, 6px + (100vh - 790px) * .065, 17.6px);
   position: sticky;
-  top: 5rem;
-  max-height: calc(100vh - 6.5rem);
-  overflow-y: auto;
-  scrollbar-width: thin;
+  top: calc(var(--topo) + 1.5rem);
+  border-width: 12px;
+  border-image-width: 12px;
+  box-shadow: none;
+  padding: .4rem .3rem;
 }
 
 .menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -294,15 +304,18 @@ input::placeholder {
 }
 
 .menu h2 {
-  margin: .9rem 0 .2rem;
-  padding: 0 .5rem .1rem;
-  font-size: 1rem;
+  margin: var(--respiro) 0 .25rem;
+  padding: 0 .6rem .15rem;
+  font-size: .9rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
   color: var(--fraco);
 }
 
 .menu a {
   display: block;
-  padding: .12rem .5rem;
+  padding: var(--folga) .6rem;
+  line-height: 1.4;
   color: var(--texto);
   text-decoration: none;
   border: 2px solid transparent;
@@ -341,6 +354,13 @@ main::after {
 
 .rodape p {
   margin: 0 auto;
+}
+
+/* Tela baixa demais para o menu inteiro: ele rola junto com a página em vez de ficar preso. */
+@media (max-height: 780px) {
+  .menu {
+    position: static;
+  }
 }
 
 @media (max-width: 62rem) {

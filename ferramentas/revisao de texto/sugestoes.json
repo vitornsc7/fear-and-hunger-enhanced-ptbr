@@ -687,13 +687,13 @@
   },
   {
    "pt": [
-    "Crow Mauler carrega somente a \\c[2]Chave com emblema do corvo\\c[0] com ele."
+    "O Flagelo dos corvos carrega somente a \\c[2]Chave com emblema do corvo\\c[0] com ele."
    ],
    "sug": [
-    "O Crow Mauler carrega somente a \\c[2]Chave com emblema do corvo\\c[0]."
+    "O Flagelo dos corvos carrega somente a \\c[2]Chave com emblema do corvo\\c[0]."
    ],
    "tipo": "Consistência",
-   "motivo": "Com artigo, como nas outras falas (\"O Crow Mauler está imóvel...\").",
+   "motivo": "Com artigo, como nas outras falas (\"O Flagelo dos corvos está imóvel...\").",
    "k": "msg"
   },
   {
@@ -7299,10 +7299,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[1]."
+    "O Flagelo dos corvos bica a cabeça de \\N[1]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[1] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[1] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7388,10 +7388,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[3]."
+    "O Flagelo dos corvos bica a cabeça de \\N[3]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[3] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[3] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7466,10 +7466,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[4]."
+    "O Flagelo dos corvos bica a cabeça de \\N[4]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[4] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[4] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7522,10 +7522,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[5]."
+    "O Flagelo dos corvos bica a cabeça de \\N[5]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[5] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[5] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7589,10 +7589,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[6]."
+    "O Flagelo dos corvos bica a cabeça de \\N[6]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[6] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[6] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7656,10 +7656,10 @@
   },
   {
    "pt": [
-    "Crow Mauler arranca a cabeça de \\N[9]'s com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[9]'s com uma bicada."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[9] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[9] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7745,10 +7745,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[2]."
+    "O Flagelo dos corvos bica a cabeça de \\N[2]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[2] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[2] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7834,10 +7834,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[8]."
+    "O Flagelo dos corvos bica a cabeça de \\N[8]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[8] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[8] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7867,10 +7867,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[7]."
+    "O Flagelo dos corvos bica a cabeça de \\N[7]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[7] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[7] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -7944,10 +7944,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[10]."
+    "O Flagelo dos corvos bica a cabeça de \\N[10]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[10] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[10] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8011,10 +8011,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[11]."
+    "O Flagelo dos corvos bica a cabeça de \\N[11]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[11] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[11] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8089,10 +8089,10 @@
   },
   {
    "pt": [
-    "O Crow Mauler bica a cabeça de \\N[16]."
+    "O Flagelo dos corvos bica a cabeça de \\N[16]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[16] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[16] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8145,10 +8145,10 @@
   },
   {
    "pt": [
-    "O Crow Mauler bica a cabeça de \\N[17]."
+    "O Flagelo dos corvos bica a cabeça de \\N[17]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[17] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[17] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8201,10 +8201,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[18]."
+    "O Flagelo dos corvos bica a cabeça de \\N[18]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[18] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[18] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8224,10 +8224,10 @@
   },
   {
    "pt": [
-    "O Crow Mauler bica a cabeça de \\N[19]."
+    "O Flagelo dos corvos bica a cabeça de \\N[19]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[19] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[19] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8269,10 +8269,10 @@
   },
   {
    "pt": [
-    "O Crow Mauler bica a cabeça de \\N[20]."
+    "O Flagelo dos corvos bica a cabeça de \\N[20]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[20] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[20] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -8314,10 +8314,10 @@
   },
   {
    "pt": [
-    "Crow Mauler bica a cabeça de \\N[21]."
+    "O Flagelo dos corvos bica a cabeça de \\N[21]."
    ],
    "sug": [
-    "Crow Mauler arranca a cabeça de \\N[21] com uma bicada."
+    "O Flagelo dos corvos arranca a cabeça de \\N[21] com uma bicada."
    ],
    "tipo": "Sentido",
    "motivo": "\"pecks head off\" = arranca a cabeça com uma bicada (não só bica).",
@@ -30137,11 +30137,11 @@
   },
   {
    "pt": [
-    "Crow Mauler carrega \\c[2]Chave com emblema do corvo\\c[0] com",
+    "O Flagelo dos corvos carrega \\c[2]Chave com emblema do corvo\\c[0] com",
     "ele. Você também encontra o \\c[2]Diário do capitão 3\\c[0]."
    ],
    "sug": [
-    "Crow Mauler carrega a \\c[2]Chave com emblema do corvo\\c[0].",
+    "O Flagelo dos corvos carrega a \\c[2]Chave com emblema do corvo\\c[0].",
     "Você também encontra o \\c[2]Diário do capitão 3\\c[0]."
    ],
    "tipo": "Fluidez",
@@ -31682,11 +31682,11 @@
   },
   {
    "pt": [
-    "Parece que o Crow Mauler perdeu seu amuleto da sorte - o porco",
+    "Parece que o Flagelo dos corvos perdeu seu amuleto da sorte - o porco",
     "pinha. É por isso que ele está se sentindo tão solitário."
    ],
    "sug": [
-    "Parece que o Crow Mauler perdeu seu amuleto da sorte - o porco",
+    "Parece que o Flagelo dos corvos perdeu seu amuleto da sorte - o porco",
     "de pinha. É por isso que ele está se sentindo tão solitário."
    ],
    "tipo": "Fluidez",
@@ -33379,11 +33379,11 @@
   },
   {
    "pt": [
-    "O grasnar do Crow Mauler parece atrair os gnomos das",
+    "O grasnar do Flagelo dos corvos parece atrair os gnomos das",
     "cavernas. Você não tem certeza do que ele pensa desta data."
    ],
    "sug": [
-    "O grasnar do Crow Mauler parece atrair os gnomos das",
+    "O grasnar do Flagelo dos corvos parece atrair os gnomos das",
     "cavernas. Você não sabe o que ele está achando deste encontro."
    ],
    "tipo": "Erro",
@@ -33663,10 +33663,10 @@
   },
   {
    "pt": [
-    "Você não consegue entender o Crow Mauler. Talvez ele seja feliz?"
+    "Você não consegue entender o Flagelo dos corvos. Talvez ele seja feliz?"
    ],
    "sug": [
-    "Você não consegue entender o Crow Mauler. Talvez ele esteja feliz?"
+    "Você não consegue entender o Flagelo dos corvos. Talvez ele esteja feliz?"
    ],
    "tipo": "Erro",
    "motivo": "Estado passageiro: \"esteja\", não \"seja\".",
@@ -33744,11 +33744,11 @@
   },
   {
    "pt": [
-    "O Crow Mauler concorda com você! Ele parece",
+    "O Flagelo dos corvos concorda com você! Ele parece",
     "estar animado para finalmente fazer uma amizade."
    ],
    "sug": [
-    "O Crow Mauler concorda com você! Ele parece",
+    "O Flagelo dos corvos concorda com você! Ele parece",
     "animado por fazer amizade com você."
    ],
    "tipo": "Sentido",
@@ -33782,10 +33782,10 @@
   },
   {
    "pt": [
-    "Onde você quer levar o Crow Mauler para um encontro?"
+    "Onde você quer levar o Flagelo dos corvos para um encontro?"
    ],
    "sug": [
-    "Aonde você quer levar o Crow Mauler para um encontro?"
+    "Aonde você quer levar o Flagelo dos corvos para um encontro?"
    ],
    "tipo": "Erro",
    "motivo": "\"Onde você quer levar\" → \"Aonde\" (movimento).",
@@ -34402,10 +34402,10 @@
   },
   {
    "pt": [
-    "Parece que o Crow Mauler está stalekando a Nilvan, a infinita..."
+    "Parece que o Flagelo dos corvos está stalekando a Nilvan, a infinita..."
    ],
    "sug": [
-    "Parece que o Crow Mauler está stalkeando Nilvan, a infinita..."
+    "Parece que o Flagelo dos corvos está stalkeando Nilvan, a infinita..."
    ],
    "tipo": "Erro",
    "motivo": "\"stalekando\" → \"stalkeando\".",
@@ -34439,11 +34439,11 @@
   },
   {
    "pt": [
-    "O Crow Mauler é morto. Foi uma lutinha de criança,",
+    "O Flagelo dos corvos é morto. Foi uma lutinha de criança,",
     "então não foi preciso ser muito disciplinado."
    ],
    "sug": [
-    "O Crow Mauler é morto. Foi só uma briga de escola,",
+    "O Flagelo dos corvos é morto. Foi só uma briga de escola,",
     "então ninguém precisa ser punido."
    ],
    "tipo": "Erro",

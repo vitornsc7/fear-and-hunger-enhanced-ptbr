@@ -10,9 +10,9 @@ Como funciona no jogo original
 
 O que muda (PTBR_UltimoSuspiro.js)
 ----------------------------------
-  - Cabeça arrancada: morre na hora, sem último ataque e sem mensagem. O Crow Mauler de
+  - Cabeça arrancada: morre na hora, sem último ataque e sem mensagem. O Flagelo dos corvos de
     duas cabeças só morre assim quando perde as duas.
-    Vale para: Guarda (e infectado), Guarda com balista, Guarda de elite, Crow Mauler,
+    Vale para: Guarda (e infectado), Guarda com balista, Guarda de elite, Flagelo dos corvos,
     Esqueleto, Atormentado, Senhor das moscas (e infectado), Praga, Mago-lagarto amarelo,
     D'arce e Habitante das cavernas (a da batalha 42).
   - Morte por outra causa (tronco, asas...): o último ataque continua, e antes dele aparece

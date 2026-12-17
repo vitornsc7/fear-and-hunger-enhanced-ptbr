@@ -9,7 +9,7 @@ export const CURIOSIDADES = [
   'O nome do [[Espreitador]] em inglês é Night lurch, e o do [[Coletor]] é Harvestman. A tabela de nomes em inglês ajuda a pesquisar em guias estrangeiros: ela está em cada página.',
 ];
 export const CURIOSIDADES_COM_SPOILER = [
-  'A cantiga da [[Página rasgada]] fala do [[Crow Mauler]].',
+  'A cantiga da [[Página rasgada]] fala do [[Flagelo dos corvos]].',
   'O questionário de [[Valteil]] só tem respostas para quem leu os livros do jogo, ou esta wiki.',
   'Cada protagonista carrega uma das quatro grandes almas. Quem usa uma [[Pedra da alma]] no corpo de um deles fica com ela.',
 ];

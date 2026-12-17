@@ -223,7 +223,7 @@ Dois plugins novos, que corrigem problemas do jogo original:
 1. **Cama** (`PTBR_Cama.js`)
    - Cada cama tem uma lista de monstros que podem acordar o jogador, e a moeda deveria aparecer só se um deles estivesse vivo. No original, a marcação de "tem monstro vivo" nunca era desligada: depois da primeira vez, a moeda aparecia para sempre, mesmo com todos mortos.
    - Agora, com todos os monstros daquela cama mortos, o personagem dorme e salva direto. Com algum vivo, tudo continua como no original.
-   - A cama do porão do andar 3 (Crow Mauler) tem lógica própria e não muda.
+   - A cama do porão do andar 3 (Flagelo dos corvos) tem lógica própria e não muda.
 2. **Moeda no escuro** (`PTBR_Moeda.js`)
    - A animação do cara ou coroa era desenhada embaixo da escuridão, então em lugar escuro não dava para ver a moeda. Agora ela aparece por cima da sombra, em todos os mapas.
 

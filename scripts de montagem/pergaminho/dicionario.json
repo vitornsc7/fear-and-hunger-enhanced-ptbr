@@ -1022,10 +1022,12 @@
     },
     "CROW MAULER": {
       "pt": [
-        "ALMA DO CROW MAULER",
+        "ALMA DO FLAGELO DOS CORVOS",
+        "ALMA DO FLAGELO",
+        "FLAGELO DOS CORVOS",
         "CROW MAULER SOUL"
       ],
-      "obs": "armadura 36 \"Alma do Crow Mauler\" · mensagem do jogo: \"Alma do Crow Mauler\" · a própria palavra já serve em português (formas longas removidas: ALMA DO CROW MAULER)"
+      "obs": "armadura 36 \"Alma do Flagelo dos corvos\" · mensagem do jogo: \"Alma do Flagelo dos corvos\" · sem FLAGELO sozinho, para não confundir com ENSINE FLAGELO (habilidade)"
     },
     "CAVEMOTHER": {
       "pt": [
@@ -1712,8 +1714,11 @@
       "obs": "sem correspondência automática; resposta começa com: \"Um ser antigo que nada nas águas subterrâneas."
     },
     "Crow Mauler": {
-      "pt": [],
-      "revisar": true,
+      "pt": [
+        "FLAGELO DOS CORVOS",
+        "FLAGELO"
+      ],
+      "revisar": false,
       "obs": "sem correspondência automática; resposta começa com: \"Ele estava empenhado em purificar as masmorras da "
     },
     "Harvestman": {
