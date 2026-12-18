@@ -2120,12 +2120,12 @@
   {
     "id": "item:91",
     "tipo": "item",
-    "nome": "Carne de Cobra-Salmão",
+    "nome": "Carne de Cobra-salmão",
     "en": "Salmonsnake meat",
     "endereco": "itens/carne-de-cobra-salmao",
     "grupo": "Comida",
     "icone": 253,
-    "descricao": "Carne da Cobra-Salmão. É gordurosa e tem um cheiro delicioso.",
+    "descricao": "Carne da Cobra-salmão. É gordurosa e tem um cheiro delicioso.",
     "efeitos": ["Reduz a fome em 30 pontos"],
     "fontes": {
       "locais": ["minas"]
@@ -2592,7 +2592,7 @@
   {
     "id": "item:122",
     "tipo": "item",
-    "nome": "Alma de Cobra-Salmão",
+    "nome": "Alma de Cobra-salmão",
     "en": "Salmonsnake soul",
     "endereco": "itens/alma-de-cobra-salmao",
     "grupo": "Almas",
@@ -2787,7 +2787,6 @@
     "id": "item:130",
     "tipo": "item",
     "nome": "Alma anciã",
-    "apelido": "Alma anciâ",
     "en": "Ancient One soul",
     "endereco": "itens/alma-ancia",
     "grupo": "Almas",
@@ -3325,8 +3324,7 @@
   {
     "id": "item:154",
     "tipo": "item",
-    "nome": "Carne de Cobra-Salmão grelhada",
-    "apelido": "Carne de Cobra-salmão grelhada",
+    "nome": "Carne de Cobra-salmão grelhada",
     "en": "Grilled salmonsnake meat",
     "endereco": "itens/carne-de-cobra-salmao-grelhada",
     "grupo": "Comida",
@@ -4155,7 +4153,7 @@
   {
     "id": "item:207",
     "tipo": "item",
-    "nome": "Torta de Carne podre",
+    "nome": "Torta de carne podre",
     "en": "Rotten Meatpie",
     "endereco": "itens/torta-de-carne-podre",
     "grupo": "Comida",
@@ -4455,7 +4453,7 @@
     "dano": ["perfurante"],
     "duasMaos": true,
     "fontes": {
-      "locais": ["entrada", "minas-profundas"],
+      "locais": ["entrada"],
       "sorteios": ["item raro", "armas"]
     },
     "pedido": {
@@ -4711,7 +4709,7 @@
     "icone": 173,
     "descricao": "Um machado de mão com várias utilidades. Uma delas é o desmembramento.",
     "efeitos": ["+36 de ataque"],
-    "dano": ["contusão"],
+    "dano": ["cortante"],
     "fontes": {
       "sorteios": ["armas"]
     }
@@ -4834,6 +4832,7 @@
       "Dano recebido: fogo (−75%), cortante (−8%), perfurante (−8%) e contusão (−8%)"
     ],
     "fontes": {
+      "locais": ["entrada"],
       "inimigos": ["homem-lagarto"]
     },
     "pedido": {
@@ -5530,12 +5529,12 @@
   {
     "id": "armadura:38",
     "tipo": "armadura",
-    "nome": "Alma de Cobra-Salmão",
+    "nome": "Alma de Cobra-salmão",
     "en": "Salmonsnake soul",
     "endereco": "equipamentos/alma-de-cobra-salmao",
     "grupo": "Almas de chefes",
     "icone": 274,
-    "descricao": "A alma de Cobra-Salmão concede ao usuário uma pele dura que impede amputação de membros do corpo e sangramento.",
+    "descricao": "A alma de Cobra-salmão concede ao usuário uma pele dura que impede amputação de membros do corpo e sangramento.",
     "efeitos": [
       "Imunidade: sangramento, fogo no corpo, infecção na perna, infecção no braço, perda de perna e perda de braço"
     ],
@@ -5587,7 +5586,7 @@
     "endereco": "equipamentos/alma-da-mae-das-cavernas",
     "grupo": "Almas de chefes",
     "icone": 274,
-    "descricao": "A alma da Mãe das Cavernas concede ao usuário agressividade.",
+    "descricao": "A alma da Mãe das cavernas concede ao usuário agressividade.",
     "efeitos": ["Ataque +10%"],
     "fontes": {
       "locais": ["cavernas"]

@@ -1,8 +1,8 @@
 CORREÇÕES DE ITENS
 ==================
 
-Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa. O das receitas veio da tradução; os outros já estavam no
-jogo:
+Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa. Os das receitas e o de
+amaldiçoar armas vieram da tradução; os outros já estavam no jogo:
 
   - Mistura de ervas vermelhas e azuis (item 134): a cura estava marcada com o elemento
     Fogo. Agora não tem elemento, como as outras curas.
@@ -19,7 +19,7 @@ jogo:
     Domínio sobre insetos, os insetos davam um Frasco azul a cada interação, sem limite.
     Agora dão só um e depois apenas sussurram, como os dos outros mapas. Em um save em que
     o frasco já tinha sido pego, ainda dá para pegar mais um.
-  - Machado (arma 45) e Machado Amaldiçoado (47): causavam dano contundente, como as
+  - Machado (arma 45) e Machado amaldiçoado (47): causavam dano contundente, como as
     maças. Agora causam dano cortante. O amaldiçoado mantém o elemento sobrenatural.
   - Claymore amaldiçoada (arma 17): usava a animação de ataque das espadas curtas (106).
     Agora usa a versão amaldiçoada do corte da Claymore (118), que já existia no jogo e
@@ -63,6 +63,26 @@ jogo:
   - Celas do nível 7 (mapa 24, evento 200): se o guarda de elite morresse em frente à porta
     da cela do Le'garde, o corpo impedia de abri-la. Agora o corpo vai um quadrado para a
     direita. Vale também para a outra cela do corredor.
+  - Amaldiçoar armas (evento comum 193): a tradução tinha reiniciado a numeração das opções
+    a cada 5 armas, e a lista bloqueava as armas erradas. Voltou à numeração de 1 a 18.
+  - Traje de guarda (armadura 6): a receita pedia 2 Peles pálidas (item 46). Agora pede 2
+    Peles de guarda (item 45), como no original em inglês.
+  - Guardas Moonless, Anjos brancos e Isaiah (mapas 16, 65, 80, 93, 103, 110, 113, 114 e
+    175): ao esfolar, o texto dizia Pele pálida, mas o item era a Pele de guarda. Só o
+    texto mudou.
+  - Textos do sistema: atributo "Atacar" -> "Ataque"; mensagens de vitória, derrota e
+    ataque surpresa sem gênero; "Alma anciâ" -> "Alma anciã" (item 130).
+  - Sangramento e veneno (estados 5 e 17): removida a linha "max(1, ...)", sobra do mod do
+    Frapollo, que dava erro a cada turno. O dano não muda.
+  - Itens infinitos: quatro eventos invisíveis e sem texto, sobras de teste, davam itens sem
+    limite. Agora a lista deles está vazia: mapas 11 e 184, evento 375 (Torta de carne);
+    mapa 16, evento 311 (5 Sementes pequenas); mapa 9, evento 87 (Frasco explosivo).
+  - Escadas de Ma'habre (mapas 102 e 112, eventos 22 e 93; mapas 103 e 113, eventos 40 e
+    44): o destino ficava dentro da parede e prendia o jogador. O x mudou uma casa.
+  - Nomes: inimigos 32 (Mago degolado) e 352 (Aranha das cavernas) estavam em inglês; armas
+    39, 47 e 50 tinham gênero ou maiúscula errada; "Cobra-salmão", "Mãe das cavernas",
+    "Torta de carne podre" e "Pecado Azul" agora são escritos sempre do mesmo jeito.
+  - Textos do sistema: "foi drenado de" -> "perdeu", que serve para qualquer personagem.
 
 Como usar
 ---------

@@ -107,7 +107,7 @@ export const INIMIGOS = [
   {
     slug: 'cobra-salmao', nome: 'Cobra-salmão', en: 'Salmonsnake', img: 'salmon_snake', tropas: [50], pergunta: 'Salmonsnake', grupo: 'Cavernas e minas',
     texto: ['Um ser antigo que nada nas águas subterrâneas das Minas e aparece em muitas lendas.'],
-    dicas: ['Quando ela fica tensa, vai tentar te engolir inteiro, e aí é cara ou coroa.', 'A [[Alma de Cobra-Salmão]] e a [[Carne de Cobra-Salmão]] são os prêmios.']
+    dicas: ['Quando ela fica tensa, vai tentar te engolir inteiro, e aí é cara ou coroa.', 'A [[Alma de Cobra-salmão]] e a [[Carne de Cobra-salmão]] são os prêmios.']
   },
   {
     slug: 'espectro-de-minerador', nome: 'Espectro de minerador', en: 'Miner spectre', img: 'minerghost', tropas: [174], pergunta: 'Miner spectre', grupo: 'Cavernas e minas',

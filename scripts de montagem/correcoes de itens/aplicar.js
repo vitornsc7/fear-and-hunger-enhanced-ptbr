@@ -73,6 +73,72 @@ const MAPA_CELA_LEGARDE = "Map024.json",
     [59, 25, 60, 25],
     [67, 25, 68, 25],
   ];
+const ALMA_ANCIA = 130,
+  PELE_DE_GUARDA = 45,
+  PELE_PALIDA = 46,
+  TRAJE_DE_GUARDA = 6;
+const SANGRAMENTO_E_VENENO = [5, 17];
+const AMALDICOAR_ARMAS = 193,
+  ARMAS_AMALDICOAVEIS = 18;
+// Textos do sistema que tratavam todo mundo no masculino, e o nome do atributo.
+const TEXTOS_DO_SISTEMA = {
+  "params/2": ["Atacar", "Ataque"],
+  "messages/victory": ["%1 foi vitorioso!", "%1 venceu!"],
+  "messages/defeat": ["%1 foi derrotado.", "%1 perdeu a luta."],
+  "messages/surprise": ["%1 ficou surpreso!", "Um ataque surpresa contra %1!"],
+  "messages/actorDrain": ["%1 foi drenado de %2 %3!", "%1 perdeu %2 %3!"],
+  "messages/enemyDrain": ["%1 foi drenado de %2 %3!", "%1 perdeu %2 %3!"],
+};
+// Eventos invisíveis, sem texto, que davam o item a cada vez: [evento, item].
+const ITENS_INFINITOS = {
+  "Map009.json": [87, 79],
+  "Map011.json": [375, 14],
+  "Map016.json": [311, 117],
+  "Map184.json": [375, 14],
+};
+// Escadas de Ma'habre que levavam para dentro da parede: evento -> [x errado, x certo].
+const ESCADAS = {
+  "Map102.json": { 22: [27, 28], 93: [30, 29] },
+  "Map103.json": { 40: [46, 47], 44: [49, 48] },
+  "Map112.json": { 22: [27, 28], 93: [30, 29] },
+  "Map113.json": { 40: [46, 47], 44: [49, 48] },
+};
+const NOMES = {
+  "Enemies.json": {
+    32: ["Beheaded wizard", "Mago degolado"],
+    352: ["Cave spider", "Aranha das cavernas"],
+  },
+  "Weapons.json": {
+    39: ["Estrela-d'alva amaldiçoado", "Estrela-d'alva amaldiçoada"],
+    47: ["Machado Amaldiçoado", "Machado amaldiçoado"],
+    50: ["Pecado Azul Amaldiçoada", "Pecado Azul amaldiçoado"],
+  },
+};
+// O mesmo nome escrito de duas formas: fica a mais usada no jogo.
+const GRAFIA = [
+    ["Cobra-Salmão", "Cobra-salmão"],
+    ["Mãe das Cavernas", "Mãe das cavernas"],
+    ["Torta de Carne podre", "Torta de carne podre"],
+    ["Pecado azul", "Pecado Azul"],
+  ],
+  ARQUIVOS_GRAFIA = [
+    "Armors.json",
+    "CommonEvents.json",
+    "Items.json",
+    "Skills.json",
+  ];
+// Corpos que dão a Pele de guarda, mas o texto dizia Pele pálida.
+const MAPAS_PELE = [
+  "Map016.json",
+  "Map065.json",
+  "Map080.json",
+  "Map093.json",
+  "Map103.json",
+  "Map110.json",
+  "Map113.json",
+  "Map114.json",
+  "Map175.json",
+];
 const S = JSON.stringify;
 
 function trechos(raw, pedidos) {
@@ -142,6 +208,77 @@ function itens(o, log) {
     ed.push({ k: `${x.id}/note`, por: S(nota) });
     log.push(`${x.name}: a receita volta a pedir todos os ingredientes`);
   }
+  const alma = o[ALMA_ANCIA];
+  if (alma.name === "Alma anciâ") {
+    alma.name = "Alma anciã";
+    ed.push({ k: `${ALMA_ANCIA}/name`, por: S(alma.name) });
+    log.push("Alma anciâ -> Alma anciã");
+  }
+  return ed;
+}
+
+function armaduras(o, log) {
+  const t = o[TRAJE_DE_GUARDA],
+    nota = t.note.replace(`item ${PELE_PALIDA}: 2`, `item ${PELE_DE_GUARDA}: 2`);
+  if (nota === t.note) return [];
+  t.note = nota;
+  log.push(`${t.name}: a receita pede 2 Peles de guarda, não Peles pálidas`);
+  return [{ k: `${TRAJE_DE_GUARDA}/note`, por: S(nota) }];
+}
+
+// A lista de armas é uma só, com as opções numeradas de 1 a 18.
+function amaldicoarArmas(o, log) {
+  const ed = [],
+    l = o[AMALDICOAR_ARMAS].list;
+  let n = 0;
+  for (let i = 0; i < l.length; i++) {
+    if (l[i].code === 111 && l[i].parameters[0] === 9 && l[i].indent === 0) n++;
+    if (l[i].code !== 356) continue;
+    const c = l[i].parameters[0],
+      novo = c.replace(/^((?:choice_text|disable_choice) )\d+/, `$1${n}`);
+    if (novo === c) continue;
+    l[i].parameters[0] = novo;
+    ed.push({ k: `${AMALDICOAR_ARMAS}/list/${i}/parameters/0`, por: S(novo) });
+  }
+  if (n !== ARMAS_AMALDICOAVEIS)
+    throw new Error("Amaldiçoar armas: a lista não é a esperada");
+  if (ed.length)
+    log.push("Amaldiçoar armas: a lista libera as armas que você tem");
+  return ed;
+}
+
+function sistema(o, log) {
+  const ed = [];
+  for (const [cam, [de, para]] of Object.entries(TEXTOS_DO_SISTEMA)) {
+    const [grupo, chave] = cam.split("/");
+    if (o.terms[grupo][chave] !== de) continue;
+    o.terms[grupo][chave] = para;
+    ed.push({ k: `terms/${cam}`, por: S(para) });
+    log.push(`Sistema: "${de}" -> "${para}"`);
+  }
+  return ed;
+}
+
+function textoDaPele(o, log, f) {
+  const ed = [];
+  o.events.forEach((e, ie) =>
+    (e ? e.pages : []).forEach((p, ip) =>
+      p.list.forEach((c, i) => {
+        if (c.code !== 126 || c.parameters[0] !== PELE_DE_GUARDA) return;
+        if (c.parameters[1] !== 0) return;
+        const j = p.list.findIndex((x, k) => k > i && x.code === 401),
+          t = j < 0 ? "" : p.list[j].parameters[0];
+        if (j > i + 6 || !t.includes("Pele pálida")) return;
+        const novo = t.replace("Pele pálida", "Pele de guarda");
+        p.list[j].parameters[0] = novo;
+        ed.push({
+          k: `events/${ie}/pages/${ip}/list/${j}/parameters/0`,
+          por: S(novo),
+        });
+        log.push(`${f} evento ${e.id}: o texto diz Pele de guarda`);
+      }),
+    ),
+  );
   return ed;
 }
 
@@ -365,12 +502,23 @@ function baus(o, log, f) {
 }
 
 function estados(o, log) {
-  const e = o[GUARDA_BAIXA],
+  const ed = [],
+    e = o[GUARDA_BAIXA],
     t = e.traits;
-  if (t.length !== 1 || t[0].code !== 12 || t[0].dataId !== 3) return [];
-  e.traits = [{ ...DANO_FISICO_RECEBIDO }];
-  log.push(`${e.name}: agora aumenta em 25% o dano físico recebido`);
-  return [{ k: `${GUARDA_BAIXA}/traits`, por: S(e.traits) }];
+  if (t.length === 1 && t[0].code === 12 && t[0].dataId === 3) {
+    e.traits = [{ ...DANO_FISICO_RECEBIDO }];
+    log.push(`${e.name}: agora aumenta em 25% o dano físico recebido`);
+    ed.push({ k: `${GUARDA_BAIXA}/traits`, por: S(e.traits) });
+  }
+  // Sobra do mod do Frapollo: "max" não existe e dava erro a cada turno.
+  for (const id of SANGRAMENTO_E_VENENO) {
+    const nota = o[id].note.replace(/^max\(1, user\.hp.*\r?\n/m, "");
+    if (nota === o[id].note) continue;
+    o[id].note = nota;
+    ed.push({ k: `${id}/note`, por: S(nota) });
+    log.push(`Estado ${id} (${o[id].name}): sem o erro a cada turno`);
+  }
+  return ed;
 }
 
 function batalhas(o, log) {
@@ -556,6 +704,70 @@ function portaDaCelaDoLegarde(o, log, f) {
   return ed;
 }
 
+function itemInfinito(o, log, f) {
+  const [id, item] = ITENS_INFINITOS[f],
+    e = o.events[id],
+    l = e.pages[0].list;
+  if (e.pages.length === 1 && l.length === 1 && l[0].code === 0) return [];
+  if (l.length !== 2 || l[0].code !== 126 || l[0].parameters[0] !== item)
+    throw new Error(`${f} evento ${id}: não é o evento esperado`);
+  l.shift();
+  log.push(`${f} evento ${id}: o ponto invisível não dá mais itens`);
+  return [{ k: `events/${id}/pages/0/list`, por: S(l) }];
+}
+
+function escadas(o, log, f) {
+  const ed = [];
+  for (const [id, [de, para]] of Object.entries(ESCADAS[f])) {
+    let achou = false;
+    o.events[id].pages.forEach((p, ip) =>
+      p.list.forEach((c, i) => {
+        if (c.code !== 201 || c.parameters[0] !== 0) return;
+        if (c.parameters[2] === para) achou = true;
+        if (c.parameters[2] !== de) return;
+        achou = true;
+        c.parameters[2] = para;
+        ed.push({
+          k: `events/${id}/pages/${ip}/list/${i}/parameters/2`,
+          por: String(para),
+        });
+        log.push(`${f} evento ${id}: a escada não leva mais para a parede`);
+      }),
+    );
+    if (!achou) throw new Error(`${f} evento ${id}: não é a escada esperada`);
+  }
+  return ed;
+}
+
+function nomes(o, log, f) {
+  const ed = [];
+  for (const [id, [de, para]] of Object.entries(NOMES[f])) {
+    if (o[id].name !== de) continue;
+    o[id].name = para;
+    ed.push({ k: `${id}/name`, por: S(para) });
+    log.push(`${de} -> ${para}`);
+  }
+  return ed;
+}
+
+function grafia(o, log, f) {
+  const ed = [];
+  (function olha(x, cam) {
+    for (const k in x) {
+      const v = x[k];
+      if (v && typeof v === "object") olha(v, cam + k + "/");
+      else if (typeof v === "string") {
+        const novo = GRAFIA.reduce((t, [de, para]) => t.replaceAll(de, para), v);
+        if (novo === v) continue;
+        x[k] = novo;
+        ed.push({ k: cam + k, por: S(novo) });
+      }
+    }
+  })(o, "");
+  if (ed.length) log.push(`${f}: ${ed.length} nome(s) com maiúscula padronizada`);
+  return ed;
+}
+
 // Para os mapas que têm mais de uma correção.
 const juntar =
   (...fs) =>
@@ -565,6 +777,9 @@ const juntar =
 const CORRECOES = {
   "Items.json": itens,
   "Weapons.json": armas,
+  "Armors.json": armaduras,
+  "CommonEvents.json": amaldicoarArmas,
+  "System.json": sistema,
   "States.json": estados,
   "Troops.json": batalhas,
   ...Object.fromEntries(MAPAS.map((f) => [f, mapa])),
@@ -588,6 +803,21 @@ const CORRECOES = {
   ),
   ...Object.fromEntries(Object.keys(BAUS).map((f) => [f, baus])),
 };
+// Primeiro o texto da pele, que não muda a posição dos comandos.
+for (const f of MAPAS_PELE)
+  CORRECOES[f] = CORRECOES[f] ? juntar(textoDaPele, CORRECOES[f]) : textoDaPele;
+
+// Só mudam valores no lugar, sem mexer na posição dos comandos dos outros.
+for (const [lista, corrigir] of [
+  [Object.keys(ITENS_INFINITOS), itemInfinito],
+  [Object.keys(ESCADAS), escadas],
+  [Object.keys(NOMES), nomes],
+])
+  for (const f of lista)
+    CORRECOES[f] = CORRECOES[f] ? juntar(corrigir, CORRECOES[f]) : corrigir;
+// A grafia vem por último: olha o texto já corrigido.
+for (const f of ARQUIVOS_GRAFIA)
+  CORRECOES[f] = CORRECOES[f] ? juntar(CORRECOES[f], grafia) : grafia;
 
 const d = new Date(),
   z = (n) => String(n).padStart(2, "0");

@@ -39,7 +39,7 @@ const NOMES = {
   "item:130": "Alma anciã",
   "arma:47": "Machado amaldiçoado",
   "armadura:55": "Elmo de penitência",
-  "item:154": "Carne de Cobra-Salmão grelhada",
+  "item:154": "Carne de Cobra-salmão grelhada",
 };
 const PULAR = {
   item: [32, 119, 173],

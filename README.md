@@ -294,19 +294,24 @@ Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no j
 
 ### Correções de itens
 
-O das receitas veio da tradução; os outros já estavam no jogo:
+Os das receitas e o da lista de amaldiçoar armas vieram da tradução; os outros já estavam no jogo:
 
 - **Frasco vermelho**: em várias celas do andar 3, derreter a fechadura não gastava o frasco. Em uma delas, era abrir com a chave que gastava.
 - **Frasco amarelo**: é comida, mas só podia ser usado na batalha. Agora é usado pelo menu, como as outras comidas.
 - **Mistura de ervas vermelhas e azuis**: a cura usava o elemento Fogo. Agora não tem elemento.
 - **Receitas**: a Mistura de ervas vermelhas e azuis, o Ensopado diverso e A criação da vida II não pediam todos os ingredientes, porque uma palavra do código da receita tinha sido traduzida.
 - **Frasco azul infinito em Ma'habre**: no Distrito do templo, com *Domínio sobre insetos*, os insetos davam um Frasco azul a cada interação, sem limite. Agora dão só um, como nos outros mapas. Em um save em que o frasco já tinha sido pego, ainda dá para pegar mais um.
-- **Machado e Machado Amaldiçoado**: causavam dano contundente, como as maças. Agora causam dano cortante: ficam mais fortes contra inimigos como o Guarda e o Prisioneiro, e mais fracos contra outros, como o Esqueleto e o Homem-lagarto.
+- **Machado e Machado amaldiçoado**: causavam dano contundente, como as maças. Agora causam dano cortante: ficam mais fortes contra inimigos como o Guarda e o Prisioneiro, e mais fracos contra outros, como o Esqueleto e o Homem-lagarto.
 - **Claymore amaldiçoada**: usava a animação de ataque das espadas curtas. Agora usa a versão amaldiçoada do corte da Claymore, que já existia no jogo e não era usada.
 - **Cutelo infinito do Guarda Moonless**: com a *Faca de esfolar* na bolsa, revistar o corpo dava um Cutelo a cada vez. Acontecia com os dois guardas que aparecem nas Minas (nível 6) depois do massacre da vila e com um do nível 8. Agora cada um dá só um, e ainda dá para esfolar o corpo depois.
 - **Lança do morador da vila**: depois do massacre, o morador da cabana ao lado do Altar da escuridão dava a Lança de ferro, embora o texto dissesse Lança ritualística, e dava outra a cada vez que era revistado. Agora dá a Lança ritualística, uma vez só.
 - **Vestes de couro do Cahara**: no corpo dele no nível 5 (Minas), o texto dizia que você pegava as Vestes de couro, mas elas não iam para o inventário. Agora vão. Em um save em que o corpo já foi revistado, elas não voltam.
 - **Armadura de couro rígido no baú do nível 1**: o texto dizia Armadura de couro rígido, mas o baú dava as Vestes de couro, que protegem bem menos do fogo. Agora dá a armadura certa.
+
+- **Amaldiçoar armas**: a lista confundia as armas. Uma que você tinha podia aparecer como `????`, bloqueada, e várias que você não tinha ficavam liberadas. Agora só aparecem as que você tem.
+- **Traje de guarda**: a receita pedia 2 Peles pálidas, como a do Traje de carniçal. Agora pede 2 Peles de guarda.
+- **Pele de guarda**: ao esfolar os Guardas Moonless, os Anjos brancos e o Isaiah, o texto dizia Pele pálida, mas o item recebido era a Pele de guarda. O texto foi corrigido, e o item continua o mesmo.
+- **Itens infinitos em pontos invisíveis**: quatro pontos sem nenhuma indicação davam itens sem limite. Parecem sobras de teste: uma Torta de carne a cada passo na sala ao lado do lago da Cobra-salmão (nível 5, em duas versões do mapa), 5 Sementes pequenas por vez ao lado da plantação (nível 6) e um Frasco explosivo por vez no Quintal (nível 1). Agora não dão nada. O que você já pegou continua no inventário.
 
 ### Correções do grupo e de personagens
 
@@ -321,6 +326,8 @@ Também são bugs do jogo base:
 Também já estavam no jogo base.
 
 - **Cena do Nosramus nas Minas (nível 5)**: em uma das três versões do mapa, escolher "Se mostrar" em certo ponto fazia o personagem andar contra uma parede, e o jogo travava. Agora, se o caminho estiver bloqueado, o passo é pulado e a cena continua. A correção vale para as três versões e também para o passo do próprio Nosramus. Quem já travou precisa carregar um save anterior à cena.
+- **Escadas de Ma'habre**: em 8 pontos, quem passava pela beirada da escada saía dentro da parede do mapa seguinte e não conseguia mais andar. Agora sai no degrau certo. Quem já ficou preso precisa carregar um save anterior.
+- **Tela de erro na derrota**: se o grupo inteiro morria e o chefe ainda tinha um ataque programado, o jogo parava com "Cannot read properties of null (reading 'scope')" em vez de mostrar o fim de jogo. Acontecia com o Deus do medo e da fome, por exemplo. Corrigido pelo plugin `PTBR_Derrota.js`. Detalhes em [`scripts de montagem/derrota`](scripts%20de%20montagem/derrota).
 - **Porta da cela do Le'garde (nível 7, Catacumbas)**: se o guarda de elite morresse bem em frente à porta, não dava mais para abri-la, porque o jogo sempre escolhia o corpo. Agora o corpo vai um quadrado para o lado. A outra cela do corredor tinha o mesmo problema e também foi corrigida. Se o corpo já estiver na frente da porta no seu save, saia do mapa e volte.
 
 ### Correções de inimigos
@@ -331,6 +338,17 @@ Estes bugs também são do jogo base:
 - **Magos amarelos**: usar *Contra-magia* fazia o mago lançar *Flagelo* no mesmo turno. Agora ele volta ao começo do ritual.
 - **D'arce (inimiga)**: a *Guarda baixa* causada pelo Ataque com escudo não tinha efeito. Agora aumenta em 25% o dano físico recebido. O valor foi escolhido para este patch, já que o jogo não indica qual seria o pretendido.
 - **Valteil**: o *Talismã purificador* tirava a maldição dos Sussurros de Gro-goroth, mas a contagem para a morte continuava. Agora ele interrompe a contagem, como nas lutas contra os Vestígios de Gro-goroth. Cura um personagem por vez: para os outros amaldiçoados, a contagem recomeça.
+
+### Correções de texto do sistema
+
+- O atributo "Atacar", na tela de Equipar, agora é "Ataque".
+- As mensagens de vitória, de derrota e de ataque surpresa tratavam todos no masculino ("Cavaleira foi vitorioso!"). Agora servem para qualquer personagem ("Cavaleira venceu!").
+- O nome da Alma anciã estava escrito "Alma anciâ".
+- Dois inimigos ainda apareciam em inglês na batalha: "Beheaded wizard" agora é "Mago degolado", e "Cave spider" é "Aranha das cavernas".
+- Nomes de armas com o gênero errado: "Estrela-d'alva amaldiçoada" e "Pecado Azul amaldiçoado".
+- "%1 foi drenado de..." tratava todos no masculino. Agora é "perdeu".
+- O mesmo nome aparecia com maiúsculas diferentes. Agora é sempre "Cobra-salmão", "Mãe das cavernas", "Torta de carne podre", "Machado amaldiçoado" e "Pecado Azul".
+- Sangramento e veneno geravam um erro invisível a cada turno, sobra do mod do Frapollo. O dano já saía certo e não muda.
 
 Detalhes em [`scripts de montagem/correcoes de itens`](scripts%20de%20montagem/correcoes%20de%20itens).
 
@@ -356,12 +374,14 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 |---|---|
 | [`ferramentas/revisao de texto`](ferramentas/revisao%20de%20texto) | Extrai todos os textos para uma página de revisão (`revisao.html`): português com a fonte e as cores do jogo, inglês ao lado, conversa inteira em sequência, prévia do balão como no jogo, alertas automáticos (gramática, inglês esquecido, acento, linhas largas demais, tu/você, termo fora do padrão do glossário, escolhas fora do infinitivo...), caixas pretas e textos de ajuda das escolhas, termos traduzidos de formas diferentes, frase montada das mensagens do sistema e dos estados (como aparece na tela), e aplicação das correções aprovadas no jogo e no pacote. |
 | [`ferramentas/varredura de colisao`](ferramentas/varredura%20de%20colisao) | Procura em todos os mapas paredes que dá para atravessar e monta uma página para responder caso a caso se é erro ou não. Só aponta: não altera o jogo. |
+| [`ferramentas/testes no jogo`](ferramentas/testes%20no%20jogo) | Cronograma das rodadas de teste: o que já foi testado, o que foi achado, os alarmes falsos e as próximas rodadas. |
 | [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho) | Gera, confere e aplica o dicionário do Pergaminho vazio em português. |
 | [`scripts de montagem/widescreen`](scripts%20de%20montagem/widescreen) | Aplica as correções de posição do widescreen. |
 | [`scripts de montagem/corrida e tocha`](scripts%20de%20montagem/corrida%20e%20tocha) | Instala os plugins da corrida (Shift para andar) e da tocha sem braços. |
 | [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
 | [`scripts de montagem/cama`](scripts%20de%20montagem/cama) | Instala o plugin que tira a moeda da cama quando os monstros dela já morreram. |
 | [`scripts de montagem/moeda`](scripts%20de%20montagem/moeda) | Instala o plugin que mostra a moeda do cara ou coroa no escuro. |
+| [`scripts de montagem/derrota`](scripts%20de%20montagem/derrota) | Instala o plugin que evita a tela de erro quando o grupo morre com um ataque do chefe ainda por vir. |
 | [`scripts de montagem/ultimo suspiro`](scripts%20de%20montagem/ultimo%20suspiro) | Instala o plugin do último suspiro dos inimigos. |
 | [`scripts de montagem/filtros`](scripts%20de%20montagem/filtros) | Conserta o plugin dos efeitos de filtro e instala o que centraliza os efeitos no widescreen. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
@@ -370,7 +390,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/falas longas`](scripts%20de%20montagem/falas%20longas) | Encurta 16 textos que não cabiam em uma caixa na resolução Original. |
 | [`scripts de montagem/nomes secretos`](scripts%20de%20montagem/nomes%20secretos) | Faz os nomes que liberam o modo [Noites na Masmorra] funcionarem também em português. |
 | [`scripts de montagem/noites na masmorra`](scripts%20de%20montagem/noites%20na%20masmorra) | Instala o plugin que mostra as cenas da escola no enquadramento original, com barras pretas em volta. |
-| [`scripts de montagem/correcoes de itens`](scripts%20de%20montagem/correcoes%20de%20itens) | Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa (Frasco vermelho, Frasco amarelo, Frasco azul infinito, mistura de ervas, receitas, machados, Claymore amaldiçoada, Cutelo e lança infinitos, Vestes de couro do Cahara, baú do nível 1, Praga maior, Magos amarelos, D'arce, Valteil, cena de Gro-goroth, Moeda da sorte, Buckman, cena do Nosramus e porta da cela do Le'garde). |
+| [`scripts de montagem/correcoes de itens`](scripts%20de%20montagem/correcoes%20de%20itens) | Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa (Frasco vermelho, Frasco amarelo, Frasco azul infinito, mistura de ervas, receitas, machados, Claymore amaldiçoada, Cutelo e lança infinitos, Vestes de couro do Cahara, baú do nível 1, Praga maior, Magos amarelos, D'arce, Valteil, cena de Gro-goroth, Moeda da sorte, Buckman, cena do Nosramus, porta da cela do Le'garde, amaldiçoar armas, Traje de guarda, itens infinitos, escadas de Ma'habre, nomes e textos do sistema). |
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das paredes atravessáveis (`PTBR_Colisao.js`). |
 | [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
 | [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa) | Instala o plugin das bordas suaves nos mapas menores que a tela. |
@@ -389,6 +409,7 @@ Todos os scripts que gravam alguma coisa **simulam por padrão** e só gravam co
 ferramentas/
   revisao de texto/          página de revisão de texto (e glossário de termos)
   varredura de colisao/      procura paredes atravessáveis nos mapas
+  testes no jogo/            cronograma e resultados das rodadas de teste
 scripts de montagem/         scripts que montam e corrigem o pacote
   pergaminho/                dicionário do Pergaminho vazio em português
   widescreen/                correções de posição do widescreen
@@ -396,6 +417,7 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   itens no menu/             comida e livros sem fechar o menu
   cama/                      cama sem moeda quando os monstros já morreram
   moeda/                     moeda do cara ou coroa visível no escuro
+  derrota/                   sem tela de erro quando o grupo morre no meio do ataque do chefe
   ultimo suspiro/            aviso do último suspiro e morte na hora sem a cabeça
   filtros/                   efeitos de filtro funcionando no widescreen
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto

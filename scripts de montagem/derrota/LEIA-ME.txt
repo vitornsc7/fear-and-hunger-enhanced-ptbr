@@ -1,0 +1,21 @@
+DERROTA: SEM TELA DE ERRO
+=========================
+
+O problema (também existe no jogo original)
+-------------------------------------------
+  Algumas lutas têm ataques programados (comando "Forçar ação"). Se o grupo inteiro morria
+  antes de um deles, o ataque ficava sem alvo e o jogo parava com a mensagem "Cannot read
+  properties of null (reading 'scope')", em vez de mostrar o fim de jogo.
+  Aconteceu nos testes com o Deus do medo e da fome (tropa 130) e com um dos guardiões
+  antigos (tropa 101).
+
+A correção (PTBR_Derrota.js)
+----------------------------
+  Com o grupo inteiro morto, o ataque programado é ignorado e a luta termina em derrota,
+  como nas outras. Com alguém vivo, nada muda. Nenhuma luta é alterada.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)
