@@ -55,7 +55,7 @@ const PRIMEIRA_DESCIDA = [
   "Contra o [[Guarda]], corte primeiro o braço do cutelo.",
   "Guarde [[Erva verde]] para lidar com infecções.",
   "Com [[Pena]] e [[Pergaminho vazio]], peça o que falta.",
-  "Fugir é, na maior parte das vez, a melhor estratégia.",
+  "Fugir é, na maioria das vezes, a melhor estratégia.",
 ];
 
 export default function Inicio() {
@@ -65,7 +65,13 @@ export default function Inicio() {
         <h2>Onde jogar</h2>
         <div className="lojas">
           {LOJAS.map((l) => (
-            <a key={l.nome} className="opcao loja" href={l.url} rel="noopener">
+            <a
+              key={l.nome}
+              className="opcao loja"
+              href={l.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <img src={`${IMG}${l.icone}.svg`} alt="" width="40" height="40" />
               <span>
                 <strong>{l.nome}</strong>
@@ -117,6 +123,7 @@ export default function Inicio() {
             traduz o jogo inteiro, traz opções de resolução, áudio nivelado e
             correções e balanceamento.
           </p>
+          <h2>Curiosidade</h2>
           <p>
             <Texto>{CURIOSIDADES[1]}</Texto>
           </p>

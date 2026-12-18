@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    var SEMPRE_FECHA = { 84: true }; // Pergaminho vazio
+    var SEMPRE_FECHA = { 84: true };
 
     var COMANDOS_OK = {
         0: 1, 101: 1, 401: 1, 102: 1, 402: 1, 403: 1, 404: 1, 108: 1, 408: 1,

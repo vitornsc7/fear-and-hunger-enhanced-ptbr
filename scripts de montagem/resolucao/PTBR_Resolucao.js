@@ -6,6 +6,7 @@
     ];
     var CAIXA_L = 1280, CAIXA_A = 720;
     var GAB_WIDESCREEN = 96;
+    var ALTURA_ORIGINAL = 624;
 
     ConfigManager.ptbrResolucao = 0;
 
@@ -193,6 +194,17 @@
         c.scale.set(k, k);
         c.x = (Graphics.width - Graphics.boxWidth * k) / 2;
         c.y = (Graphics.height - Graphics.boxHeight * k) / 2;
+        encostarRetratos(c, k);
+    }
+
+    function encostarRetratos(c, k) {
+        if (modoOriginal()) return;
+        c.children.forEach(function (sp) {
+            var p = sp.picture && sp.picture();
+            if (!p || !/^portra/.test(p.name())) return;
+            var base = p.y() + (sp.bitmap ? sp.bitmap.height : 0) * p.scaleY() / 100;
+            sp.y = p.y() + (Graphics.height - (ALTURA_ORIGINAL - base) - c.y) / k - base;
+        });
     }
 
     var _spritesetUpdate = Spriteset_Base.prototype.update;
@@ -471,6 +483,53 @@
             .replace(/<[^>]*>/g, '');
     }
 
+    function ehNome(linha) {
+        return /^\s*\\c\[\d+\](?:(?!\\c\[).)+\\c\[0\]:?\s*$/i.test(linha);
+    }
+
+    function quebraFirme(linhas, i) {
+        var a = textoVisivel(linhas[i]).trim(), crua = linhas[i + 1].trim(), b = textoVisivel(crua).trim();
+        if (i === 0 && ehNome(linhas[0])) return true;
+        if (!a || !b || /^\\I\[/i.test(crua)) return true;
+        if (/:["'”’]?$/.test(a)) return !/^[a-zà-ÿ]/.test(b);
+        if (/[.!?…"'”’-]$/.test(a)) return /^["“]|^["'“]?[-–•*]\s*[A-ZÀ-Ý]/.test(b);
+        return false;
+    }
+
+    function quebraDeFrase(linhas, i) {
+        return /[.!?…]["'”’)]*$/.test(textoVisivel(linhas[i]).trim()) && !/^[a-zà-ÿ]/.test(textoVisivel(linhas[i + 1]).trim());
+    }
+
+    function contarLinhas(texto, largura, medir) {
+        var n = 1, atual = '';
+        texto.split(' ').forEach(function (p) {
+            var teste = atual ? atual + ' ' + p : p;
+            if (atual && medir(teste) > largura) { n++; atual = p; } else atual = teste;
+        });
+        return n;
+    }
+
+    function refazerLinhas(texto, largura, maxLinhas, medir) {
+        var linhas = texto.split(/\r?\n/);
+        function montar(manterFrases) {
+            var blocos = [[linhas[0]]], saida = [];
+            for (var i = 0; i + 1 < linhas.length; i++) {
+                if (quebraFirme(linhas, i) || (manterFrases && quebraDeFrase(linhas, i))) blocos.push([]);
+                blocos[blocos.length - 1].push(linhas[i + 1]);
+            }
+            blocos.forEach(function (b) {
+                if (b.every(function (l) { return medir(l) <= largura; })) saida = saida.concat(b);
+                else saida.push(b.map(function (l) { return l.trim(); }).join(' '));
+            });
+            return saida;
+        }
+        function total(saida) {
+            return saida.reduce(function (n, l) { return n + contarLinhas(l, largura, medir); }, 0);
+        }
+        var comFrases = montar(true);
+        return (total(comFrases) <= maxLinhas ? comFrases : montar(false)).join('\n');
+    }
+
     if (Window_Base.prototype.setWordWrap) {
         var _msgWordWrap = Window_Message.prototype.setWordWrap;
         Window_Message.prototype.setWordWrap = function (text) {
@@ -481,7 +540,8 @@
             var transborda = text.split(/\n/).some(function (l) { return janela.textWidth(textoVisivel(l)) > largura; });
             if (transborda) {
                 this._wordWrap = true;
-                text = text.replace(/[ \t]*[\n\r]+[ \t]*/g, ' ');
+                text = refazerLinhas(text, largura, Math.floor(this.contents.height / this.lineHeight()),
+                    function (l) { return janela.textWidth(textoVisivel(l)); });
             }
             return text;
         };

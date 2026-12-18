@@ -1,0 +1,23 @@
+NOMES SECRETOS EM PORTUGUÊS
+===========================
+
+No jogo original, dar ao personagem o nome Schoolboy, Schoolgirl ou Schoolkid libera o
+modo secreto [Noites na Masmorra] na escolha de dificuldade. Agora valem também:
+
+  Schoolboy  = Aluno
+  Schoolgirl = Aluna
+  Schoolkid  = Estudante
+
+  - Os nomes em inglês continuam funcionando, com qualquer um dos quatro personagens.
+  - A primeira letra tem que ser maiúscula, como no original ("aluno" não funciona).
+  - O personagem fica com o nome que o jogador digitou.
+  - A dica das telas de final (mapa 86) mostra os nomes em português.
+
+Como funciona: no mapa 10 (evento 1, página 3), cada comparação "nome é Schoolboy" virou
+"nome é Schoolboy ou Aluno". Nada mais do evento muda.
+
+Como usar
+---------
+  node aplicar.js                        simula no jogo instalado
+  node aplicar.js --gravar               grava, com backup em backups/nomes-secretos-<data>/
+  node aplicar.js --pasta=<pasta data>   usa outra pasta data (a do pacote, por exemplo)

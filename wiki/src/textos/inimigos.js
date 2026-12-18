@@ -123,7 +123,7 @@ export const INIMIGOS = [
     texto: ['Uma [[Murmuradora]] que ganhou consciência e se soltou do [[Deus das Profundezas]].'], dicas: ['Além dos ataques da murmuradora, usa chama verde e eco vazio.']
   },
   {
-    slug: 'flagelo-dos-corvos', nome: 'Flagelo dos corvos', en: 'Crow Mauler', img: 'mauler', tropas: [51, 52, 135], pergunta: 'Crow Mauler', grupo: 'Perseguidores',
+    slug: 'flagelo-dos-corvos', nome: 'Flagelo dos corvos', en: 'Crow Mauler', img: 'mauler', tropas: [51, 52], pergunta: 'Crow Mauler', grupo: 'Perseguidores',
     texto: ['Uma figura com cabeça de corvo que pode surgir em quase qualquer andar e persegue você.'],
     spoiler: ['É o [[Capitão Rudimer|capitão Rudimer]], que quis purificar as masmorras e virou parte da escuridão. Os diários e cartas espalhados pelo caminho contam a queda dele: [[Diário do capitão I]], [[Diário do capitão II]], [[Diário do capitão III]] e [[Ordens do capitão]].'],
     dicas: ['Nos primeiros encontros, fugir é a melhor resposta. No Porão e no nono nível não dá para escapar da luta.', 'A [[Alma do Flagelo dos corvos]] aumenta a força de quem a usa.']
@@ -229,6 +229,11 @@ export const INIMIGOS = [
     texto: ['[[Le\'garde]] depois da ascensão. É o adversário do [[Finais|final C]].'], dicas: ['Antes da luta, você pode escolher ajoelhar. Isso muda o final.']
   },
   {
+    slug: 'flagelo-dos-corvos-duas-cabecas', nome: 'Flagelo dos corvos (duas cabeças)', en: 'Double headed Crow Mauler', img: 'mauler2', tropas: [135], pergunta: 'Crow Mauler', grupo: 'A Manopla',
+    texto: ['Uma variação do [[Flagelo dos corvos]] com duas cabeças de corvo. Aparece em [[Níveis 8 a 10: A Manopla e o fundo|A Manopla]], e dessa vez não dá para fugir.'],
+    dicas: ['Arrancar uma cabeça não basta: ele só morre na hora quando perde as duas. Veja [[Último suspiro]].', 'Tem a mesma vida e os mesmos ataques do Flagelo dos corvos, com uma cabeça a mais para acertar.']
+  },
+  {
     slug: 'guarda-moonless', nome: 'Guarda Moonless', en: 'Moonless guard', img: 'moonless_guard', tropas: [117, 118, 128, 129, 136, 143, 144, 148, 215, 216], pergunta: 'Moonless guard', grupo: 'A Manopla',
     texto: ['Cria de um lobo das cavernas e um guarda. Vigia os níveis finais das masmorras.'], dicas: ['Tem um agarrão decidido na moeda, como o do [[Guarda]].']
   },
@@ -238,7 +243,7 @@ export const INIMIGOS = [
   },
   {
     slug: 'vestigios-de-gro-goroth', nome: 'Vestígios de Gro-goroth', en: 'Traces of Gro-goroth', img: 'gro_goroth', tropas: [169, 155], grupo: 'Chefes finais',
-    texto: ['O que sobrou do deus antigo da destruição, no nono nível. É o último confronto do [[Finais|final B]].'], dicas: ['A respiração profunda anuncia o próximo golpe forte.']
+    texto: ['O que sobrou do deus antigo da destruição, no nono nível. É o último confronto do [[Finais|final B]], mas fora do Modo difícil só aparece com [[Nas\'hrah]] no grupo.'], dicas: ['A respiração profunda anuncia o próximo golpe forte.']
   },
   {
     slug: 'deus-do-medo-e-da-fome', nome: 'Deus do medo e da fome', en: 'God of fear and hunger', img: 'fear_hunger4', tropas: [130], grupo: 'Chefes finais',

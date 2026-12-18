@@ -17,6 +17,8 @@ Como funciona em 1280x800
   - No mapa, a caixa de mensagem encosta na borda real da tela, e escolhas, número e item
     acompanham. As mensagens rápidas (YEP_GabWindow) encostam embaixo no mapa e descem 40
     na batalha.
+  - Retratos do modo [Noites na Masmorra] (pictures portra*): as posições dos eventos são
+    para 816x624. Em 1280x720 e 1280x800 o plugin desce os retratos até a caixa de texto.
   - Em janela, a janela passa a ter 1280x800 (no início, ao sair da tela cheia e ao trocar
     a opção).
   - O vídeo de abertura mantém a proporção 16:9, com faixas pretas.
@@ -46,7 +48,10 @@ Como funciona no modo Original (816x624)
   - Texto: a tradução foi quebrada em linhas para a largura de 1280. Neste modo, quando
     alguma linha de uma mensagem não cabe na caixa, as linhas daquela mensagem são unidas e
     quebradas de novo na largura real (com rosto ou sem), seguindo para a próxima página se
-    passar de 4 linhas. Mensagens que já cabem ficam como estão. As mensagens rápidas
+    passar de 4 linhas. Mensagens que já cabem ficam como estão. Quebras propositais são
+    mantidas: depois do nome de quem fala, de dois-pontos (listas), antes de ícone, travessão
+    ou nova fala, e em linhas em branco. A quebra em fim de frase é mantida se tudo couber
+    em 4 linhas. As mensagens rápidas
     (GabText) que não cabem numa linha usam uma fonte um pouco menor.
   - Trocar entre Original e 1280 muda o tamanho da interface: a tela de configurações é
     recriada na hora, voltando para a mesma opção.

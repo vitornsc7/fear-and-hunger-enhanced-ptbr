@@ -1,0 +1,18 @@
+D'ARCE NO FEMININO EM [NOITES NA MASMORRA]
+==========================================
+
+No modo secreto, várias falas dirigidas à D'arce estavam no masculino ("PARE DE SONHAR
+ACORDADO!"). O correcoes.json tem as trocas, no formato do aplicar.js da revisão de texto.
+
+  - Falas só da D'arce: passaram para o feminino. As dos outros personagens não mudam.
+  - Falas que valem para os quatro personagens: ficaram neutras ("ainda tá de pé?",
+    "boas-vindas!"). Isso inclui "Você sente mais coragem por dizer isso.", das batalhas,
+    que também aparece no jogo normal.
+  - Ragnvaldr chamava a D'arce e o Enki de "Cahara" em dois dias. Corrigido.
+
+"Verme" e "nódulo genital" continuam com "seu": são substantivos masculinos.
+
+Como usar (na raiz do repositório)
+----------------------------------
+  node "ferramentas/revisao de texto/aplicar.js" "scripts de montagem/tratamento da D'arce/correcoes.json" --so-jogo --simular
+  Troque --simular por --sim para gravar. O que já foi aplicado aparece como "pulado".

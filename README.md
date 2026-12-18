@@ -50,7 +50,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Revisão completa** | Cerca de 96 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
 | **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português, e também no tamanho original para a opção de resolução original. |
-| **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. |
+| **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. Os nomes que liberam o modo secreto também funcionam em português: *Aluno*, *Aluna* ou *Estudante*, com a primeira letra maiúscula (os em inglês continuam valendo). |
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas, e bordas suaves nos mapas menores que a tela. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Opção de resolução** | Em *Opções → Geral → Resolução* (e agora também na tela inicial): 1280x720, 1280x800 (telas 16:10, como a do Steam Deck) ou a tela original de 816x624. Veja [Opção de resolução](#opção-de-resolução). |
 | **Áudio corrigido** | Os 433 arquivos de áudio do *Audio Fix Mod*. |
@@ -145,7 +145,11 @@ A tela em que se escreve no Pergaminho (e nas perguntas) também foi melhorada, 
 - **Caixa mais larga**, para caberem as 26 letras sem encostar no retrato.
 - **Digitação pelo teclado corrigida**: no jogo original, apertar Espaço ou Z digitava a letra e também a letra marcada na grade, e o X não podia ser digitado (ele digitava e apagava em seguida). Agora cada tecla só digita o seu caractere.
 - **Ao digitar pelo teclado**, a letra marcada na grade é desmarcada; as setas voltam a marcá-la. Com nada marcado, **Enter confirma**, como o botão OK.
-- **Botão de espaço visível** na grade (antes era uma casa vazia) e o botão "Page" virou "Pág.".
+- O botão "Page" virou "Pág.". A grade não tem botão de espaço: o espaço se digita pela barra de espaço do teclado ou com Y/triângulo no controle.
+- **Grade em minúsculas, com acentos do português na primeira página**: á, à, â, ã, é, ê, í, ó, ô, õ, ú e ç ficam junto das letras. Com uma letra marcada na grade, **segurar Shift** mostra e digita a maiúscula (digitando pelo teclado, o Shift funciona normalmente). O `@` deu lugar ao apóstrofo (`'`), e os acentos de outras línguas foram para a segunda página.
+- **Segurar Backspace apaga tudo** (um toque continua apagando uma letra). No controle, o mesmo vale para o botão de voltar: B no Xbox, bolinha no PlayStation.
+- **Y no controle de Xbox (triângulo no de PlayStation)** digita um espaço, sem tirar a seleção da letra marcada.
+- **Start do controle** (Options no PlayStation, Menu no Xbox, + no Switch) leva a seleção para o OK, sem confirmar.
 - As letras digitadas agora ficam **centralizadas** cada uma sobre o seu traço.
 
 Detalhes em [`scripts de montagem/pergaminho`](scripts%20de%20montagem/pergaminho).
@@ -288,6 +292,48 @@ Essas correções são originais desse patch e esses bugs já se encontravam no 
 
 Apenas as colisões foram corrigidas. Pode haver mais problemas de colisão no jogo que já era do original, mas não consegui identificar. Pelo que busquei, todos os barris agora estão corretos e não vão sumir mais ao serem abertos.
 
+### Correções de itens
+
+O das receitas veio da tradução; os outros já estavam no jogo:
+
+- **Frasco vermelho**: em várias celas do andar 3, derreter a fechadura não gastava o frasco. Em uma delas, era abrir com a chave que gastava.
+- **Frasco amarelo**: é comida, mas só podia ser usado na batalha. Agora é usado pelo menu, como as outras comidas.
+- **Mistura de ervas vermelhas e azuis**: a cura usava o elemento Fogo. Agora não tem elemento.
+- **Receitas**: a Mistura de ervas vermelhas e azuis, o Ensopado diverso e A criação da vida II não pediam todos os ingredientes, porque uma palavra do código da receita tinha sido traduzida.
+- **Frasco azul infinito em Ma'habre**: no Distrito do templo, com *Domínio sobre insetos*, os insetos davam um Frasco azul a cada interação, sem limite. Agora dão só um, como nos outros mapas. Em um save em que o frasco já tinha sido pego, ainda dá para pegar mais um.
+- **Machado e Machado Amaldiçoado**: causavam dano contundente, como as maças. Agora causam dano cortante: ficam mais fortes contra inimigos como o Guarda e o Prisioneiro, e mais fracos contra outros, como o Esqueleto e o Homem-lagarto.
+- **Claymore amaldiçoada**: usava a animação de ataque das espadas curtas. Agora usa a versão amaldiçoada do corte da Claymore, que já existia no jogo e não era usada.
+- **Cutelo infinito do Guarda Moonless**: com a *Faca de esfolar* na bolsa, revistar o corpo dava um Cutelo a cada vez. Acontecia com os dois guardas que aparecem nas Minas (nível 6) depois do massacre da vila e com um do nível 8. Agora cada um dá só um, e ainda dá para esfolar o corpo depois.
+- **Lança do morador da vila**: depois do massacre, o morador da cabana ao lado do Altar da escuridão dava a Lança de ferro, embora o texto dissesse Lança ritualística, e dava outra a cada vez que era revistado. Agora dá a Lança ritualística, uma vez só.
+- **Vestes de couro do Cahara**: no corpo dele no nível 5 (Minas), o texto dizia que você pegava as Vestes de couro, mas elas não iam para o inventário. Agora vão. Em um save em que o corpo já foi revistado, elas não voltam.
+- **Armadura de couro rígido no baú do nível 1**: o texto dizia Armadura de couro rígido, mas o baú dava as Vestes de couro, que protegem bem menos do fogo. Agora dá a armadura certa.
+
+### Correções do grupo e de personagens
+
+Também são bugs do jogo base:
+
+- **Cena de Gro-goroth no nível 9**: a versão com Nas'hrah, em que ele vira cinzas e começa a luta contra os Vestígios de Gro-goroth, acontecia mesmo sem ele no grupo. Agora só acontece com ele. Sem ele, vale a versão que o jogo já tinha e nunca usava: sem luta, direto para o final B. O modo difícil não muda, porque tem uma versão própria da cena.
+- **Moeda da sorte infinita no Matagal (nível 3)**: ela só sumia se a moeda da vila também já tivesse sido pega. Agora só pode ser pega uma vez.
+- **Entregar o Buckman ao Trortur**: quem chegava pelo Poço de sangue ou pelas Prisões não tinha essa opção, porque nesse caso o Buckman fica escondido em uma cela. Agora ela aparece, desde que você já tenha falado com ele lá.
+
+### Correções de eventos de mapa
+
+Também já estavam no jogo base.
+
+- **Cena do Nosramus nas Minas (nível 5)**: em uma das três versões do mapa, escolher "Se mostrar" em certo ponto fazia o personagem andar contra uma parede, e o jogo travava. Agora, se o caminho estiver bloqueado, o passo é pulado e a cena continua. A correção vale para as três versões e também para o passo do próprio Nosramus. Quem já travou precisa carregar um save anterior à cena.
+- **Porta da cela do Le'garde (nível 7, Catacumbas)**: se o guarda de elite morresse bem em frente à porta, não dava mais para abri-la, porque o jogo sempre escolhia o corpo. Agora o corpo vai um quadrado para o lado. A outra cela do corredor tinha o mesmo problema e também foi corrigida. Se o corpo já estiver na frente da porta no seu save, saia do mapa e volte.
+
+### Correções de inimigos
+
+Estes bugs também são do jogo base:
+
+- **Praga maior**: se o tronco chegasse a 75% de vida no fim do 3º turno (fácil de acontecer com sangramento ou veneno), ele morria, mas as outras partes surgiam vivas e a luta continuava. Agora a luta termina.
+- **Magos amarelos**: usar *Contra-magia* fazia o mago lançar *Flagelo* no mesmo turno. Agora ele volta ao começo do ritual.
+- **D'arce (inimiga)**: a *Guarda baixa* causada pelo Ataque com escudo não tinha efeito. Agora aumenta em 25% o dano físico recebido. O valor foi escolhido para este patch, já que o jogo não indica qual seria o pretendido.
+- **Valteil**: o *Talismã purificador* tirava a maldição dos Sussurros de Gro-goroth, mas a contagem para a morte continuava. Agora ele interrompe a contagem, como nas lutas contra os Vestígios de Gro-goroth. Cura um personagem por vez: para os outros amaldiçoados, a contagem recomeça.
+
+Detalhes em [`scripts de montagem/correcoes de itens`](scripts%20de%20montagem/correcoes%20de%20itens).
+
 ### Navegação da Hexen
 
 Na tela da Hexen, passar de uma habilidade para outra era inconsistente: às vezes era preciso apertar mais de uma vez, às vezes o cursor andava rápido demais. Os eventos da Hexen só olhavam a tecla a cada ~9 quadros, então um toque rápido entre duas checagens se perdia, e segurar a tecla andava a cada ciclo. Agora cada toque conta uma vez, segurar uma seta repete no ritmo normal dos menus, OK e cancelar contam uma vez por toque, e teclas apertadas durante o "Sim/Não" da compra não movem o cursor depois (plugin `PTBR_Hexen.js`, sem mexer nos mapas).
@@ -319,6 +365,12 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/ultimo suspiro`](scripts%20de%20montagem/ultimo%20suspiro) | Instala o plugin do último suspiro dos inimigos. |
 | [`scripts de montagem/filtros`](scripts%20de%20montagem/filtros) | Conserta o plugin dos efeitos de filtro e instala o que centraliza os efeitos no widescreen. |
 | [`scripts de montagem/correcoes frapollo`](scripts%20de%20montagem/correcoes%20frapollo) | Leva as correções do mod do Frapollo para os arquivos traduzidos, sem tocar em texto. |
+| [`scripts de montagem/tratamento da D'arce`](scripts%20de%20montagem/tratamento%20da%20D'arce) | Falas do modo [Noites na Masmorra] que tratavam a D'arce no masculino. |
+| [`scripts de montagem/livros em lista`](scripts%20de%20montagem/livros%20em%20lista) | Devolve um item ou verso por linha aos livros com listas e poemas. |
+| [`scripts de montagem/falas longas`](scripts%20de%20montagem/falas%20longas) | Encurta 16 textos que não cabiam em uma caixa na resolução Original. |
+| [`scripts de montagem/nomes secretos`](scripts%20de%20montagem/nomes%20secretos) | Faz os nomes que liberam o modo [Noites na Masmorra] funcionarem também em português. |
+| [`scripts de montagem/noites na masmorra`](scripts%20de%20montagem/noites%20na%20masmorra) | Instala o plugin que mostra as cenas da escola no enquadramento original, com barras pretas em volta. |
+| [`scripts de montagem/correcoes de itens`](scripts%20de%20montagem/correcoes%20de%20itens) | Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa (Frasco vermelho, Frasco amarelo, Frasco azul infinito, mistura de ervas, receitas, machados, Claymore amaldiçoada, Cutelo e lança infinitos, Vestes de couro do Cahara, baú do nível 1, Praga maior, Magos amarelos, D'arce, Valteil, cena de Gro-goroth, Moeda da sorte, Buckman, cena do Nosramus e porta da cela do Le'garde). |
 | [`scripts de montagem/correcoes de mapa`](scripts%20de%20montagem/correcoes%20de%20mapa) | Lista das correções de colisão e tiles dos mapas, e instala o plugin das paredes atravessáveis (`PTBR_Colisao.js`). |
 | [`scripts de montagem/hexen`](scripts%20de%20montagem/hexen) | Instala o plugin do contador de almas e da navegação da Hexen. |
 | [`scripts de montagem/bordas do mapa`](scripts%20de%20montagem/bordas%20do%20mapa) | Instala o plugin das bordas suaves nos mapas menores que a tela. |
@@ -347,6 +399,12 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   ultimo suspiro/            aviso do último suspiro e morte na hora sem a cabeça
   filtros/                   efeitos de filtro funcionando no widescreen
   correcoes frapollo/        correções do Bug Fix Mod sem tocar em texto
+  tratamento da D'arce/      D'arce no feminino no modo Noites na Masmorra
+  livros em lista/           um item por linha nos livros com listas
+  falas longas/              textos encurtados para a resolução Original
+  noites na masmorra/        cenas da escola no enquadramento original
+  nomes secretos/            nomes do modo Noites na Masmorra em português
+  correcoes de itens/        correções de itens, receitas, armas, armaduras, inimigos, grupo e eventos
   correcoes de mapa/         correções de colisão dos mapas
   hexen/                     contador de almas e navegação da Hexen
   bordas do mapa/            bordas suaves nos mapas menores que a tela

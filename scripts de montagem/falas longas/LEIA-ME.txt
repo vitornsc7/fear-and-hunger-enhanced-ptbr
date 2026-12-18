@@ -1,0 +1,13 @@
+FALAS LONGAS DEMAIS PARA O MODO ORIGINAL
+========================================
+
+Dezesseis textos passavam de 4 linhas em 816x624 (contando o nome ou o título) e sobravam para
+uma segunda caixa: Trortur, Nosramus, Nas'hrah, Enki (abertura do Noites na Masmorra), dois
+segredos de Gro-goroth no livro Magia de sangue e flor I e dez trechos da história inicial
+dos personagens (mapa 73). O correcoes.json tem as versões
+encurtadas, que valem para todas as resoluções.
+
+Como usar (na raiz do repositório)
+----------------------------------
+  node "ferramentas/revisao de texto/aplicar.js" "scripts de montagem/falas longas/correcoes.json" --so-jogo --simular
+  Troque --simular por --sim para gravar. O que já foi aplicado aparece como "pulado".

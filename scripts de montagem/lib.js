@@ -1,13 +1,12 @@
 const fs = require('fs');
 const { PNG } = require('pngjs');
 const KEY = Buffer.from('d41d8cd98f00b204e9800998ecf8427e', 'hex');
-const HEADER = Buffer.from('5250474d56000000000301000000000000', 'hex').subarray(0, 16); // "RPGMV\0\0\0" + ver 000301 + pad
+const HEADER = Buffer.from('5250474d56000000000301000000000000', 'hex').subarray(0, 16);
 
 function decryptBuf(b) { b = Buffer.from(b.subarray(16)); for (let i = 0; i < 16; i++) b[i] ^= KEY[i]; return b; }
 function encryptBuf(png) { const b = Buffer.from(png); for (let i = 0; i < 16; i++) b[i] ^= KEY[i]; return Buffer.concat([HEADER, b]); }
 function read(f) { let b = fs.readFileSync(f); if (f.endsWith('.rpgmvp')) b = decryptBuf(b); return PNG.sync.read(b); }
 
-// bilinear sample with premultiplied alpha
 function sample(img, x, y, out) {
   const x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0;
   let r = 0, g = 0, b = 0, a = 0;
@@ -20,7 +19,6 @@ function sample(img, x, y, out) {
   out[0] = a ? r / a : 0; out[1] = a ? g / a : 0; out[2] = a ? b / a : 0; out[3] = a;
   return out;
 }
-// place src into a new W x H canvas: dest(X,Y) = src((X-ox)/s, (Y-oy)/s)
 function transform(src, W, H, s, ox, oy) {
   const o = new PNG({ width: W, height: H }); const t = [0, 0, 0, 0];
   for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) {
@@ -30,7 +28,6 @@ function transform(src, W, H, s, ox, oy) {
       if (x < 0 || y < 0 || x >= src.width || y >= src.height) continue;
       src.data.copy(o.data, j, (y * src.width + x) * 4, (y * src.width + x) * 4 + 4);
     } else {
-      // sample at pixel centers
       sample(src, (X + 0.5 - ox) / s - 0.5, (Y + 0.5 - oy) / s - 0.5, t);
       o.data[j] = Math.round(t[0]); o.data[j + 1] = Math.round(t[1]); o.data[j + 2] = Math.round(t[2]); o.data[j + 3] = Math.round(t[3]);
     }

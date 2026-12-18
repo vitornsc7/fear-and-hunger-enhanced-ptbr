@@ -100,8 +100,7 @@
     var _updateParallel = Game_Event.prototype.updateParallel;
     Game_Event.prototype.updateParallel = function () { if (!eventosDesligados()) _updateParallel.call(this); };
 
-    // ---- F11: camada de colisão -------------------------------------------
-    var colisaoModo = 0; // 0 desligado, 1 colisão, 2 colisão + coordenadas
+    var colisaoModo = 0;
 
     function Sprite_PtbrColisao() { this.initialize.apply(this, arguments); }
     Sprite_PtbrColisao.prototype = Object.create(Sprite.prototype);

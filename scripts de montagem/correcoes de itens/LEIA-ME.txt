@@ -1,0 +1,73 @@
+CORREÇÕES DE ITENS
+==================
+
+Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa. O das receitas veio da tradução; os outros já estavam no
+jogo:
+
+  - Mistura de ervas vermelhas e azuis (item 134): a cura estava marcada com o elemento
+    Fogo. Agora não tem elemento, como as outras curas.
+  - Frasco amarelo (item 33): é comida, mas só podia ser usado na batalha. Agora é usado
+    só pelo menu, como todas as outras comidas.
+  - Frasco vermelho (item 54): em 11 escolhas de celas do andar 3 (mapas 6, 37, 59 e 172),
+    derreter a fechadura não gastava o frasco. Agora gasta, como nas outras portas.
+  - Mapa 6, evento 10: o comando que gasta o frasco estava na opção errada, e abrir a cela
+    com a Chave da cela F3 gastava o Frasco vermelho. Foi para a opção certa.
+  - Receitas da Mistura de ervas vermelhas e azuis (134), do Ensopado diverso (63) e de
+    A criação da vida II (187): no código da receita, "item" tinha sido traduzido para
+    "artigo". O jogo não reconhecia a linha e não pedia o ingrediente.
+  - Frasco azul infinito (mapa 113, Antiga cidade - Distrito do templo, evento 127): com
+    Domínio sobre insetos, os insetos davam um Frasco azul a cada interação, sem limite.
+    Agora dão só um e depois apenas sussurram, como os dos outros mapas. Em um save em que
+    o frasco já tinha sido pego, ainda dá para pegar mais um.
+  - Machado (arma 45) e Machado Amaldiçoado (47): causavam dano contundente, como as
+    maças. Agora causam dano cortante. O amaldiçoado mantém o elemento sobrenatural.
+  - Claymore amaldiçoada (arma 17): usava a animação de ataque das espadas curtas (106).
+    Agora usa a versão amaldiçoada do corte da Claymore (118), que já existia no jogo e
+    não era usada.
+  - Cutelo infinito (mapa 16, eventos 347 e 348; mapa 93, evento 86): com a Faca de
+    esfolar na bolsa, revistar o corpo do Guarda Moonless dava um Cutelo a cada vez. Agora
+    dá só um, e ainda dá para esfolar o corpo depois.
+  - Morador da vila morto no massacre (mapa 22, evento 82): o texto dizia Lança
+    ritualística, mas ele dava a Lança de ferro, e dava outra a cada vez que era revistado.
+    Agora dá a Lança ritualística, uma vez só.
+  - Corpo do Cahara no nível 5 (mapas 11 e 184, evento 298): o texto dizia que você pegava
+    as Vestes de couro, mas elas não eram entregues. Agora são. Em um save em que o corpo
+    já foi revistado, elas não voltam.
+  - Baús do nível 1 (mapa 29, evento 68; mapas 132 e 177, eventos 12 e 68): o texto dizia
+    Armadura de couro rígido, mas o baú dava as Vestes de couro. Agora dá a Armadura de
+    couro rígido. Baús já abertos não mudam.
+  - Praga maior (tropa 191): se o tronco chegasse a 75% de vida no fim do 3º turno, ele
+    morria, mas as outras partes surgiam vivas e a luta continuava. Agora a luta termina.
+  - Magos amarelos (tropas 24 e 26): a Contra-magia fazia o Flagelo sair no mesmo turno.
+    Agora o mago volta ao começo do ritual.
+  - Guarda baixa (estado 89, do Ataque com escudo da D'arce): não tinha efeito. Agora
+    aumenta em 25% o dano físico recebido. O valor é deste patch: o jogo não diz qual
+    seria o pretendido.
+  - Valteil (tropa 110): o Talismã purificador tirava a maldição, mas a contagem para a
+    morte continuava. Ganhou a mesma página que zera a contagem nas lutas contra os
+    Vestígios de Gro-goroth (tropa 155).
+  - Moeda da sorte do Matagal, nível 3 (mapa 19, evento 155; mapa 45, evento 173): só
+    sumia se a moeda da vila também já tivesse sido pega, e até lá era infinita. Agora só
+    pode ser pega uma vez.
+  - Cena de Gro-goroth no nível 9 (mapa 142, evento 26): a versão com Nas'hrah acontecia
+    mesmo sem ele no grupo. Agora ela exige que ele esteja; sem ele, vale a versão
+    original sem luta, que leva ao final B. O modo difícil não muda: tem versão própria.
+  - Trortur (tropa 17): não dava para entregar o Buckman quando ele estava escondido na
+    cela (chegando pelo Poço de sangue ou pelas Prisões). Agora dá, se você já tiver
+    falado com ele lá.
+  - Cena do Nosramus nas Minas, nível 5 (mapa 11, eventos 348, 350 e 351; mapa 39, eventos
+    337, 339, 340 e 341; mapa 184, eventos 348, 350 e 440): no mapa 39, escolher "Se
+    mostrar" no ponto (21,80) forçava um passo contra a parede e o jogo travava. Agora, se o
+    caminho estiver bloqueado, o passo é pulado e a cena continua. Vale também para o passo
+    do próprio Nosramus.
+  - Celas do nível 7 (mapa 24, evento 200): se o guarda de elite morresse em frente à porta
+    da cela do Le'garde, o corpo impedia de abri-la. Agora o corpo vai um quadrado para a
+    direita. Vale também para a outra cela do corredor.
+
+Como usar
+---------
+  node aplicar.js                        simula no jogo instalado
+  node aplicar.js --gravar               grava, com backup em backups/itens-<data>/
+  node aplicar.js --pasta=<pasta data>   usa outra pasta data (a do pacote, por exemplo)
+
+Pode rodar mais de uma vez: o que já está corrigido não muda de novo.

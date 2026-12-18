@@ -1,0 +1,23 @@
+NOITES NA MASMORRA: ENQUADRAMENTO DAS CENAS (PTBR_PalcoVN)
+==========================================================
+
+As cenas da escola foram montadas para a tela original (816x624): cada sala ocupa a tela
+inteira, e as salas vizinhas ficam logo ao lado, no mesmo mapa. Em 1280 a sala vizinha
+aparecia e, perto da borda do mapa, a câmera parava em outro lugar.
+
+O que o plugin faz (1280x720 e 1280x800; no modo Original não faz nada)
+-----------------------------------------------------------------------
+  - A câmera calcula a posição como se a tela tivesse 816x624.
+  - O mapa fica no tamanho original, sem zoom, centralizado na tela.
+  - Barras pretas cobrem o que sobra em volta (232 px de cada lado; 48 ou 88 px em cima e embaixo).
+  - O retrato de quem fala à direita (x = 500 nos eventos) encosta na borda direita da tela.
+  - Retratos, imagens e janelas continuam usando a tela inteira.
+
+Vale nos mapas da lista MAPAS: 158, 173, 178, 179 e 180 (escola). Os encontros e o baile
+(165 a 169 e 181) ainda não entram: precisam de um critério para separar cena de exploração.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)

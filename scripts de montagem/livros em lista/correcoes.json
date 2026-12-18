@@ -1,0 +1,334 @@
+{
+ "correcoes": [
+  {
+   "id": "CE7:6",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    7,
+    "list"
+   ],
+   "i": 6,
+   "n": 2,
+   "original": [
+    "\"Coração acorrentado - por Ronn Chambara - Silenciosa graça na vida,",
+    "escondida em seus olhos, nos olhos com que costumava sonhar a noite toda\","
+   ],
+   "novo": [
+    "\"Coração acorrentado - por Ronn Chambara",
+    "Silenciosa graça na vida, escondida em seus olhos,",
+    "nos olhos com que costumava sonhar a noite toda\","
+   ]
+  },
+  {
+   "id": "CE7:9",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    7,
+    "list"
+   ],
+   "i": 9,
+   "n": 2,
+   "original": [
+    "\"Lágrimas desperdiçadas pesam nas minhas costas, do nosso amor de",
+    "mentira, mentira - eu costumava ficar acordado todas as noites.\""
+   ],
+   "novo": [
+    "\"Lágrimas desperdiçadas pesam nas minhas costas,",
+    "do nosso amor de mentira, mentira -",
+    "eu costumava ficar acordado todas as noites.\""
+   ]
+  },
+  {
+   "id": "CE7:12",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    7,
+    "list"
+   ],
+   "i": 12,
+   "n": 2,
+   "original": [
+    "\"Correntes em meu coração, pesando diante dos seus",
+    "olhos. Pesadas demais para suportar, não me vê sofrer?\""
+   ],
+   "novo": [
+    "\"Correntes em meu coração,",
+    "pesando diante dos seus olhos.",
+    "Pesadas demais para suportar, não me vê sofrer?\""
+   ]
+  },
+  {
+   "id": "CE7:15",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    7,
+    "list"
+   ],
+   "i": 15,
+   "n": 2,
+   "original": [
+    "\"Tão difícil aguentar, mesmo um relance de seus olhos,",
+    "correntes em meu coração - tão pesadas - não posso resistir...\""
+   ],
+   "novo": [
+    "\"Tão difícil aguentar, mesmo um relance de seus olhos,",
+    "correntes em meu coração - tão pesadas -",
+    "não posso resistir...\""
+   ]
+  },
+  {
+   "id": "CE16:19",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    16,
+    "list"
+   ],
+   "i": 19,
+   "n": 2,
+   "original": [
+    "\"Receitas para alquimia básica:",
+    "Preto + Óleo = Altamente inflamável Azul + amarelo = Aguçamento dos sentidos\""
+   ],
+   "novo": [
+    "\"Receitas para alquimia básica:",
+    "Preto + Óleo = Altamente inflamável",
+    "Azul + amarelo = Aguçamento dos sentidos\""
+   ]
+  },
+  {
+   "id": "CE16:22",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    16,
+    "list"
+   ],
+   "i": 22,
+   "n": 2,
+   "original": [
+    "\"Vermelho + Amarelo = Aumento de adrenalina Azul + Vermelho",
+    "= Efeitos venenosos Azul + Roxo = Antídoto para o veneno.\""
+   ],
+   "novo": [
+    "\"Vermelho + Amarelo = Aumento de adrenalina",
+    "Azul + Vermelho = Efeitos venenosos",
+    "Azul + Roxo = Antídoto para o veneno.\""
+   ]
+  },
+  {
+   "id": "CE78:10",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    78,
+    "list"
+   ],
+   "i": 10,
+   "n": 3,
+   "original": [
+    "\"Receitas de alquimia intermediária:",
+    "Laranja + verde = Supersentidos Azul + azul = Cura",
+    "maior Pó branco + turvo = Altamente explosivo.\""
+   ],
+   "novo": [
+    "\"Receitas de alquimia intermediária:",
+    "Laranja + verde = Supersentidos",
+    "Azul + azul = Cura maior",
+    "Pó branco + turvo = Altamente explosivo.\""
+   ]
+  },
+  {
+   "id": "CE139:8",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    139,
+    "list"
+   ],
+   "i": 8,
+   "n": 2,
+   "original": [
+    "\"Necrofobia - Medo da morte, mortos e cadáveres. Fasmofobia - Medo de fantasmas",
+    "e figuras medonhas Rabdofobia - Medo de magia e poderes sobrenaturais.\""
+   ],
+   "novo": [
+    "\"Necrofobia - Medo da morte, mortos e cadáveres.",
+    "Fasmofobia - Medo de fantasmas e figuras medonhas",
+    "Rabdofobia - Medo de magia e poderes sobrenaturais.\""
+   ]
+  },
+  {
+   "id": "CE139:11",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    139,
+    "list"
+   ],
+   "i": 11,
+   "n": 2,
+   "original": [
+    "\"Erotofobia - Medo de sexo e órgãos genitais Zoofobia - Medo de animais e",
+    "feras Teratofobia - Medo de monstros e malformações Panofobia - Medo de tudo.\""
+   ],
+   "novo": [
+    "\"Erotofobia - Medo de sexo e órgãos genitais",
+    "Zoofobia - Medo de animais e feras",
+    "Teratofobia - Medo de monstros e malformações",
+    "Panofobia - Medo de tudo.\""
+   ]
+  },
+  {
+   "id": "CE155:21",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    155,
+    "list"
+   ],
+   "i": 21,
+   "n": 3,
+   "original": [
+    "\"Receitas para alquimia básica:",
+    "Azul + Vermelho = Propriedades de cura superior Verde + Vermelho",
+    "= Antídoto para leves envenenamentos Azul + Azul = Frasco azul\""
+   ],
+   "novo": [
+    "\"Receitas para alquimia básica:",
+    "Azul + Vermelho = Propriedades de cura superior",
+    "Verde + Vermelho = Antídoto para leves envenenamentos",
+    "Azul + Azul = Frasco azul\""
+   ]
+  },
+  {
+   "id": "CE156:9",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 9,
+   "n": 2,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[164] - Confusão ou concussão \\i[162] - Fratura ou ossos quebrados \\i[160] - Sangramentos\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[164] - Confusão ou concussão",
+    "\\i[162] - Fratura ou ossos quebrados",
+    "\\i[160] - Sangramentos\""
+   ]
+  },
+  {
+   "id": "CE156:12",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 12,
+   "n": 2,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[161] - Envenenamento \\i[154] - Vermes parasitários de intestino \\i[153] - Paralisia momentânea\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[161] - Envenenamento",
+    "\\i[154] - Vermes parasitários de intestino",
+    "\\i[153] - Paralisia momentânea\""
+   ]
+  },
+  {
+   "id": "CE156:15",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 15,
+   "n": 3,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[152] - Ferimento infectado no braço \\i[136] - Ferimento",
+    "infectado na perna \\i[129] - Cegueira ou outro trauma ocular\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[152] - Ferimento infectado no braço",
+    "\\i[136] - Ferimento infectado na perna",
+    "\\i[129] - Cegueira ou outro trauma ocular\""
+   ]
+  },
+  {
+   "id": "CE156:19",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 19,
+   "n": 2,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[169] - Trauma mental severo \\i[165] - Trauma físico severo \\i[163] - Sangramento anal severo\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[169] - Trauma mental severo",
+    "\\i[165] - Trauma físico severo",
+    "\\i[163] - Sangramento anal severo\""
+   ]
+  },
+  {
+   "id": "CE156:22",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 22,
+   "n": 2,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[112] - Paralisia temporária \\i[138] - Envenenamento tóxico forte\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[112] - Paralisia temporária",
+    "\\i[138] - Envenenamento tóxico forte\""
+   ]
+  },
+  {
+   "id": "CE156:25",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    156,
+    "list"
+   ],
+   "i": 25,
+   "n": 2,
+   "original": [
+    "\"Sintomas - Efeitos:",
+    "\\i[147]-\\i[151] - Diferentes estágios de fome \\i[131]-\\i[135] - Diferentes estágios de medo\""
+   ],
+   "novo": [
+    "\"Sintomas - Efeitos:",
+    "\\i[147]-\\i[151] - Diferentes estágios de fome",
+    "\\i[131]-\\i[135] - Diferentes estágios de medo\""
+   ]
+  }
+ ]
+}

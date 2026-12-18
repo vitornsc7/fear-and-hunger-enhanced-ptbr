@@ -1,0 +1,19 @@
+LIVROS COM LISTAS E VERSOS
+==========================
+
+Na tradução, alguns livros perderam a quebra entre os itens ("Laranja + verde = Supersentidos
+Azul + azul = Cura / maior Pó branco..."). O correcoes.json devolve um item por linha, sem
+mudar as palavras, em todas as resoluções:
+
+  - Alquemila I, II e III (receitas);
+  - Livro da Anathomia (sintomas e ícones);
+  - Livro dos medos (fobias);
+  - Poemas de amor e tormento (versos).
+
+Os versos foram separados pela pontuação, porque não havia o texto em inglês para comparar.
+Todas as linhas cabem também no modo Original (816x624).
+
+Como usar (na raiz do repositório)
+----------------------------------
+  node "ferramentas/revisao de texto/aplicar.js" "scripts de montagem/livros em lista/correcoes.json" --so-jogo --simular
+  Troque --simular por --sim para gravar. O que já foi aplicado aparece como "pulado".

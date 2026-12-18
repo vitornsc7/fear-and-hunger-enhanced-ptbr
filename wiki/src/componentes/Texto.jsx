@@ -15,6 +15,7 @@ export const Juntos = ({ itens, entre = ', ' }) => itens.map((x, i) => <Fragment
 
 const MARCAS = /\*\*(.+?)\*\*|\[\[([^\]|]+)(?:\|([^\]]+))?\]\]|\[([^\]]+)\]\((https?:[^)]+)\)/g;
 export function Texto({ children }) {
+  if (typeof children !== 'string') return children ?? null;
   const partes = [];
   let fim = 0;
   for (const m of children.matchAll(MARCAS)) {
@@ -22,7 +23,7 @@ export function Texto({ children }) {
     partes.push(children.slice(fim, m.index));
     if (negrito) partes.push(<strong key={m.index}><Texto>{negrito}</Texto></strong>);
     else if (pagina) partes.push(<Ligacao key={m.index} nome={pagina}>{rotulo}</Ligacao>);
-    else partes.push(<a key={m.index} href={url} rel="noopener">{externo}</a>);
+    else partes.push(<a key={m.index} href={url} target="_blank" rel="noopener noreferrer">{externo}</a>);
     fim = m.index + tudo.length;
   }
   return [...partes, children.slice(fim)];

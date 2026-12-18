@@ -1,0 +1,696 @@
+{
+ "correcoes": [
+  {
+   "id": "Map003.json:events.301.pages.0.list:117",
+   "f": "Map003.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    301,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 117,
+   "n": 4,
+   "original": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do",
+    "Vaticano. Eles até formaram os infames Cavaleiros da Penitência",
+    "parcialmente graças ao meu conhecimento e experiência.\""
+   ],
+   "novo": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do Vaticano.",
+    "Os infames Cavaleiros da Penitência se formaram, em parte, graças ao meu conhecimento.\""
+   ]
+  },
+  {
+   "id": "Map011.json:events.38.pages.0.list:105",
+   "f": "Map011.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "Map011.json:events.38.pages.1.list:51",
+   "f": "Map011.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 51,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "Map031.json:events.337.pages.0.list:117",
+   "f": "Map031.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    337,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 117,
+   "n": 4,
+   "original": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do",
+    "Vaticano. Eles até formaram os infames Cavaleiros da Penitência",
+    "parcialmente graças ao meu conhecimento e experiência.\""
+   ],
+   "novo": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do Vaticano.",
+    "Os infames Cavaleiros da Penitência se formaram, em parte, graças ao meu conhecimento.\""
+   ]
+  },
+  {
+   "id": "Map039.json:events.38.pages.0.list:105",
+   "f": "Map039.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "Map039.json:events.38.pages.1.list:51",
+   "f": "Map039.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 51,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "Map053.json:events.341.pages.0.list:117",
+   "f": "Map053.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    341,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 117,
+   "n": 4,
+   "original": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do",
+    "Vaticano. Eles até formaram os infames Cavaleiros da Penitência",
+    "parcialmente graças ao meu conhecimento e experiência.\""
+   ],
+   "novo": [
+    "\\c[7]Trortur\\c[0]",
+    "\"Minha... especialidade serviu a algum propósito para a cidade do Vaticano.",
+    "Os infames Cavaleiros da Penitência se formaram, em parte, graças ao meu conhecimento.\""
+   ]
+  },
+  {
+   "id": "Map075.json:events.323.pages.2.list:47",
+   "f": "Map075.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    323,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 47,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map075.json:events.323.pages.2.list:54",
+   "f": "Map075.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    323,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 54,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map107.json:events.112.pages.2.list:47",
+   "f": "Map107.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    112,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 47,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map107.json:events.112.pages.2.list:54",
+   "f": "Map107.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    112,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 54,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map148.json:events.314.pages.2.list:47",
+   "f": "Map148.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    314,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 47,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map148.json:events.314.pages.2.list:54",
+   "f": "Map148.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    314,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 54,
+   "n": 4,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Você é uma besta",
+    "imunda que habita a masmorra agora. Não é nada diferente do resto",
+    "da escória que vemos vagando por esses corredores escuros.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Kueh kueh! Deleite-se na sua imundície, verme! Agora você é uma besta",
+    "imunda da masmorra, igual ao resto da escória que vaga por esses corredores escuros.\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.1.pages.0.list:179",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    1,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 179,
+   "n": 4,
+   "original": [
+    "\\c[7]Enki\\c[0]",
+    "\"O problema é que não posso entrar sozinho no baile. Eu necessito",
+    "de um... parceiro. E para conseguir um parceiro, é realmente",
+    "necessário fazer com que alguém não te ache insuportável.\""
+   ],
+   "novo": [
+    "\\c[7]Enki\\c[0]",
+    "\"O problema é que não posso entrar sozinho no baile. Eu necessito de um...",
+    "parceiro. E, para isso, é preciso que alguém não me ache insuportável.\""
+   ]
+  },
+  {
+   "id": "Map184.json:events.38.pages.0.list:105",
+   "f": "Map184.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "Map184.json:events.38.pages.1.list:51",
+   "f": "Map184.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    38,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 51,
+   "n": 4,
+   "original": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é realmente muito importante para meus estudos. Em",
+    "todos meus anos, não encontrei um lugar onde você ainda pudesse",
+    "sentir a presença dos deuses tão vividamente quanto aqui.\""
+   ],
+   "novo": [
+    "\\c[7]Nosramus\\c[0]",
+    "\"Este lugar é muito importante para meus estudos. Em todos os meus anos,",
+    "nunca encontrei outro onde ainda se sentisse a presença dos deuses tão vividamente.\""
+   ]
+  },
+  {
+   "id": "CommonEvents.json:63.list:18",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    63,
+    "list"
+   ],
+   "i": 18,
+   "n": 4,
+   "original": [
+    "\"Eu sei do 1º segredo de Gro-goroth:",
+    "Se eu vir, pendurado em uma árvore, o cadáver de um homem morto, eu",
+    "desejarei que sua alma seja atada de volta a seu cordão umbilical.",
+    "E então aquele cadáver andará e falará novamente comigo.\""
+   ],
+   "novo": [
+    "\"Eu sei do 1º segredo de Gro-goroth:",
+    "Se eu vir o cadáver de um homem pendurado em uma árvore, desejarei que sua alma",
+    "seja atada de volta ao cordão umbilical. E então ele andará e falará novamente comigo.\""
+   ]
+  },
+  {
+   "id": "CommonEvents.json:63.list:27",
+   "f": "CommonEvents.json",
+   "k": "msg",
+   "lp": [
+    63,
+    "list"
+   ],
+   "i": 27,
+   "n": 4,
+   "original": [
+    "\"Eu sei do 2º segredo de Gro-goroth:",
+    "O mundo minúsculo pelo qual sempre tive curiosidade torna-se",
+    "compreensível para mim. Finalmente posso conversar com os insetos ao",
+    "meu redor e fazer com que eles revelem seus segredos mais profundos.\""
+   ],
+   "novo": [
+    "\"Eu sei do 2º segredo de Gro-goroth:",
+    "O mundo minúsculo que sempre me deu curiosidade torna-se compreensível para mim. Finalmente",
+    "posso conversar com os insetos e fazer com que revelem seus segredos mais profundos.\""
+   ]
+  },
+  {
+   "id": "Map073:4.1:537",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 537,
+   "n": 4,
+   "original": [
+    "Esta é, sem dúvida, sua missão mais importante. Há alguém na cidade",
+    "esperando que você retorne com os bolsos cheios de riquezas. Você",
+    "ouviu rumores sobre aquele lugar e está convencido de que há grandes",
+    "tesouros escondidos em algum canto das ruínas..."
+   ],
+   "novo": [
+    "Esta é, sem dúvida, sua missão mais importante. Alguém na cidade espera que",
+    "você retorne com os bolsos cheios de riquezas. Você ouviu rumores sobre aquele",
+    "lugar e está convencido de que há grandes tesouros em algum canto das ruínas..."
+   ]
+  },
+  {
+   "id": "Map073:4.1:577",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 577,
+   "n": 3,
+   "original": [
+    "Os invernos ficaram mais frios e os verões mais curtos, o que resultou numa grande",
+    "fome no norte. Os bons homens de Oldegård partiram para o oeste desconhecido numa",
+    "tentativa desesperada de encontrar comida e riquezas para alimentar o povo."
+   ],
+   "novo": [
+    "Os invernos ficaram mais frios e os verões mais curtos, o que trouxe uma grande",
+    "fome ao norte. Os bons homens de Oldegård partiram para o oeste desconhecido,",
+    "numa tentativa desesperada de encontrar comida e riquezas para o povo."
+   ]
+  },
+  {
+   "id": "Map073:4.1:581",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 581,
+   "n": 4,
+   "original": [
+    "Ao atingir a idade adulta, você embarcou no navio. Após meses de viagem,",
+    "o horizonte marítimo parecia não ter fim, e a tripulação começava a sucumbir",
+    "às dificuldades. Alguns jaziam debilitados sob o convés, enquanto outros se",
+    "entregavam às águas frias e sombrias do oceano."
+   ],
+   "novo": [
+    "Ao atingir a idade adulta, você embarcou no navio. Após meses de viagem, o",
+    "horizonte parecia não ter fim, e a tripulação começava a sucumbir. Alguns jaziam",
+    "debilitados sob o convés, outros se entregavam às águas frias e sombrias do oceano."
+   ]
+  },
+  {
+   "id": "Map073:4.1:606",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 606,
+   "n": 4,
+   "original": [
+    "Como se a viagem já não tivesse sido sombria o suficiente, quando finalmente",
+    "encontraram terra firme, você se deparou com algo que ninguém do mundo",
+    "civilizado poderia imaginar. Nos confins do mundo, você encontrou o",
+    "sombrio continente de Vinlândia."
+   ],
+   "novo": [
+    "Como se a viagem já não tivesse sido sombria o suficiente, em terra firme você",
+    "se deparou com algo que ninguém do mundo civilizado poderia imaginar. Nos",
+    "confins do mundo, você encontrou o sombrio continente de Vinlândia."
+   ]
+  },
+  {
+   "id": "Map073:4.1:611",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 611,
+   "n": 4,
+   "original": [
+    "Aquele continente jamais havia sido tocado por um homem civilizado.",
+    "Suas terras eram corrompidas por divindades e deuses ancestrais dos",
+    "quais você jamais ouvira falar. Tudo o que testemunhou naquele lugar",
+    "deixou marcas em sua alma que jamais poderiam ser apagadas."
+   ],
+   "novo": [
+    "Aquele continente jamais havia sido tocado por um homem civilizado. Suas terras",
+    "eram corrompidas por deuses ancestrais dos quais você jamais ouvira falar. O que",
+    "testemunhou ali deixou em sua alma marcas que jamais se apagariam."
+   ]
+  },
+  {
+   "id": "Map073:4.1:742",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 742,
+   "n": 4,
+   "original": [
+    "Como se o seu signo de nascimento já não bastasse para lhe garantir um",
+    "futuro grandioso, você ainda nasceu em uma família nobre e abastada.",
+    "Ainda muito jovem, foi enviada para receber treinamento e se tornar",
+    "uma cavaleira sagrada do Reino de Rondon."
+   ],
+   "novo": [
+    "Como se o seu signo de nascimento já não garantisse um futuro grandioso, você",
+    "ainda nasceu em uma família nobre e abastada. Ainda muito jovem, foi enviada",
+    "para receber treinamento e se tornar uma cavaleira sagrada do Reino de Rondon."
+   ]
+  },
+  {
+   "id": "Map073:4.1:781",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 781,
+   "n": 4,
+   "original": [
+    "Sem piedade, o reino expandia seus domínios, reduzindo cidadelas indefesas a",
+    "cinzas e sangue. As mulheres pobres eram escravizadas, enquanto os homens",
+    "eram todos mortos. Apenas uma ou outra criança era poupada, para que a",
+    "lenda do reino continuasse a crescer."
+   ],
+   "novo": [
+    "Sem piedade, o reino expandia seus domínios, reduzindo cidadelas indefesas a",
+    "cinzas e sangue. As mulheres pobres eram escravizadas, e os homens, todos mortos.",
+    "Uma ou outra criança era poupada, para que a lenda do reino continuasse a crescer."
+   ]
+  },
+  {
+   "id": "Map073:4.1:826",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 826,
+   "n": 4,
+   "original": [
+    "O exército de Le'garde crescia rapidamente em tamanho e influência nas",
+    "regiões ocidentais. A princípio, o Reino de Rondon aproveitou seus serviços",
+    "em benefício próprio, mas logo passou a enxergá-lo como uma ameaça em",
+    "potencial ao seu domínio."
+   ],
+   "novo": [
+    "O exército de Le'garde crescia rapidamente em tamanho e influência no",
+    "ocidente. A princípio, o Reino de Rondon aproveitou seus serviços em",
+    "benefício próprio, mas logo passou a vê-lo como uma ameaça ao seu domínio."
+   ]
+  },
+  {
+   "id": "Map073:4.1:831",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 831,
+   "n": 4,
+   "original": [
+    "Algo também mudou em Le'garde. Cada vez mais recluso, ele passou a dedicar",
+    "seu tempo ao estudo de textos antigos e do ocultismo. Desenvolveu uma obsessão",
+    "por certas relíquias e artefatos, que pareciam anunciar acontecimentos sombrios",
+    "e atormentavam suas noites com pesadelos terríveis."
+   ],
+   "novo": [
+    "Algo também mudou em Le'garde. Cada vez mais recluso, ele se dedicou ao",
+    "estudo de textos antigos e do ocultismo. Ficou obcecado por certas relíquias, que",
+    "pareciam anunciar tempos sombrios e enchiam suas noites de pesadelos terríveis."
+   ]
+  },
+  {
+   "id": "Map073:4.1:962",
+   "f": "Map073.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    4,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 962,
+   "n": 3,
+   "original": [
+    "Os sacerdotes sombrios não tinham lugar para os fracos, por isso você foi lançado em",
+    "um poço, onde deveria definhar até morrer em silêncio. Em vez disso, sobreviveu",
+    "alimentando-se de insetos que compartilhavam seu destino nas profundezas da escuridão."
+   ],
+   "novo": [
+    "Os sacerdotes sombrios não tinham lugar para os fracos, por isso você foi lançado",
+    "em um poço, onde deveria definhar até morrer em silêncio. Em vez disso, sobreviveu",
+    "alimentando-se dos insetos que compartilhavam seu destino na escuridão."
+   ]
+  }
+ ]
+}

@@ -1374,7 +1374,6 @@
    "minas",
    "minas-profundas",
    "catacumbas",
-   "a-manopla",
    "mahabre",
    "o-vazio"
   ]
@@ -2930,6 +2929,66 @@
   ],
   "locais": [
    "sonhos"
+  ]
+ },
+ "flagelo-dos-corvos-duas-cabecas": {
+  "partes": [
+   {
+    "nome": "Torso",
+    "vida": 5000,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça esquerda",
+    "vida": 500,
+    "evasao": "85%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Cabeça direita",
+    "vida": 500,
+    "evasao": "85%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço direito",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Braço esquerdo",
+    "vida": 700,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna direita",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   },
+   {
+    "nome": "Perna esquerda",
+    "vida": 200,
+    "evasao": "5%",
+    "fraqueza": "nenhuma",
+    "resistencia": "nenhuma"
+   }
+  ],
+  "fraquezas": [],
+  "acoes": [
+   "Espancar"
+  ],
+  "locais": [
+   "a-manopla"
   ]
  }
 }

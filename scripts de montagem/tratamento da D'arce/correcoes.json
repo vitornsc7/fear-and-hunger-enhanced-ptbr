@@ -1,0 +1,1859 @@
+{
+ "correcoes": [
+  {
+   "id": "Map158.json:events.1.pages.0.list:55",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    1,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 55,
+   "n": 3,
+   "original": [
+    "\\c[7]???\\c[0]",
+    "\"Seja como for, me sinto honrado e cheio de orgulho sabendo",
+    "que um dia estarei entre os poucos que se formaram neste lugar...\""
+   ],
+   "novo": [
+    "\\c[7]???\\c[0]",
+    "\"Seja como for, sinto uma honra e um orgulho enormes sabendo",
+    "que um dia estarei entre os poucos que se formaram neste lugar...\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.1.pages.3.list:7",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    1,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 7,
+   "n": 2,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"PARE DE SONHAR ACORDADO! Você pode ter seus sonhos eróticos daqui a pouco.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"PARE DE SONHAR ACORDADA! Você pode ter seus sonhos eróticos daqui a pouco.\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.1.pages.3.list:29",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    1,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 29,
+   "n": 2,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Eu duvido seriamente, seu imbecil.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Eu duvido seriamente, sua imbecil.\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.1.pages.3.list:166",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    1,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 166,
+   "n": 2,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"SEU TOLO INSOLENTE! RESPOSTA ERRADA!\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"SUA TOLA INSOLENTE! RESPOSTA ERRADA!\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.15.pages.1.list:14",
+   "f": "Map158.json",
+   "k": "choice",
+   "lp": [
+    "events",
+    15,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 14,
+   "n": 1,
+   "original": [
+    "\"Eu estou bem, e você?\"",
+    "\"Deprimido como sempre...\""
+   ],
+   "novo": [
+    "\"Eu estou bem, e você?\"",
+    "\"Deprimida como sempre...\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.19.pages.1.list:42",
+   "f": "Map158.json",
+   "k": "choice",
+   "lp": [
+    "events",
+    19,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 42,
+   "n": 1,
+   "original": [
+    "\"Sim, eu entendo. Todo mundo tem que encontrar um parceiro...\"",
+    "\"Não se preocupe, vai ser divertido!\""
+   ],
+   "novo": [
+    "\"Sim, eu entendo. Todo mundo tem que encontrar um par...\"",
+    "\"Não se preocupe, vai ser divertido!\""
+   ]
+  },
+  {
+   "id": "Map158.json:events.89.pages.1.list:33",
+   "f": "Map158.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    89,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 33,
+   "n": 3,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Sou professor há centenas de anos e esta é a",
+    "primeira vez que ouço um aluno querendo aprender mais!\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Sou professor há centenas de anos e esta é a",
+    "primeira vez que ouço alguém querendo aprender mais!\""
+   ]
+  },
+  {
+   "id": "Map168.json:events.258.pages.1.list:2",
+   "f": "Map168.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    258,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 2,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Nos divertimos muito, não foi, meu chapa?\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Nos divertimos muito, não foi, meu bem?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.5.pages.0.list:1",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    5,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 1,
+   "n": 2,
+   "original": [
+    "\\c[7]Mago amarelo\\c[0]",
+    "\"Ho ho, bem-vindo!\""
+   ],
+   "novo": [
+    "\\c[7]Mago amarelo\\c[0]",
+    "\"Ho ho, boas-vindas!\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.8.pages.0.list:1",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    8,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 1,
+   "n": 2,
+   "original": [
+    "\\c[7]Guarda\\c[0]",
+    "\"B-bem-vindo... guargh.\""
+   ],
+   "novo": [
+    "\\c[7]Guarda\\c[0]",
+    "\"B-boas-vindas... guargh.\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.24.pages.0.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    24,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.24.pages.1.list:36",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    24,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 36,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.24.pages.2.list:38",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    24,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 38,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.24.pages.3.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    24,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.25.pages.0.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    25,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.25.pages.1.list:36",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    25,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 36,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.25.pages.2.list:38",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    25,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 38,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.25.pages.3.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    25,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.26.pages.0.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    26,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.26.pages.1.list:36",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    26,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 36,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.26.pages.2.list:38",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    26,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 38,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map169.json:events.26.pages.3.list:35",
+   "f": "Map169.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    26,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 35,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá acordado?\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Ei, você ainda tá de pé?\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.6.pages.1.list:11",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    6,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 11,
+   "n": 2,
+   "original": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronto.\""
+   ],
+   "novo": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronta.\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.31.pages.2.list:119",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    31,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 119,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Próximo, mas não exatamente, meu chapa.\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Próximo, mas não exatamente, meu bem.\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.93.pages.1.list:119",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    93,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 119,
+   "n": 2,
+   "original": [
+    "Mas desta vez ele parece tonto e fraco... Você está um pouco preocupado com",
+    "ele. Ele precisaria desesperadamente de alguma coisa em torno de sua cintura..."
+   ],
+   "novo": [
+    "Mas desta vez ele parece tonto e fraco... Você está um pouco preocupada com",
+    "ele. Ele precisaria desesperadamente de alguma coisa em torno de sua cintura..."
+   ]
+  },
+  {
+   "id": "Map173.json:events.93.pages.1.list:157",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    93,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 157,
+   "n": 2,
+   "original": [
+    "Mas desta vez ele parece tonto e fraco... Você está um pouco preocupado com",
+    "ele. Ele precisaria desesperadamente de alguma coisa em torno de sua cintura..."
+   ],
+   "novo": [
+    "Mas desta vez ele parece tonto e fraco... Você está um pouco preocupada com",
+    "ele. Ele precisaria desesperadamente de alguma coisa em torno de sua cintura..."
+   ]
+  },
+  {
+   "id": "Map173.json:events.98.pages.1.list:13",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    98,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 13,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Diga-me, ó doce aluno meu, você já tem um par para o baile?\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Diga-me, ó doce aluna minha, você já tem um par para o baile?\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.98.pages.1.list:28",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    98,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 28,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Oh, seu fofinho...\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Oh, sua fofinha...\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.106.pages.5.list:4",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    106,
+    "pages",
+    5,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Cahara! Como você está?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej D'arce! Como você está?\""
+   ]
+  },
+  {
+   "id": "Map173.json:events.106.pages.11.list:4",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    106,
+    "pages",
+    11,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceiro! Hoje eu também queria companhia. Que tal?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceira! Hoje eu também queria companhia. Que tal?\""
+   ]
+  },
+  {
+   "id": "Map178.json:events.11.pages.0.list:33",
+   "f": "Map178.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    11,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 33,
+   "n": 3,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Sou professor há centenas de anos e esta é a",
+    "primeira vez que ouço um aluno querendo aprender mais!\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Sou professor há centenas de anos e esta é a",
+    "primeira vez que ouço alguém querendo aprender mais!\""
+   ]
+  },
+  {
+   "id": "Map178.json:events.15.pages.11.list:4",
+   "f": "Map178.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    15,
+    "pages",
+    11,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceiro! Hoje eu também queria companhia. Que tal?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceira! Hoje eu também queria companhia. Que tal?\""
+   ]
+  },
+  {
+   "id": "Map178.json:events.18.pages.1.list:11",
+   "f": "Map178.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    18,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 11,
+   "n": 2,
+   "original": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronto.\""
+   ],
+   "novo": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronta.\""
+   ]
+  },
+  {
+   "id": "Map179.json:events.6.pages.5.list:4",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    6,
+    "pages",
+    5,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Cahara! Como você está?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej D'arce! Como você está?\""
+   ]
+  },
+  {
+   "id": "Map179.json:events.6.pages.11.list:4",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    6,
+    "pages",
+    11,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceiro! Hoje eu também queria companhia. Que tal?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Ei, parceira! Hoje eu também queria companhia. Que tal?\""
+   ]
+  },
+  {
+   "id": "Map179.json:events.17.pages.3.list:52",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    17,
+    "pages",
+    3,
+    "list"
+   ],
+   "i": 52,
+   "n": 2,
+   "original": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Vou bater na porta do seu dormitório esta noite. Esteja preparado!\""
+   ],
+   "novo": [
+    "\\c[7]Cahara\\c[0]",
+    "\"Vou bater na porta do seu dormitório esta noite. Esteja preparada!\""
+   ]
+  },
+  {
+   "id": "Map179.json:events.32.pages.2.list:96",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    32,
+    "pages",
+    2,
+    "list"
+   ],
+   "i": 96,
+   "n": 3,
+   "original": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Você bateu a cabeça quando era bebê? NÃO! Aposto que foi",
+    "jogado numa parede! É o que você merece, pelo menos.\""
+   ],
+   "novo": [
+    "\\c[7]Nas'hrah\\c[0]",
+    "\"Você bateu a cabeça quando era bebê? NÃO! Aposto que foi",
+    "jogada numa parede! É o que você merece, pelo menos.\""
+   ]
+  },
+  {
+   "id": "Map179.json:events.99.pages.1.list:11",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    99,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 11,
+   "n": 2,
+   "original": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronto.\""
+   ],
+   "novo": [
+    "\\c[7]Enki\\c[0]",
+    "\"Então podemos ir ao nosso encontro quando você estiver pronta.\""
+   ]
+  },
+  {
+   "id": "Map180.json:events.13.pages.1.list:7",
+   "f": "Map180.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    13,
+    "pages",
+    1,
+    "list"
+   ],
+   "i": 7,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"O que foi, meu pupilo?\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"O que foi, minha pupila?\""
+   ]
+  },
+  {
+   "id": "Map180.json:events.13.pages.5.list:7",
+   "f": "Map180.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    13,
+    "pages",
+    5,
+    "list"
+   ],
+   "i": 7,
+   "n": 2,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"O que foi, meu pupilo?\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"O que foi, minha pupila?\""
+   ]
+  },
+  {
+   "id": "Map180.json:events.13.pages.5.list:22",
+   "f": "Map180.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    13,
+    "pages",
+    5,
+    "list"
+   ],
+   "i": 22,
+   "n": 3,
+   "original": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Bem, você é meu pupilo favorito e definitivamente",
+    "tivemos uma conexão durante nossas aulas...\""
+   ],
+   "novo": [
+    "\\c[7]Pocketcat\\c[0]",
+    "\"Bem, você é minha pupila favorita e definitivamente",
+    "tivemos uma conexão durante nossas aulas...\""
+   ]
+  },
+  {
+   "id": "Map176.json:events.5.pages.0.list:1",
+   "f": "Map176.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    5,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 1,
+   "n": 2,
+   "original": [
+    "\\c[7]Mago amarelo\\c[0]",
+    "\"Ho ho, bem-vindo!\""
+   ],
+   "novo": [
+    "\\c[7]Mago amarelo\\c[0]",
+    "\"Ho ho, boas-vindas!\""
+   ]
+  },
+  {
+   "id": "Map176.json:events.8.pages.0.list:1",
+   "f": "Map176.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    8,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 1,
+   "n": 2,
+   "original": [
+    "\\c[7]Guarda\\c[0]",
+    "\"B-bem-vindo... guargh.\""
+   ],
+   "novo": [
+    "\\c[7]Guarda\\c[0]",
+    "\"B-boas-vindas... guargh.\""
+   ]
+  },
+  {
+   "id": "Troops.json:1.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    1,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:2.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    2,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:3.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    3,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:4.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    4,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:7.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    7,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:8.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    8,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:23.pages.0.list:42",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    23,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 42,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:23.pages.0.list:93",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    23,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 93,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:23.pages.0.list:119",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    23,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 119,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:23.pages.0.list:149",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    23,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 149,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:44.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    44,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:45.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    45,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:48.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    48,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:102.pages.0.list:18",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    102,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 18,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso, mesmo que a estatueta não reaja."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso, mesmo que a estatueta não reaja."
+   ]
+  },
+  {
+   "id": "Troops.json:105.pages.0.list:18",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    105,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 18,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso, mesmo que a estatueta não reaja."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso, mesmo que a estatueta não reaja."
+   ]
+  },
+  {
+   "id": "Troops.json:106.pages.0.list:18",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    106,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 18,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso, mesmo que a estatueta não reaja."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso, mesmo que a estatueta não reaja."
+   ]
+  },
+  {
+   "id": "Troops.json:107.pages.0.list:18",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    107,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 18,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso, mesmo que a estatueta não reaja."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso, mesmo que a estatueta não reaja."
+   ]
+  },
+  {
+   "id": "Troops.json:108.pages.0.list:18",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    108,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 18,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso, mesmo que a estatueta não reaja."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso, mesmo que a estatueta não reaja."
+   ]
+  },
+  {
+   "id": "Troops.json:112.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    112,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:192.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    192,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:199.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    199,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:199.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    199,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:199.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    199,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:199.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    199,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:200.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    200,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:200.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    200,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:200.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    200,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:200.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    200,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:201.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    201,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:201.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    201,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:201.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    201,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:201.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    201,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:202.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    202,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:202.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    202,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:202.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    202,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:202.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    202,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:203.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    203,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:203.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    203,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:203.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    203,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:203.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    203,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:204.pages.0.list:21",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    204,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 21,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:204.pages.0.list:51",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    204,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 51,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:204.pages.0.list:76",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    204,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 76,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:204.pages.0.list:105",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    204,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 105,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Troops.json:207.pages.0.list:24",
+   "f": "Troops.json",
+   "k": "msg",
+   "lp": [
+    207,
+    "pages",
+    0,
+    "list"
+   ],
+   "i": 24,
+   "n": 1,
+   "original": [
+    "Você se sente mais corajoso por dizer isso."
+   ],
+   "novo": [
+    "Você sente mais coragem por dizer isso."
+   ]
+  },
+  {
+   "id": "Map173.json:enki",
+   "f": "Map173.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    106,
+    "pages",
+    6,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Cahara! Como você está?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Enki! Como você está?\""
+   ]
+  },
+  {
+   "id": "Map179.json:enki",
+   "f": "Map179.json",
+   "k": "msg",
+   "lp": [
+    "events",
+    6,
+    "pages",
+    6,
+    "list"
+   ],
+   "i": 4,
+   "n": 2,
+   "original": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Cahara! Como você está?\""
+   ],
+   "novo": [
+    "\\c[7]Ragnvaldr\\c[0]",
+    "\"Hej Enki! Como você está?\""
+   ]
+  }
+ ]
+}

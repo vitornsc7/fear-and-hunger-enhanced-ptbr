@@ -1,0 +1,636 @@
+const fs = require("fs"),
+  path = require("path");
+
+const RAIZ = path.resolve(__dirname, "..", "..");
+const pasta = process.argv.find((a) => a.startsWith("--pasta="));
+const DATA = pasta
+  ? path.resolve(pasta.slice(8))
+  : path.resolve(RAIZ, "..", "www", "data");
+const gravar = process.argv.includes("--gravar");
+
+const AZUL_VERMELHA = 134,
+  FRASCO_AMARELO = 33,
+  FRASCO_VERMELHO = 54;
+const MAPAS = ["Map006.json", "Map037.json", "Map059.json", "Map172.json"];
+const MAPA_INSETOS = "Map113.json",
+  EV_INSETOS = 127,
+  FRASCO_AZUL = 28;
+const MACHADOS = [45, 47],
+  CONTUNDENTE = 1,
+  CORTANTE = 2;
+const CLAYMORE_AMALDICOADA = 17,
+  ANIM_ESPADA_CURTA = 106,
+  ANIM_ESPADA_GRANDE = 118;
+const GUARDAS_MOONLESS = { "Map016.json": [347, 348], "Map093.json": [86] },
+  CUTELO = 2;
+const MAPA_VILA = "Map022.json",
+  EV_MORADOR = 82,
+  LANCA_FERRO = 10,
+  LANCA_RITUALISTICA = 40;
+const MAPAS_CAHARA = ["Map011.json", "Map184.json"],
+  EV_CAHARA = 298,
+  VESTES_COURO = 1;
+const BAUS = {
+    "Map029.json": [68],
+    "Map132.json": [12, 68],
+    "Map177.json": [12, 68],
+  },
+  COURO_RIGIDO = 4;
+const GUARDA_BAIXA = 89,
+  DANO_FISICO_RECEBIDO = { code: 23, dataId: 6, value: 1.25 };
+const PRAGA_MAIOR = 191,
+  MAGOS_AMARELOS = [24, 26],
+  VALTEIL = 110,
+  VESTIGIOS = 155,
+  V_TURNOS = 19,
+  S_CONTRA_MAGIA = 874,
+  S_TALISMA = 2482;
+const MOEDAS_MATAGAL = { "Map019.json": 155, "Map045.json": 173 },
+  S_MOEDA_VILA = 3145;
+const MAPA_GRO_GOROTH = "Map142.json",
+  EV_GRO_GOROTH = 26,
+  NASHRAH = 14;
+const TRORTUR = 17,
+  S_BUCKMAN_ESCONDIDO = 2973,
+  S_ENTREGAR_BUCKMAN = 2970,
+  // Conversas com o Buckman escondido, nas três variantes do andar.
+  CONVERSAS_BUCKMAN = [
+    [3, 248],
+    [31, 101],
+    [53, 101],
+  ];
+const CENA_NOSRAMUS = {
+    "Map011.json": { nosramus: 348, gatilhos: [350, 351] },
+    "Map039.json": { nosramus: 337, gatilhos: [339, 340, 341] },
+    "Map184.json": { nosramus: 348, gatilhos: [350, 440] },
+  },
+  S_NOSRAMUS_VISTO = 1290;
+const MAPA_CELA_LEGARDE = "Map024.json",
+  EV_GUARDA_ELITE = 200,
+  S_GUARDA_ELITE_MORTO = 2874,
+  // Quadrado em frente a cada porta de cela, e para onde vai o corpo.
+  FRENTE_DAS_CELAS = [
+    [59, 25, 60, 25],
+    [67, 25, 68, 25],
+  ];
+const S = JSON.stringify;
+
+function trechos(raw, pedidos) {
+  let i = 0;
+  const achados = new Map(),
+    cam = [];
+  const ws = () => {
+    while (/\s/.test(raw[i] || "")) i++;
+  };
+  const str = () => {
+    const a = i++;
+    while (raw[i] !== '"') i += raw[i] === "\\" ? 2 : 1;
+    i++;
+    return JSON.parse(raw.slice(a, i));
+  };
+  (function val() {
+    ws();
+    const ini = i,
+      c = raw[i];
+    if (c === "{" || c === "[") {
+      const fecha = c === "{" ? "}" : "]";
+      let n = 0;
+      i++;
+      ws();
+      while (raw[i] !== fecha) {
+        if (c === "{") {
+          cam.push(str());
+          ws();
+          i++;
+        } else cam.push(n++);
+        val();
+        cam.pop();
+        ws();
+        if (raw[i] === ",") {
+          i++;
+          ws();
+        }
+      }
+      i++;
+    } else if (c === '"') str();
+    else while (i < raw.length && !/[,\]}\s]/.test(raw[i])) i++;
+    const k = cam.join("/");
+    if (pedidos.has(k)) achados.set(k, [ini, i]);
+  })();
+  return achados;
+}
+
+function itens(o, log) {
+  const ed = [],
+    m = o[AZUL_VERMELHA],
+    a = o[FRASCO_AMARELO];
+  if (m.damage.elementId === 4) {
+    m.damage.elementId = 0;
+    ed.push({ k: `${AZUL_VERMELHA}/damage/elementId`, por: "0" });
+    log.push(`${m.name}: elemento Fogo -> nenhum`);
+  }
+  if (a.occasion === 1) {
+    a.occasion = 2;
+    ed.push({ k: `${FRASCO_AMARELO}/occasion`, por: "2" });
+    log.push(`${a.name}: só na batalha -> só no menu, como as outras comidas`);
+  }
+  for (const x of o) {
+    if (!x || !/<Synthesis Ingredients>/i.test(x.note)) continue;
+    const nota = x.note.replace(/^artigo(?= \d+)/gim, "item");
+    if (nota === x.note) continue;
+    x.note = nota;
+    ed.push({ k: `${x.id}/note`, por: S(nota) });
+    log.push(`${x.name}: a receita volta a pedir todos os ingredientes`);
+  }
+  return ed;
+}
+
+const gasta = (c) =>
+  c.code === 126 &&
+  c.parameters[0] === FRASCO_VERMELHO &&
+  c.parameters[1] === 1;
+
+function fimDoRamo(l, i) {
+  let j = i + 1;
+  while (
+    j < l.length &&
+    !([402, 403, 404].includes(l[j].code) && l[j].indent === l[i].indent)
+  )
+    j++;
+  return j;
+}
+function mapa(o, log, f) {
+  const ed = [];
+  o.events.forEach(
+    (e, ie) =>
+      e &&
+      e.pages.forEach((p, ip) => {
+        const l = p.list,
+          novo = [],
+          base = `events/${ie}/pages/${ip}/list/`;
+        for (let i = 0; i < l.length; i++) {
+          novo.push(l[i]);
+          if (l[i].code !== 402) continue;
+          const t = l[i].parameters[1] || "";
+          if (
+            /Frasco vermelho/.test(t) &&
+            !l.slice(i + 1, fimDoRamo(l, i)).some(gasta)
+          ) {
+            const c = {
+              code: 126,
+              indent: l[i].indent + 1,
+              parameters: [FRASCO_VERMELHO, 1, 0, 1],
+            };
+            novo.push(c);
+            ed.push({ k: base + i, depois: "," + S(c) });
+            log.push(
+              `${f} evento ${e.id}: usar o Frasco vermelho agora gasta o frasco`,
+            );
+          } else if (
+            /Chave da cela F3/.test(t) &&
+            l[i + 1] &&
+            gasta(l[i + 1])
+          ) {
+            ed.push({ k: base + i, ate: base + (i + 1) });
+            i++;
+            log.push(
+              `${f} evento ${e.id}: abrir com a chave não gasta mais o Frasco vermelho`,
+            );
+          }
+        }
+        p.list = novo;
+      }),
+  );
+  return ed;
+}
+
+function insetos(o, log) {
+  const e = o.events[EV_INSETOS],
+    p = e && e.pages[1],
+    i = p ? p.list.findIndex((c) => c.code === 126) : -1;
+  if (i < 0 || p.list[i].parameters[0] !== FRASCO_AZUL)
+    throw new Error(
+      `${MAPA_INSETOS} evento ${EV_INSETOS}: não é o evento esperado`,
+    );
+  if (e.pages.length > 2 || p.list.some((c) => c.code === 123)) return [];
+  const base = `events/${EV_INSETOS}/pages/1`,
+    depois = JSON.parse(S(p)),
+    c = { code: 123, indent: p.list[i].indent, parameters: ["A", 0] };
+  depois.conditions.selfSwitchCh = "A";
+  depois.conditions.selfSwitchValid = true;
+  depois.list.splice(i - 2, 3);
+  depois.list[i - 3].parameters = [
+    '\\} "Mestre... estamos torcendo por você..."',
+  ];
+  p.list.splice(i + 1, 0, c);
+  e.pages.push(depois);
+  log.push(
+    `${MAPA_INSETOS} evento ${EV_INSETOS}: os insetos dão o Frasco azul só uma vez`,
+  );
+  return [
+    { k: `${base}/list/${i}`, depois: "," + S(c) },
+    { k: base, depois: "," + S(depois) },
+  ];
+}
+
+function armas(o, log) {
+  const ed = [];
+  for (const id of MACHADOS)
+    o[id].traits.forEach((t, i) => {
+      if (t.code !== 31 || t.dataId !== CONTUNDENTE) return;
+      t.dataId = CORTANTE;
+      ed.push({ k: `${id}/traits/${i}/dataId`, por: String(CORTANTE) });
+      log.push(`${o[id].name}: elemento contundente -> cortante`);
+    });
+  const c = o[CLAYMORE_AMALDICOADA];
+  if (c.animationId === ANIM_ESPADA_CURTA) {
+    c.animationId = ANIM_ESPADA_GRANDE;
+    ed.push({
+      k: `${CLAYMORE_AMALDICOADA}/animationId`,
+      por: String(ANIM_ESPADA_GRANDE),
+    });
+    log.push(`${c.name}: animação de espada curta -> de espada grande`);
+  }
+  return ed;
+}
+
+function guardasMoonless(o, log, f) {
+  const ed = [];
+  for (const id of GUARDAS_MOONLESS[f]) {
+    const e = o.events[id];
+    if (!e || !/moonless_guard/i.test(e.name))
+      throw new Error(`${f} evento ${id}: não é um Guarda Moonless`);
+    e.pages.forEach((p, ip) => {
+      const novo = [];
+      p.list.forEach((c, i) => {
+        novo.push(c);
+        const prox = p.list[i + 1];
+        if (c.code !== 127 || c.parameters[0] !== CUTELO) return;
+        if (prox && prox.code === 123) return;
+        const marca = { code: 123, indent: c.indent, parameters: ["B", 0] };
+        novo.push(marca);
+        ed.push({
+          k: `events/${id}/pages/${ip}/list/${i}`,
+          depois: "," + S(marca),
+        });
+        log.push(`${f} evento ${id}: o guarda dá o Cutelo só uma vez`);
+      });
+      p.list = novo;
+    });
+  }
+  return ed;
+}
+
+function moradorDaVila(o, log) {
+  const ed = [],
+    e = o.events[EV_MORADOR];
+  if (!e || e.name !== "dwellerspear1")
+    throw new Error(`${MAPA_VILA} evento ${EV_MORADOR}: não é o morador`);
+  e.pages.forEach((p, ip) => {
+    const l = p.list,
+      i = l.findIndex(
+        (c) => c.code === 127 && c.parameters[0] === LANCA_FERRO,
+      );
+    if (i < 0) return;
+    let r = i;
+    while (l[r].code !== 402) r--;
+    const base = `events/${EV_MORADOR}/pages/${ip}/list/`,
+      n = l[r].indent + 1;
+    const jaRevistado = [
+      { code: 111, indent: n, parameters: [2, "A", 0] },
+      { code: 101, indent: n + 1, parameters: ["", 0, 0, 2] },
+      {
+        code: 401,
+        indent: n + 1,
+        parameters: ["O morador não tem nada de valor."],
+      },
+      { code: 115, indent: n + 1, parameters: [] },
+      { code: 0, indent: n + 1, parameters: [] },
+      { code: 412, indent: n, parameters: [] },
+    ];
+    l[i].parameters[0] = LANCA_RITUALISTICA;
+    l.splice(r + 1, 0, ...jaRevistado);
+    ed.push(
+      { k: `${base}${i}/parameters/0`, por: String(LANCA_RITUALISTICA) },
+      { k: base + r, depois: jaRevistado.map((c) => "," + S(c)).join("") },
+    );
+    log.push(
+      `${MAPA_VILA} evento ${EV_MORADOR}: dá a Lança ritualística, e só uma vez`,
+    );
+  });
+  return ed;
+}
+
+function corpoDoCahara(o, log, f) {
+  const e = o.events[EV_CAHARA],
+    l = e && e.name === "cahara_npc" ? e.pages[0].list : [],
+    i = l.findIndex(
+      (c) => c.code === 401 && /Vestes de couro/.test(c.parameters[0]),
+    );
+  if (i < 0)
+    throw new Error(`${f} evento ${EV_CAHARA}: não é o corpo do Cahara`);
+  if (l.some((c) => c.code === 128 && c.parameters[0] === VESTES_COURO))
+    return [];
+  const c = {
+    code: 128,
+    indent: l[i].indent,
+    parameters: [VESTES_COURO, 0, 0, 1, false],
+  };
+  l.splice(i + 1, 0, c);
+  log.push(`${f} evento ${EV_CAHARA}: o corpo do Cahara dá as Vestes de couro`);
+  return [{ k: `events/${EV_CAHARA}/pages/0/list/${i}`, depois: "," + S(c) }];
+}
+
+function baus(o, log, f) {
+  const ed = [];
+  for (const id of BAUS[f]) {
+    const e = o.events[id];
+    if (!e || !/^chest1/.test(e.name))
+      throw new Error(`${f} evento ${id}: não é o baú esperado`);
+    e.pages.forEach((p, ip) =>
+      p.list.forEach((c, i) => {
+        const ant = p.list[i - 1];
+        if (c.code !== 128 || c.parameters[0] !== VESTES_COURO) return;
+        if (ant.code !== 401 || !/couro rígido/.test(ant.parameters[0])) return;
+        c.parameters[0] = COURO_RIGIDO;
+        ed.push({
+          k: `events/${id}/pages/${ip}/list/${i}/parameters/0`,
+          por: String(COURO_RIGIDO),
+        });
+        log.push(`${f} evento ${id}: o baú dá a Armadura de couro rígido`);
+      }),
+    );
+  }
+  return ed;
+}
+
+function estados(o, log) {
+  const e = o[GUARDA_BAIXA],
+    t = e.traits;
+  if (t.length !== 1 || t[0].code !== 12 || t[0].dataId !== 3) return [];
+  e.traits = [{ ...DANO_FISICO_RECEBIDO }];
+  log.push(`${e.name}: agora aumenta em 25% o dano físico recebido`);
+  return [{ k: `${GUARDA_BAIXA}/traits`, por: S(e.traits) }];
+}
+
+function batalhas(o, log) {
+  const ed = [];
+
+  const praga = o[PRAGA_MAIOR].pages.findIndex(
+    (p) =>
+      p.conditions.turnEnding &&
+      p.conditions.enemyValid &&
+      p.conditions.enemyIndex === 0,
+  );
+  if (praga < 0) throw new Error("Praga maior: página do tronco não achada");
+  const lp = o[PRAGA_MAIOR].pages[praga].list,
+    mata = lp.findIndex((c) => c.code === 331 && c.parameters[0] === -1);
+  if (mata < 0) throw new Error("Praga maior: comando que mata não achado");
+  if (!lp.some((c) => c.code === 122 && c.parameters[0] === V_TURNOS)) {
+    const c = {
+      code: 122,
+      indent: lp[mata].indent,
+      parameters: [V_TURNOS, V_TURNOS, 0, 0, 4],
+    };
+    lp.splice(mata + 1, 0, c);
+    ed.push({
+      k: `${PRAGA_MAIOR}/pages/${praga}/list/${mata}`,
+      depois: "," + S(c),
+    });
+    log.push("Praga maior: a luta termina quando o tronco morre");
+  }
+
+  for (const id of MAGOS_AMARELOS)
+    o[id].pages.forEach((p, ip) => {
+      const q = p.conditions;
+      if (!q.switchValid || q.switchId !== S_CONTRA_MAGIA) return;
+      p.list.forEach((c, i) => {
+        if (c.code !== 122 || c.parameters[0] !== V_TURNOS) return;
+        if (c.parameters[4] !== 1) return;
+        c.parameters[4] = 0;
+        ed.push({
+          k: `${id}/pages/${ip}/list/${i}/parameters/4`,
+          por: "0",
+        });
+        log.push(`Mago amarelo (tropa ${id}): a Contra-magia atrasa o ritual`);
+      });
+    });
+
+  // Trortur: a opção de entregar o Buckman também vale com ele escondido, desde
+  // que o jogador já o tenha encontrado na cela.
+  const bt = `${TRORTUR}/pages/0/list/`,
+    lt = o[TRORTUR].pages[0].list,
+    cond = lt.findIndex(
+      (c) =>
+        c.code === 111 &&
+        c.parameters[0] === 0 &&
+        c.parameters[1] === S_BUCKMAN_ESCONDIDO,
+    );
+  if (cond >= 0) {
+    const entrega = lt.findIndex(
+      (c) => c.code === 121 && c.parameters[0] === S_ENTREGAR_BUCKMAN,
+    );
+    if (entrega < 0) throw new Error("Trortur: entrega do Buckman não achada");
+    const script =
+      `!$gameSwitches.value(${S_BUCKMAN_ESCONDIDO}) || ` +
+      `${S(CONVERSAS_BUCKMAN)}.some(function (c) { ` +
+      `return $gameSelfSwitches.value([c[0], c[1], "A"]); })`;
+    const c = {
+      code: 121,
+      indent: lt[entrega].indent,
+      parameters: [S_BUCKMAN_ESCONDIDO, S_BUCKMAN_ESCONDIDO, 1],
+    };
+    lt[cond].parameters = [12, script];
+    lt.splice(entrega + 1, 0, c);
+    ed.push(
+      { k: `${bt}${cond}/parameters`, por: S([12, script]) },
+      { k: bt + entrega, depois: "," + S(c) },
+    );
+    log.push("Trortur: dá para entregar o Buckman encontrado na cela");
+  }
+
+  const doTalisma = (p) =>
+    p.conditions.switchValid && p.conditions.switchId === S_TALISMA;
+  const v = o[VALTEIL].pages;
+  if (!v.some(doTalisma)) {
+    const modelo = o[VESTIGIOS].pages.find(doTalisma);
+    if (!modelo) throw new Error("Vestígios: página do talismã não achada");
+    const nova = JSON.parse(S(modelo));
+    ed.push({
+      k: `${VALTEIL}/pages/${v.length - 1}`,
+      depois: "," + S(nova),
+    });
+    v.push(nova);
+    log.push("Valteil: o Talismã purificador interrompe a maldição");
+  }
+  return ed;
+}
+
+function moedaDoMatagal(o, log, f) {
+  const id = MOEDAS_MATAGAL[f],
+    p = o.events[id] && o.events[id].pages[1];
+  if (!p || !p.conditions.selfSwitchValid)
+    throw new Error(`${f} evento ${id}: não é a moeda esperada`);
+  if (!p.conditions.switch1Valid || p.conditions.switch1Id !== S_MOEDA_VILA)
+    return [];
+  p.conditions.switch1Valid = false;
+  log.push(`${f} evento ${id}: a Moeda da sorte só pode ser pega uma vez`);
+  return [{ k: `events/${id}/pages/1/conditions/switch1Valid`, por: "false" }];
+}
+
+function cenaDeGroGoroth(o, log, f) {
+  const p = o.events[EV_GRO_GOROTH] && o.events[EV_GRO_GOROTH].pages[1];
+  if (
+    !p ||
+    !p.list.some((c) => c.code === 129 && c.parameters[0] === NASHRAH)
+  )
+    throw new Error(`${f} evento ${EV_GRO_GOROTH}: não é a cena esperada`);
+  if (p.conditions.actorValid) return [];
+  p.conditions.actorValid = true;
+  p.conditions.actorId = NASHRAH;
+  log.push(`${f} evento ${EV_GRO_GOROTH}: a cena exige Nas'hrah no grupo`);
+  const base = `events/${EV_GRO_GOROTH}/pages/1/conditions/`;
+  return [
+    { k: base + "actorValid", por: "true" },
+    { k: base + "actorId", por: String(NASHRAH) },
+  ];
+}
+
+// Os passos forçados da cena podem ser pulados se o caminho estiver bloqueado.
+function cenaDoNosramus(o, log, f) {
+  const { nosramus, gatilhos } = CENA_NOSRAMUS[f],
+    ed = [];
+  for (const id of [nosramus, ...gatilhos]) {
+    const e = o.events[id];
+    if (!e || !S(e).includes(String(S_NOSRAMUS_VISTO)))
+      throw new Error(`${f} evento ${id}: não é a cena do Nosramus`);
+    const antes = ed.length;
+    e.pages.forEach((p, ip) =>
+      p.list.forEach((c, i) => {
+        if (c.code !== 205 || c.parameters[1].skippable) return;
+        c.parameters[1].skippable = true;
+        ed.push({
+          k: `events/${id}/pages/${ip}/list/${i}/parameters/1/skippable`,
+          por: "true",
+        });
+      }),
+    );
+    if (ed.length > antes)
+      log.push(`${f} evento ${id}: a cena do Nosramus não trava mais`);
+  }
+  return ed;
+}
+
+function portaDaCelaDoLegarde(o, log, f) {
+  const e = o.events[EV_GUARDA_ELITE],
+    ed = [];
+  if (!e || e.name !== "eliteguard1")
+    throw new Error(`${f} evento ${EV_GUARDA_ELITE}: não é o guarda de elite`);
+  e.pages.forEach((p, ip) => {
+    const l = p.list,
+      i = l.findIndex(
+        (c) => c.code === 121 && c.parameters[0] === S_GUARDA_ELITE_MORTO,
+      );
+    if (i < 0 || l[i + 1].code === 111) return;
+    const n = l[i].indent,
+      novos = FRENTE_DAS_CELAS.flatMap(([x, y, px, py]) => [
+        {
+          code: 111,
+          indent: n,
+          parameters: [12, `$gameMap.event(this.eventId()).pos(${x}, ${y})`],
+        },
+        { code: 203, indent: n + 1, parameters: [0, 0, px, py, 0] },
+        { code: 0, indent: n + 1, parameters: [] },
+        { code: 412, indent: n, parameters: [] },
+      ]);
+    l.splice(i + 1, 0, ...novos);
+    ed.push({
+      k: `events/${EV_GUARDA_ELITE}/pages/${ip}/list/${i}`,
+      depois: novos.map((c) => "," + S(c)).join(""),
+    });
+  });
+  if (ed.length)
+    log.push(
+      `${f} evento ${EV_GUARDA_ELITE}: o corpo do guarda não tapa mais as portas das celas`,
+    );
+  return ed;
+}
+
+// Para os mapas que têm mais de uma correção.
+const juntar =
+  (...fs) =>
+  (o, log, f) =>
+    fs.flatMap((corrigir) => corrigir(o, log, f));
+
+const CORRECOES = {
+  "Items.json": itens,
+  "Weapons.json": armas,
+  "States.json": estados,
+  "Troops.json": batalhas,
+  ...Object.fromEntries(MAPAS.map((f) => [f, mapa])),
+  [MAPA_INSETOS]: insetos,
+  ...Object.fromEntries(
+    Object.keys(GUARDAS_MOONLESS).map((f) => [f, guardasMoonless]),
+  ),
+  [MAPA_VILA]: moradorDaVila,
+  ...Object.fromEntries(
+    Object.keys(MOEDAS_MATAGAL).map((f) => [f, moedaDoMatagal]),
+  ),
+  [MAPA_GRO_GOROTH]: cenaDeGroGoroth,
+  [MAPA_CELA_LEGARDE]: portaDaCelaDoLegarde,
+  ...Object.fromEntries(
+    Object.keys(CENA_NOSRAMUS).map((f) => [
+      f,
+      MAPAS_CAHARA.includes(f)
+        ? juntar(corpoDoCahara, cenaDoNosramus)
+        : cenaDoNosramus,
+    ]),
+  ),
+  ...Object.fromEntries(Object.keys(BAUS).map((f) => [f, baus])),
+};
+
+const d = new Date(),
+  z = (n) => String(n).padStart(2, "0");
+const bdir = path.join(
+  RAIZ,
+  "backups",
+  `itens-${d.getFullYear()}${z(d.getMonth() + 1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}${z(d.getSeconds())}`,
+);
+const saidas = [];
+for (const [f, corrigir] of Object.entries(CORRECOES)) {
+  const p = path.join(DATA, f),
+    raw = fs.readFileSync(p, "utf8"),
+    o = JSON.parse(raw),
+    log = [];
+  const ed = corrigir(o, log, f);
+  if (!ed.length) continue;
+  log.forEach((x) => console.log(x));
+  const pos = trechos(
+    raw,
+    new Set(ed.flatMap((e) => (e.ate ? [e.k, e.ate] : [e.k]))),
+  );
+  const cortes = ed
+    .map((e) => {
+      const [a, b] = pos.get(e.k);
+      return e.por !== undefined
+        ? [a, b, e.por]
+        : e.ate
+          ? [b, pos.get(e.ate)[1], ""]
+          : [b, b, e.depois];
+    })
+    .sort((x, y) => y[0] - x[0]);
+  let novo = raw;
+  for (const [a, b, t] of cortes) novo = novo.slice(0, a) + t + novo.slice(b);
+  if (S(JSON.parse(novo)) !== S(o))
+    throw new Error(
+      f + ": o resultado não bate com o esperado, nada foi gravado",
+    );
+  saidas.push([f, p, raw, novo]);
+}
+console.log(`\n${saidas.length} arquivo(s) a gravar.`);
+if (gravar && saidas.length) {
+  fs.mkdirSync(bdir, { recursive: true });
+  for (const [f, , raw] of saidas) fs.writeFileSync(path.join(bdir, f), raw);
+  for (const [, p, , novo] of saidas) fs.writeFileSync(p, novo);
+  console.log("Gravado. Backup em " + bdir);
+} else if (!gravar) console.log("Simulação: nada foi gravado.");
