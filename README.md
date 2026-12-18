@@ -49,7 +49,7 @@ Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade do
 | **Tradução PT-BR** | Todos os diálogos, escolhas, itens, habilidades, armas, armaduras, estados, inimigos, menus e termos do sistema. |
 | **Revisão completa** | Cerca de 96 mil textos revisados por mim, com uso de ferramentas como o LanguageTool, e algumas funcionalidades próprias de checagem de erro. Veja [Revisão de texto](#revisão-de-texto). |
 | **Menus dos plugins** | Todos os textos de menu foram traduzidos. |
-| **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas do Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões do Hexen) foram refeitas já no tamanho 1280x720, com o texto em português, e também no tamanho original para a opção de resolução original. |
+| **Imagens traduzidas** | 85 imagens com texto: títulos de dia e de andar, telas da Hexen, "Tempo esgotado", tela de título e animações (insetos, miasma). As que o widescreen também alterava (finais, aviso inicial, descrições de classe e 4 botões da Hexen) foram refeitas já no tamanho 1280x720, com o texto em português, e também no tamanho original para a opção de resolução original. |
 | **Tela de dificuldade** | Nomes e descrições traduzidos: *Medo & Fome*, *Terror & Privação*, *Modo difícil* e *[Noites na Masmorra]* (o modo secreto, que estava em inglês). O título da janela continua *Fear & Hunger*. Os nomes que liberam o modo secreto também funcionam em português: *Aluno*, *Aluna* ou *Estudante*, com a primeira letra maiúscula (os em inglês continuam valendo). |
 | **Widescreen 1280x720** | Mod de widescreen integrado, com as posições que ele deixava erradas corrigidas, e bordas suaves nos mapas menores que a tela. Veja [Widescreen](#widescreen-o-que-foi-corrigido). |
 | **Opção de resolução** | Em *Opções → Geral → Resolução* (e agora também na tela inicial): 1280x720, 1280x800 (telas 16:10, como a do Steam Deck) ou a tela original de 816x624. Veja [Opção de resolução](#opção-de-resolução). |
@@ -310,7 +310,7 @@ Os das receitas e o da lista de amaldiçoar armas vieram da tradução; os outro
 
 - **Amaldiçoar armas**: a lista confundia as armas. Uma que você tinha podia aparecer como `????`, bloqueada, e várias que você não tinha ficavam liberadas. Agora só aparecem as que você tem.
 - **Traje de guarda**: a receita pedia 2 Peles pálidas, como a do Traje de carniçal. Agora pede 2 Peles de guarda.
-- **Pele de guarda**: ao esfolar os Guardas Moonless, os Anjos brancos e o Isaiah, o texto dizia Pele pálida, mas o item recebido era a Pele de guarda. O texto foi corrigido, e o item continua o mesmo.
+- **Pele de guarda**: ao esfolar os Guardas Moonless, os Anjos brancos e o Isayah, o texto dizia Pele pálida, mas o item recebido era a Pele de guarda. O texto foi corrigido, e o item continua o mesmo.
 - **Itens infinitos em pontos invisíveis**: quatro pontos sem nenhuma indicação davam itens sem limite. Parecem sobras de teste: uma Torta de carne a cada passo na sala ao lado do lago da Cobra-salmão (nível 5, em duas versões do mapa), 5 Sementes pequenas por vez ao lado da plantação (nível 6) e um Frasco explosivo por vez no Quintal (nível 1). Agora não dão nada. O que você já pegou continua no inventário.
 
 ### Correções do grupo e de personagens

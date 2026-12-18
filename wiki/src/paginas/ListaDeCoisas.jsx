@@ -6,7 +6,7 @@ import { gruposDaSecao, paginaEm } from '../wiki.js';
 const INTRO = {
   itens: ['Tudo o que cabe na bolsa. Os nomes e as descrições são os do jogo com o [[O patch em português|patch em português]]. Os textos dos livros estão em [[Livros e cartas]].'],
   equipamentos: ['Armas, armaduras, escudos e acessórios. Algumas armas também existem em versão amaldiçoada, com o mesmo ícone.', 'As almas dos chefes são usadas como acessório.'],
-  habilidades: ['Aprendidas no [[Hexen]], em pergaminhos, com personagens ou pedidas no [[Pergaminho vazio|pergaminho vazio]]. Magias gastam mente.'],
+  habilidades: ['Aprendidas na [[Hexen]], em pergaminhos, com personagens ou pedidas no [[Pergaminho vazio|pergaminho vazio]]. Magias gastam mente.'],
 };
 
 export default function ListaDeCoisas({ secao }) {

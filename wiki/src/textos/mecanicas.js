@@ -63,7 +63,7 @@ export const MECANICAS = [
     nome: "Estados",
     icones: [160, 136, 162, 154],
     texto: [
-      "Sangramento, veneno, infecção, fraturas: quase tudo nas masmorras deixa marcas, e muitas matam depois da luta.",
+      "Sangramento, veneno, infecção, fraturas: quase tudo nas masmorras deixa marcas. Sangramento e veneno comum só tiram corpo durante a batalha e param em 1 de vida, mas uma infecção sem tratamento mata depois da luta.",
       "A lista com os ícones e os remédios está no fim desta página.",
     ],
   },
@@ -150,7 +150,7 @@ export const MECANICAS = [
     nome: "Batalha por partes do corpo",
     img: "mecanica/batalha",
     texto: [
-      "Todo inimigo é dividido em partes. Sem um braço, ele perde os ataques daquele braço; sem a cabeça, morre. Ela quase não tem vida, mas desvia de mais da metade dos golpes. O mesmo vale para você: braços e pernas perdidos não crescem de volta.",
+      "Todo inimigo é dividido em partes. Sem um braço, ele perde os ataques daquele braço; sem a cabeça, quase todos morrem (veja as exceções em [[Último suspiro]]). A cabeça quase não tem vida, mas desvia de mais da metade dos golpes. O mesmo vale para você: braços e pernas perdidos não crescem de volta.",
       "Batalhas não dão experiência. Só o que você encontra vale a luta, então evitar combate quase sempre é bom negócio.",
     ],
   },
@@ -168,8 +168,8 @@ export const MECANICAS = [
     id: "rituais",
     nome: "Rituais e afinidade",
     texto: [
-      "Nos círculos ritualísticos, rezas e rituais aumentam a afinidade com um deus. Os livros de cada deus mostram como. A afinidade libera magias no [[Hexen]].",
-      "A [[Pedra da alma]] captura a alma de um cadáver e vira [[Alma menor]], a moeda do Hexen.",
+      "Nos círculos ritualísticos, rezas e rituais aumentam a afinidade com um deus. Os livros de cada deus mostram como. A afinidade libera magias na [[Hexen]].",
+      "A [[Pedra da alma]] captura a alma de um cadáver e vira [[Alma menor]], a moeda da Hexen.",
     ],
   },
   {

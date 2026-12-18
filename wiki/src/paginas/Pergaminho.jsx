@@ -32,7 +32,7 @@ export default function Pergaminho() {
           <span>Conceda para itens, ensine para habilidades.</span>
         </li>
         <li>
-          <Tecla>FLECHA</Tecla> ou <Tecla>CORRIDA</Tecla>
+          <Tecla>FLECHA DE FERRO</Tecla> ou <Tecla>CORRIDA</Tecla>
           <span>Item ou habilidade.</span>
         </li>
       </ol>

@@ -33,7 +33,7 @@ export const EFEITOS = {
     "Permite pedir um item ou uma habilidade. Precisa de uma pena",
   Pena: "Serve para escrever no pergaminho vazio",
   "Pedra da alma": "Captura a alma de um cadáver",
-  "Alma menor": "Gasta para aprender habilidades no Hexen",
+  "Alma menor": "Gasta para aprender habilidades na Hexen",
   "Moeda da sorte": "Melhora suas chances no cara ou coroa",
   "Serra de osso": "Amputa um membro infeccionado",
   Gazua: "Abre fechaduras. Exige Arrombamento",

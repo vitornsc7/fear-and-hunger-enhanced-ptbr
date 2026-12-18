@@ -29,11 +29,11 @@ export const PATCH = [
   ],
   [
     "Último suspiro",
-    "Essa mecânica foi reformulada para funcionar de maneira mais consistente: agora, quando um inimigo que sobrevive apenas com a cabeça morre após sofrer danos em outra parte do corpo, será exibida a mensagem: '(Inimigo) dá seu último suspiro...'. Ao decapitar um inimigo que sobrevive apenas com a cabeça (ou as cabeças), ele não poderá mais ativar o [[Último suspiro]]. ",
+    "Arrancar a cabeça mata o inimigo na hora, sem um último ataque. Se ele morrer de outro jeito, como pelo tronco, e ainda puder agir, o jogo avisa antes do golpe: '(Inimigo) dá seu último suspiro...'. Alguns, como o [[Prisioneiro]] e o [[Homem sangrento]], continuam lutando sem a cabeça. Veja [[Último suspiro]].",
   ],
   [
     "Efeitos de filtro",
-    "Os filtros na tela se ajustam as diferentes resoluções. Uma correção em cima do mod de widescreen original.",
+    "A opção Efeitos de Filtro, que não fazia nada nas primeiras versões do patch, agora funciona. Os efeitos também ficam centralizados nas resoluções widescreen. Ela vem desligada: ative em Opções → Geral.",
   ],
   ["Áudio", "Inclui os 433 arquivos do Audio Fix Mod."],
   [

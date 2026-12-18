@@ -12,7 +12,7 @@ const NOVOS = [['Francóis', 'a dominação'], ['Valteil', 'o esclarecimento'], 
 
 export function Deuses() {
   return (
-    <Pagina titulo="Deuses" intro={['Há dois tipos de divindade. Os **deuses antigos** criaram o mundo e foram embora, deixando vestígios e magias. Os **novos deuses** foram humanos que ascenderam.', 'Ter afinidade com um deus antigo libera magias no [[Hexen]].']}>
+    <Pagina titulo="Deuses" intro={['Há dois tipos de divindade. Os **deuses antigos** criaram o mundo e foram embora, deixando vestígios e magias. Os **novos deuses** foram humanos que ascenderam.', 'Ter afinidade com um deus antigo libera magias na [[Hexen]].']}>
       <h2>Deuses antigos</h2>
       <Opcoes itens={deuses.map(d => ({ endereco: d.endereco, icone: d.icone, titulo: d.nome, texto: d.sub }))} />
       <h2>Novos deuses</h2>

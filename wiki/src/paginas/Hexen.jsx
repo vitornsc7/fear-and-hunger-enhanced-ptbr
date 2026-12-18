@@ -6,7 +6,7 @@ import { agrupar } from '../texto.js';
 
 const RAMOS = { 'Alma infinita': 'Ramo de Cahara', 'Alma de dominação': 'Ramo de D\'arce', 'Alma atormentada': 'Ramo de Ragnvaldr', 'Alma esclarecida': 'Ramo de Enki', Profundezas: 'Deus das Profundezas' };
 const INTRO = [
-  'O Hexen é a mesa onde você troca [[Alma menor|almas menores]] por habilidades. Cada uma custa **1 alma menor**.',
+  'A Hexen é a mesa onde você troca [[Alma menor|almas menores]] por habilidades. Cada uma custa **1 alma menor**.',
   'Cada ramo pede uma condição. Os ramos de magia exigem **afinidade** com um deus antigo, ganha em rituais. Os ramos de técnica exigem uma das quatro **grandes almas**. Dentro do ramo, algumas habilidades só abrem depois de outra.',
   'Cada protagonista já começa com o próprio ramo de técnicas aberto: [[Cahara]] tem a [[Alma infinita]], [[D\'arce]] a [[Alma de dominação]], [[Enki]] a [[Alma esclarecida]] e [[Ragnvaldr]] a [[Alma atormentada]]. Para abrir os outros, consiga a alma que falta: abra a página de cada uma para ver onde.',
 ];
