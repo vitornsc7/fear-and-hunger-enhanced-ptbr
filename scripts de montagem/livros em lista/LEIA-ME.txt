@@ -6,7 +6,7 @@ Azul + azul = Cura / maior Pó branco..."). O correcoes.json devolve um item por
 mudar as palavras, em todas as resoluções:
 
   - Alquemila I, II e III (receitas);
-  - Livro da Anathomia (sintomas e ícones);
+  - Livro da Anatomia (sintomas e ícones);
   - Livro dos medos (fobias);
   - Poemas de amor e tormento (versos).
 

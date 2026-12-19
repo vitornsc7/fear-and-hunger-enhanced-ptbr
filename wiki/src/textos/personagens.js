@@ -75,7 +75,7 @@ export const PERSONAGENS = [
     pergunta: "Ragnvaldr",
     texto: [
       "Caçador de Oldegård, o reino do norte. Seu povo foi atacado pelos homens de [[Le'garde]], e ele quer vingança.",
-      "Começa com [[Grito de Guerra]].",
+      "Começa com [[Grito de guerra]].",
     ],
     inicio: [
       "**Arma:** [[Arco curto]] com 5 flechas ou [[Machado]] com escudo.",

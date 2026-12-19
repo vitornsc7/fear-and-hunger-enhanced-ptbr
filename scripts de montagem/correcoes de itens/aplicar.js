@@ -73,6 +73,17 @@ const MAPA_CELA_LEGARDE = "Map024.json",
     [59, 25, 60, 25],
     [67, 25, 68, 25],
   ];
+
+const PERNAS_TROCADAS = [
+    [45, 8, [613, 614], [621, 622]],
+    [118, 6, [1850, 1851], [1856, 1857]],
+    [128, 8, [1856, 1857], [1862, 1863]],
+    [143, 6, [2203, 2208], [2201, 2202]],
+  ],
+  PERNAS_DA_PRAGA = [191, 8, [18, 19], [3, 4]],
+  HABITANTE_FEMEA = 42,
+  PARTES_DA_HABITANTE = { 1: 0, 2: 1, 3: 2, 4: 3, 6: 5 },
+  DESEQUILIBRIO = 62;
 const ALMA_ANCIA = 130,
   PELE_DE_GUARDA = 45,
   PELE_PALIDA = 46,
@@ -80,7 +91,6 @@ const ALMA_ANCIA = 130,
 const SANGRAMENTO_E_VENENO = [5, 17];
 const AMALDICOAR_ARMAS = 193,
   ARMAS_AMALDICOAVEIS = 18;
-// Textos do sistema que tratavam todo mundo no masculino, e o nome do atributo.
 const TEXTOS_DO_SISTEMA = {
   "params/2": ["Atacar", "Ataque"],
   "messages/victory": ["%1 foi vitorioso!", "%1 venceu!"],
@@ -89,14 +99,14 @@ const TEXTOS_DO_SISTEMA = {
   "messages/actorDrain": ["%1 foi drenado de %2 %3!", "%1 perdeu %2 %3!"],
   "messages/enemyDrain": ["%1 foi drenado de %2 %3!", "%1 perdeu %2 %3!"],
 };
-// Eventos invisíveis, sem texto, que davam o item a cada vez: [evento, item].
+
 const ITENS_INFINITOS = {
   "Map009.json": [87, 79],
   "Map011.json": [375, 14],
   "Map016.json": [311, 117],
   "Map184.json": [375, 14],
 };
-// Escadas de Ma'habre que levavam para dentro da parede: evento -> [x errado, x certo].
+
 const ESCADAS = {
   "Map102.json": { 22: [27, 28], 93: [30, 29] },
   "Map103.json": { 40: [46, 47], 44: [49, 48] },
@@ -114,20 +124,69 @@ const NOMES = {
     50: ["Pecado Azul Amaldiçoada", "Pecado Azul amaldiçoado"],
   },
 };
-// O mesmo nome escrito de duas formas: fica a mais usada no jogo.
+
 const GRAFIA = [
     ["Cobra-Salmão", "Cobra-salmão"],
     ["Mãe das Cavernas", "Mãe das cavernas"],
     ["Torta de Carne podre", "Torta de carne podre"],
     ["Pecado azul", "Pecado Azul"],
+    ["Grito de Guerra", "Grito de guerra"],
+    // Não é só grafia: é a habilidade 66, que tinha outro nome em duas mensagens.
+    ["Postura sagaz", "Ataque ágil"],
   ],
   ARQUIVOS_GRAFIA = [
     "Armors.json",
     "CommonEvents.json",
     "Items.json",
     "Skills.json",
+  ],
+  MAPAS_GRAFIA = [
+    "Map001.json",
+    "Map011.json",
+    "Map031.json",
+    "Map039.json",
+    "Map053.json",
+    "Map073.json",
+    "Map177.json",
+    "Map181.json",
+    "Map184.json",
   ];
-// Corpos que dão a Pele de guarda, mas o texto dizia Pele pálida.
+
+const NOMES_DOS_FRASCOS = [
+    [
+      "Você ordenhou \\c[2]muco amarelo\\c[0] do seio!",
+      33,
+      "Você ordenhou muco amarelo do seio e obteve um \\c[2]Frasco amarelo\\c[0]!",
+    ],
+    [
+      "Você ordenhou \\c[2]Muco amarelo\\c[0] do peito!",
+      33,
+      "Você ordenhou muco amarelo do seio e obteve um \\c[2]Frasco amarelo\\c[0]!",
+    ],
+    ["\\c[2]Muco amarelo\\c[0] obtido!", 33, "Obteve \\c[2]Frasco amarelo\\c[0]!"],
+    ["Obteve \\c[2]Líquido preto\\c[0]!", 11, "Obteve \\c[2]Frasco preto\\c[0]!"],
+    [
+      "Você encontra um frasco de \\c[2]Líquido azul\\c[0]!",
+      28,
+      "Você encontra um \\c[2]Frasco azul\\c[0]!",
+    ],
+  ],
+  MAPAS_FRASCOS = [
+    "Map001.json",
+    "Map008.json",
+    "Map029.json",
+    "Map038.json",
+    "Map051.json",
+    "Map104.json",
+    "Map116.json",
+    "Map132.json",
+    "Map143.json",
+    "Map165.json",
+    "Map171.json",
+    "Map177.json",
+    "Map183.json",
+  ];
+
 const MAPAS_PELE = [
   "Map016.json",
   "Map065.json",
@@ -510,7 +569,7 @@ function estados(o, log) {
     log.push(`${e.name}: agora aumenta em 25% o dano físico recebido`);
     ed.push({ k: `${GUARDA_BAIXA}/traits`, por: S(e.traits) });
   }
-  // Sobra do mod do Frapollo: "max" não existe e dava erro a cada turno.
+
   for (const id of SANGRAMENTO_E_VENENO) {
     const nota = o[id].note.replace(/^max\(1, user\.hp.*\r?\n/m, "");
     if (nota === o[id].note) continue;
@@ -521,8 +580,97 @@ function estados(o, log) {
   return ed;
 }
 
+function perdaDeEquilibrio(o, log) {
+  const ed = [],
+    troca = (k, obj, i, v) => {
+      obj[i] = v;
+      ed.push({ k: `${k}/${i}`, por: S(v) });
+    };
+  const condicoes = (t, p) => {
+    const l = o[t].pages[p].list,
+      i = l.findIndex(
+        (c) =>
+          c.code === 333 &&
+          c.parameters[1] === 0 &&
+          c.parameters[2] === DESEQUILIBRIO,
+      );
+    if (i < 2 || l[i - 1].code !== 111 || l[i - 2].code !== 111)
+      throw new Error(`Tropa ${t}: perda de equilíbrio não achada`);
+    return [i - 2, i - 1];
+  };
+  for (const [t, p, errados, certos] of PERNAS_TROCADAS) {
+    let mudou = false;
+    condicoes(t, p).forEach((i, n) => {
+      const c = o[t].pages[p].list[i];
+      if (c.parameters[1] === certos[n]) return;
+      if (c.parameters[1] !== errados[n])
+        throw new Error(`Tropa ${t}: interruptor inesperado`);
+      troca(`${t}/pages/${p}/list/${i}/parameters`, c.parameters, 1, certos[n]);
+      mudou = true;
+    });
+    if (mudou)
+      log.push(`${o[t].name}: perde o equilíbrio pelas próprias pernas`);
+  }
+  {
+    const [t, p, errados, certos] = PERNAS_DA_PRAGA;
+    let mudou = false;
+    condicoes(t, p).forEach((i, n) => {
+      const c = o[t].pages[p].list[i];
+      if (c.parameters[0] === 5) return;
+      if (c.parameters[1] !== errados[n])
+        throw new Error(`Tropa ${t}: interruptor inesperado`);
+      troca(`${t}/pages/${p}/list/${i}`, c, "parameters", [5, certos[n], 1, 1]);
+      mudou = true;
+    });
+    if (mudou) log.push("Praga maior: não usa mais as pernas de um guarda");
+  }
+  let mudou = false;
+  const ph = o[HABITANTE_FEMEA].pages,
+    posicao = ({ code, parameters: a }) =>
+      code === 333 && a[1] === 0 && a[2] === 1
+        ? 0
+        : code === 111 && a[0] === 5 && a[2] === 1 && a[3] === 1
+          ? 1
+          : -1;
+  if (ph[5].list.some((c) => posicao(c) === 0 && c.parameters[0] === 6))
+    for (const ip of [5, 6])
+      ph[ip].list.forEach((c, i) => {
+        const q = posicao(c);
+        if (q < 0) return;
+        const novo = PARTES_DA_HABITANTE[c.parameters[q]];
+        if (novo === undefined)
+          throw new Error(`Tropa ${HABITANTE_FEMEA}: parte inesperada`);
+        const k = `${HABITANTE_FEMEA}/pages/${ip}/list/${i}/parameters`;
+        troca(k, c.parameters, q, novo);
+        mudou = true;
+      });
+  ph.forEach((p, ip) =>
+    p.list.forEach((c, i) => {
+      const a = c.parameters,
+        k = `${HABITANTE_FEMEA}/pages/${ip}/list/${i}/parameters`;
+      if (c.code === 333 && a[2] === DESEQUILIBRIO && a[0] === 0)
+        troca(k, a, 0, 6);
+      else if (
+        c.code === 111 &&
+        a[0] === 5 &&
+        a[1] === 0 &&
+        a[2] === 1 &&
+        a[3] === DESEQUILIBRIO
+      )
+        troca(k, a, 1, 6);
+      else return;
+      mudou = true;
+    }),
+  );
+  if (mudou)
+    log.push(
+      "Habitante das cavernas (tropa 42): cada corte conta para a parte certa",
+    );
+  return ed;
+}
+
 function batalhas(o, log) {
-  const ed = [];
+  const ed = perdaDeEquilibrio(o, log);
 
   const praga = o[PRAGA_MAIOR].pages.findIndex(
     (p) =>
@@ -564,8 +712,6 @@ function batalhas(o, log) {
       });
     });
 
-  // Trortur: a opção de entregar o Buckman também vale com ele escondido, desde
-  // que o jogador já o tenha encontrado na cela.
   const bt = `${TRORTUR}/pages/0/list/`,
     lt = o[TRORTUR].pages[0].list,
     cond = lt.findIndex(
@@ -644,7 +790,6 @@ function cenaDeGroGoroth(o, log, f) {
   ];
 }
 
-// Os passos forçados da cena podem ser pulados se o caminho estiver bloqueado.
 function cenaDoNosramus(o, log, f) {
   const { nosramus, gatilhos } = CENA_NOSRAMUS[f],
     ed = [];
@@ -764,11 +909,38 @@ function grafia(o, log, f) {
       }
     }
   })(o, "");
-  if (ed.length) log.push(`${f}: ${ed.length} nome(s) com maiúscula padronizada`);
+  if (ed.length) log.push(`${f}: ${ed.length} nome(s) padronizado(s)`);
   return ed;
 }
 
-// Para os mapas que têm mais de uma correção.
+function nomesDosFrascos(o, log, f) {
+  const ed = [];
+  o.events.forEach((e, id) => {
+    if (!e) return;
+    e.pages.forEach((p, ip) =>
+      p.list.forEach((c, i) => {
+        if (c.code !== 401) return;
+        const troca = NOMES_DOS_FRASCOS.find(([de]) => de === c.parameters[0]);
+        if (!troca) return;
+        const [, item, para] = troca;
+        if (
+          !p.list
+            .slice(Math.max(0, i - 4), i + 5)
+            .some((x) => x.code === 126 && x.parameters[0] === item)
+        )
+          throw new Error(`${f} evento ${id}: o frasco do texto não é entregue`);
+        c.parameters[0] = para;
+        ed.push({
+          k: `events/${id}/pages/${ip}/list/${i}/parameters/0`,
+          por: S(para),
+        });
+      }),
+    );
+  });
+  if (ed.length) log.push(`${f}: ${ed.length} texto(s) com o nome certo do frasco`);
+  return ed;
+}
+
 const juntar =
   (...fs) =>
   (o, log, f) =>
@@ -803,19 +975,19 @@ const CORRECOES = {
   ),
   ...Object.fromEntries(Object.keys(BAUS).map((f) => [f, baus])),
 };
-// Primeiro o texto da pele, que não muda a posição dos comandos.
+
 for (const f of MAPAS_PELE)
   CORRECOES[f] = CORRECOES[f] ? juntar(textoDaPele, CORRECOES[f]) : textoDaPele;
 
-// Só mudam valores no lugar, sem mexer na posição dos comandos dos outros.
 for (const [lista, corrigir] of [
   [Object.keys(ITENS_INFINITOS), itemInfinito],
   [Object.keys(ESCADAS), escadas],
   [Object.keys(NOMES), nomes],
+  [MAPAS_FRASCOS, nomesDosFrascos],
+  [MAPAS_GRAFIA, grafia],
 ])
   for (const f of lista)
     CORRECOES[f] = CORRECOES[f] ? juntar(corrigir, CORRECOES[f]) : corrigir;
-// A grafia vem por último: olha o texto já corrigido.
 for (const f of ARQUIVOS_GRAFIA)
   CORRECOES[f] = CORRECOES[f] ? juntar(CORRECOES[f], grafia) : grafia;
 

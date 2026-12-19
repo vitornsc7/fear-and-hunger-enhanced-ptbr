@@ -1,0 +1,14 @@
+{
+    "name": "Fear and Hunger PT-BR",
+    "main": "www/index.html",
+    "inject_js_start": "ptbr_janela.js",
+    "js-flags": "--expose-gc",
+    "window": {
+        "title": "",
+        "toolbar": false,
+        "width": 1280,
+        "height": 720,
+        "show": false,
+        "icon": "www/icon/icon.png"
+    }
+}

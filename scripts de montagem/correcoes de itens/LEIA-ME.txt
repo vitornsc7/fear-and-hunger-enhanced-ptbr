@@ -82,6 +82,15 @@ amaldiçoar armas vieram da tradução; os outros já estavam no jogo:
   - Nomes: inimigos 32 (Mago degolado) e 352 (Aranha das cavernas) estavam em inglês; armas
     39, 47 e 50 tinham gênero ou maiúscula errada; "Cobra-salmão", "Mãe das cavernas",
     "Torta de carne podre" e "Pecado Azul" agora são escritos sempre do mesmo jeito.
+  - Perda de equilíbrio (tropas 45, 118, 128 e 143): os guardas olhavam as pernas de outro
+    guarda, e o alerta não aparecia no fim do turno (118 e 143) ou ao reencontrar o inimigo
+    (45 e 128). A Praga maior (191) olhava as pernas do primeiro guarda do jogo.
+  - Habitante das cavernas (tropa 42): cada corte contava para outra parte do corpo.
+  - Habilidades: "Grito de Guerra" -> "Grito de guerra", e "Postura sagaz" -> "Ataque ágil"
+    em duas mensagens que ensinam essa habilidade (a 66).
+  - Nomes dos frascos: 51 textos de 13 mapas diziam "Muco amarelo", "Líquido preto" ou
+    "Líquido azul", mas o item era o Frasco amarelo, o Frasco preto ou o Frasco azul. Só o
+    texto mudou. A substância continua "muco amarelo", sem cor.
   - Textos do sistema: "foi drenado de" -> "perdeu", que serve para qualquer personagem.
 
 Como usar

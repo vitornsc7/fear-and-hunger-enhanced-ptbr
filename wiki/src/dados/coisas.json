@@ -79,7 +79,7 @@
         "Você se lembra de como a voz te ensinava habilidades para um dia se vingar das injustiças da sua criação.",
         "Você já adquiriu tudo de sua linhagem familiar.",
         "Você se lembra de Contra-ataque!",
-        "Você se lembra de Postura sagaz!",
+        "Você se lembra de Ataque ágil!",
         "Você já adquiriu tudo de sua linhagem familiar.",
         "Você se lembra de Ataque ágil!",
         "Você se lembra de Contra-ataque!",
@@ -2896,9 +2896,9 @@
   {
     "id": "item:136",
     "tipo": "item",
-    "nome": "Anathomia",
+    "nome": "Anatomia",
     "en": "Anathomia",
-    "endereco": "itens/anathomia",
+    "endereco": "itens/anatomia",
     "grupo": "Livros e cartas",
     "icone": 121,
     "descricao": "O livro de conhecimento coletado na área da ciência médica.",
@@ -2906,7 +2906,7 @@
     "livro": {
       "imagem": "book_anathomia",
       "texto": [
-        "O livro da ciência medicinal - O livro da Anathomia. Conhecimentos reunidos por Homer da Abissônia.",
+        "O livro da ciência medicinal - O livro da Anatomia. Conhecimentos reunidos por Homer da Abissônia.",
         "Sintomas - Efeitos: §164§ - Confusão ou concussão §162§ - Fratura ou ossos quebrados §160§ - Sangramentos",
         "Sintomas - Efeitos: §161§ - Envenenamento §154§ - Vermes parasitários de intestino §153§ - Paralisia momentânea",
         "Sintomas - Efeitos: §152§ - Ferimento infectado no braço §136§ - Ferimento infectado na perna §129§ - Cegueira ou outro trauma ocular",
@@ -6128,7 +6128,7 @@
   {
     "id": "habilidade:283",
     "tipo": "habilidade",
-    "nome": "Grito de Guerra",
+    "nome": "Grito de guerra",
     "en": "War cry",
     "endereco": "habilidades/grito-de-guerra",
     "grupo": "Técnicas",

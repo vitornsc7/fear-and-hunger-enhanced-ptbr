@@ -1965,7 +1965,7 @@
     "Você encontra um \\c[2]Anathomia\\c[0]!"
    ],
    "sug": [
-    "Você encontra \\c[2]Anathomia\\c[0]!"
+    "Você encontra \\c[2]Anatomia\\c[0]!"
    ],
    "tipo": "Erro",
    "motivo": "Artigo indefinido sobra antes do título do livro.",
@@ -4914,7 +4914,7 @@
     "Conhecimento coletado de Homer da Abyssonia.\""
    ],
    "sug": [
-    "\"O livro da ciência medicinal - O livro da Anathomia.",
+    "\"O livro da ciência medicinal - O livro da Anatomia.",
     "Conhecimentos reunidos por Homer da Abissônia.\""
    ],
    "tipo": "Sentido",

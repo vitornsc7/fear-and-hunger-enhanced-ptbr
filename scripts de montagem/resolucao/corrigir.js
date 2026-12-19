@@ -41,6 +41,7 @@ function arquivosOriginais(www) {
     const relOrig = 'img/' + pasta + '/' + nome + '.rpgmvp';
     const traduzida = path.join(PRONTAS, pasta, nome + '.png');
     const f = fonte(relOrig);
+    if (!f && !fs.existsSync(traduzida) && fs.existsSync(path.join(www, 'img/original', pasta, nome + '.rpgmvp'))) continue; // já instalada
     if (!f && !fs.existsSync(traduzida)) throw new Error('Sem fonte para ' + relOrig + ' (falta ' + BACKUP_ORIGINAL + ')');
     let conteudo;
     if (fs.existsSync(traduzida)) {
@@ -50,6 +51,7 @@ function arquivosOriginais(www) {
     lista.push(['img/original/' + pasta + '/' + nome + '.rpgmvp', conteudo, fs.existsSync(traduzida)]);
   }
   const video = [path.join(BACKUP_ORIGINAL, 'movies/intro.webm'), path.join(PACOTE, 'movies/intro_original.webm')].find(f => fs.existsSync(f));
+  if (!video && fs.existsSync(path.join(www, 'movies/intro_original.webm'))) return lista;
   if (!video) throw new Error('Sem o vídeo original intro.webm (falta ' + BACKUP_ORIGINAL + ')');
   lista.push(['movies/intro_original.webm', fs.readFileSync(video), false]);
   return lista;
@@ -80,6 +82,15 @@ function pluginsJs(s, log) {
   return [s, n];
 }
 
+// Janela que já aparece em tela cheia e preta. Fica ao lado do Game.exe, fora da pasta www.
+// O FPS boost troca o NW.js do jogo por um mais novo e tem o seu próprio package.json. Os dois
+// não podem usar o mesmo "name": o NW.js original dá "erro de perfil" se o perfil for do novo.
+function arquivosNw(pastaJogo) {
+  const original = fs.existsSync(path.join(pastaJogo, 'natives_blob.bin')); // só existe no NW.js antigo
+  return [['package.json', original ? 'package.json' : 'package.fpsboost.json'], ['ptbr_janela.js', 'ptbr_janela.js']]
+    .map(([destino, fonte]) => [destino, fs.readFileSync(path.join(__dirname, fonte)), fonte]);
+}
+
 let total = 0;
 for (const [nome, www] of DESTINOS) {
   const log = [], muda = [];
@@ -96,12 +107,18 @@ for (const [nome, www] of DESTINOS) {
     }
     if (n) log.push('  img/original + movies/intro_original.webm: ' + n + ' arquivo(s) do modo Original (' + t + ' traduzidos)');
   }
+  if (nome === 'jogo') {
+    for (const [destino, novo, fonte] of arquivosNw(path.dirname(www))) {
+      const f = path.join(www, '..', destino);
+      if (!fs.existsSync(f) || !fs.readFileSync(f).equals(novo)) { log.push('  ../' + destino + ': de ' + fonte); muda.push(['../' + destino, novo]); }
+    }
+  }
   console.log(`[${nome}] ${www}`);
   console.log(log.length ? log.join('\n') : '  nada a mudar (já instalado)');
   if (gravar && muda.length) {
     const bkDir = path.join(__dirname, 'backups', stamp, nome);
     for (const [rel, conteudo] of muda) {
-      const f = path.join(www, rel), bk = path.join(bkDir, rel);
+      const f = path.join(www, rel), bk = path.join(bkDir, rel.replace('../', ''));
       if (fs.existsSync(f)) { fs.mkdirSync(path.dirname(bk), { recursive: true }); fs.copyFileSync(f, bk); }
       fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, conteudo);
     }

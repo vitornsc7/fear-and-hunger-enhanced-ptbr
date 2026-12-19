@@ -1,0 +1,15 @@
+{
+    "name": "Sonnade Mods",
+    "main": "www/index.html",
+    "inject_js_start": "ptbr_janela.js",
+    "chromium-args": "--ignore-gpu-blocklist --enable-gpu-rasterization --force-device-scale-factor=1",
+    "js-flags": "--expose-gc --max-old-space-size=2048 --gc-interval=200",
+    "window": {
+        "title": "",
+        "toolbar": false,
+        "width": 1280,
+        "height": 720,
+        "show": false,
+        "icon": "www/icon/icon.png"
+    }
+}

@@ -8,7 +8,26 @@
     var GAB_WIDESCREEN = 96;
     var ALTURA_ORIGINAL = 624;
 
-    ConfigManager.ptbrResolucao = 0;
+    function resolucaoDaTela() {
+        var l = window.screen && screen.width, a = window.screen && screen.height;
+        if (!l || !a) return 0;
+        var prop = Math.max(l, a) / Math.min(l, a), melhor = 0;
+        RESOLUCOES.forEach(function (r, i) {
+            if (r.original) return;
+            var m = RESOLUCOES[melhor];
+            if (Math.abs(r.largura / r.altura - prop) < Math.abs(m.largura / m.altura - prop)) melhor = i;
+        });
+        return melhor;
+    }
+
+    function lerResolucao(config) {
+        var i = Number(config.ptbrResolucao) || 0;
+        var escolhida = !!RESOLUCOES[i] && (!!config.ptbrResolucaoEscolhida || i !== 0);
+        ConfigManager.ptbrResolucaoEscolhida = escolhida;
+        ConfigManager.ptbrResolucao = escolhida ? i : resolucaoDaTela();
+    }
+
+    lerResolucao({});
 
     function atual() {
         var i = Number(ConfigManager.ptbrResolucao) || 0;
@@ -23,15 +42,15 @@
     var _makeData = ConfigManager.makeData;
     ConfigManager.makeData = function () {
         var config = _makeData.call(this);
-        config.ptbrResolucao = this.ptbrResolucao;
+        config.ptbrResolucao = this.ptbrResolucaoEscolhida ? this.ptbrResolucao : 0;
+        config.ptbrResolucaoEscolhida = this.ptbrResolucaoEscolhida;
         return config;
     };
 
     var _applyData = ConfigManager.applyData;
     ConfigManager.applyData = function (config) {
         _applyData.call(this, config);
-        var i = Number(config.ptbrResolucao) || 0;
-        this.ptbrResolucao = RESOLUCOES[i] ? i : 0;
+        lerResolucao(config);
     };
 
     var descL = Object.getOwnPropertyDescriptor(Graphics, 'width');
@@ -165,6 +184,7 @@
     Window_Options.prototype.ptbrMudarResolucao = function (passo) {
         var n = RESOLUCOES.length;
         ConfigManager.ptbrResolucao = ((Number(ConfigManager.ptbrResolucao) || 0) + passo + n) % n;
+        ConfigManager.ptbrResolucaoEscolhida = true;
         aplicarAgora();
         this.redrawItem(this.findSymbol('ptbrResolucao'));
         SoundManager.playCursor();
@@ -185,11 +205,17 @@
         return x <= 0 && y <= 0 && x + w >= Graphics.boxWidth && y + h >= Graphics.boxHeight;
     }
 
+    function aparece(p) { return !!p && p.opacity() > 0 && !/^portra/.test(p.name()); }
+
     function posicionarImagens(c) {
         var s = sobra(), k = 1;
         if (s.x || s.y) {
             var cobre = c.children.some(function (sp) { return sp.visible && cobreACaixa(sp.picture(), sp.bitmap); });
-            if (cobre) k = escalaCobrir(Graphics.boxWidth, Graphics.boxHeight);
+            // O fundo pode sumir antes do resto (na seleção de personagem, 20 quadros antes).
+            // As imagens que estavam com ele continuam ampliadas até sumirem também.
+            if (cobre) c._ptbrJuntas = c.children.map(function (sp) { return sp.picture(); }).filter(aparece);
+            else c._ptbrJuntas = (c._ptbrJuntas || []).filter(function (p) { return aparece(p) && $gameScreen._pictures.indexOf(p) >= 0; });
+            if (c._ptbrJuntas.length) k = escalaCobrir(Graphics.boxWidth, Graphics.boxHeight);
         }
         c.scale.set(k, k);
         c.x = (Graphics.width - Graphics.boxWidth * k) / 2;
@@ -243,8 +269,47 @@
         rect.height = window.height * window._openness / 255;
     };
 
+    // Tela cheia da própria janela, e não da página: assim o jogo já abre nela.
+    var janelaNw = Utils.isNwjs() && typeof nw !== 'undefined' ? nw.Window.get() : null;
+    var abrindo = true;
+
+    function emTelaCheia() {
+        return !!(document.fullscreenElement || document.webkitFullscreenElement || (janelaNw && janelaNw.isFullscreen));
+    }
+
+    if (janelaNw) {
+        if (!emTelaCheia()) janelaNw.enterFullscreen();
+        // O fullscreen.js chama isto ao abrir o jogo; depois, é o F4.
+        Graphics._switchFullScreen = function () {
+            if (!emTelaCheia()) janelaNw.enterFullscreen();
+            else if (!abrindo) {
+                janelaNw.leaveFullscreen();
+                setTimeout(ajustarJanela, 300);
+            }
+        };
+    }
+
+    // A tela já nasce no tamanho certo, sem passar por 816x624.
+    var _initGraphics = SceneManager.initGraphics;
+    SceneManager.initGraphics = function () {
+        try { lerResolucao(JSON.parse(StorageManager.load(-1) || '{}')); } catch (e) { console.error(e); }
+        this._screenWidth = atual().largura;
+        this._screenHeight = atual().altura;
+        this._boxWidth = caixaL();
+        this._boxHeight = caixaA();
+        _initGraphics.call(this);
+    };
+
+    // O Community_Basic redimensiona a janela ao abrir, e isso a tirava da tela cheia.
+    var _initNwjs = SceneManager.initNwjs;
+    SceneManager.initNwjs = function () {
+        var mover = window.moveBy, medir = window.resizeBy;
+        if (janelaNw) window.moveBy = window.resizeBy = function () { };
+        try { _initNwjs.call(this); } finally { window.moveBy = mover; window.resizeBy = medir; }
+    };
+
     function ajustarJanela(tentativa) {
-        if (!Utils.isNwjs() || document.fullscreenElement || document.webkitFullscreenElement) return;
+        if (!Utils.isNwjs() || emTelaCheia()) return;
         var dw = Graphics.width - window.innerWidth, dh = Graphics.height - window.innerHeight;
         if (!dw && !dh) return;
         if (tentativa) { try { nw.Window.get().unmaximize(); } catch (e) { } }
@@ -256,8 +321,9 @@
     var _bootStart = Scene_Boot.prototype.start;
     Scene_Boot.prototype.start = function () {
         aplicarTamanho();
-        ajustarJanela();
         _bootStart.call(this);
+        abrindo = false;
+        if (!janelaNw) ajustarJanela();
     };
 
     var _cancelFull = Graphics._cancelFullScreen;
@@ -530,13 +596,65 @@
         return (total(comFrases) <= maxLinhas ? comFrases : montar(false)).join('\n');
     }
 
+    function quebrar(texto, largura, medir) {
+        var saida = [], linha = '';
+        texto.split(' ').forEach(function (p) {
+            var teste = linha ? linha + ' ' + p : p;
+            if (linha && medir(teste) > largura) { saida.push(linha); linha = p; } else linha = teste;
+        });
+        return saida.concat(linha);
+    }
+
+    // Enche as linhas. Se a última ficar muito curta, estreita um pouco, sem criar linha nova.
+    function encherLinhas(texto, largura, medir) {
+        var cheia = quebrar(texto, largura, medir);
+        if (cheia.length < 2) return cheia;
+        var ultima = function (l) { return medir(l[l.length - 1]); };
+        for (var f = 1; f >= 0.7; f -= 0.05) {
+            var teste = quebrar(texto, largura * f, medir);
+            if (teste.length > cheia.length) break;
+            if (ultima(teste) >= largura * 0.15) return teste;
+        }
+        return cheia;
+    }
+
+    // Versos, lápides e textos alinhados com espaços têm a forma que têm de propósito.
+    var VERSOS = /corvo, corvo|correntes em meu coração|^["“]?aqui jaz/i;
+    function formaProposital(linhas) {
+        if (VERSOS.test(linhas.map(textoVisivel).join(' '))) return true;
+        if (linhas.some(function (l) { return /^ {2,}\S/.test(l); })) return true;
+        var corpo = linhas.slice(ehNome(linhas[0]) ? 1 : 0).map(function (l) { return textoVisivel(l).trim(); });
+        return corpo.length > 2 && corpo.every(function (l, i) {
+            return /^["“'(]?[A-ZÀ-Ý]/.test(l) && (i === corpo.length - 1 || !/[.!?…]["'”’)]*$/.test(l));
+        });
+    }
+
+    // Nas telas largas: só a quebra depois do nome e as propositais ficam.
+    function refazerLargas(texto, largura, medir) {
+        var linhas = texto.split(/\r?\n/);
+        while (linhas.length > 1 && !textoVisivel(linhas[linhas.length - 1]).trim()) linhas.pop();
+        if (linhas.length < 2 || formaProposital(linhas)) return texto;
+        var blocos = [[linhas[0]]];
+        for (var i = 0; i + 1 < linhas.length; i++) {
+            if (quebraFirme(linhas, i)) blocos.push([]);
+            blocos[blocos.length - 1].push(linhas[i + 1]);
+        }
+        var saida = [];
+        blocos.forEach(function (b) {
+            if (b.length < 2 && medir(b[0]) <= largura) saida.push(b[0]);
+            else saida = saida.concat(encherLinhas(b.map(function (l) { return l.trim(); }).join(' '), largura, medir));
+        });
+        return saida.length <= Math.max(4, linhas.length) ? saida.join('\n') : texto;
+    }
+
     if (Window_Base.prototype.setWordWrap) {
         var _msgWordWrap = Window_Message.prototype.setWordWrap;
         Window_Message.prototype.setWordWrap = function (text) {
             text = _msgWordWrap.call(this, text);
-            if (this._wordWrap || !modoOriginal()) return text;
+            if (this._wordWrap) return text;
             this.resetFontSettings();
             var largura = this.contents.width - this.newLineX(), janela = this;
+            if (!modoOriginal()) return refazerLargas(text, largura, function (l) { return janela.textWidth(textoVisivel(l)); });
             var transborda = text.split(/\n/).some(function (l) { return janela.textWidth(textoVisivel(l)) > largura; });
             if (transborda) {
                 this._wordWrap = true;

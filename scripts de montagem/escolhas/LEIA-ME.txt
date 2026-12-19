@@ -1,0 +1,22 @@
+ESCOLHAS: O BOTÃO DE CANCELAR
+=============================
+
+O problema (também existe no jogo original)
+-------------------------------------------
+  Em algumas perguntas, o botão de cancelar (B no Xbox, bolinha no PlayStation, Esc ou X no
+  teclado) escolhia uma resposta qualquer. Exemplos: a primeira da D'arce na introdução,
+  Cara ou coroa (sempre Coroa) e os corpos no chão (Revistar, em vez de Deixar).
+
+A correção (PTBR_Escolhas.js)
+-----------------------------
+  - Se a pergunta tem uma opção que não faz nada (Deixar, Não, Esquece, Aguentar firme), o
+    cancelar vai para ela.
+  - Se não tem, o cancelar não faz nada e o jogador precisa escolher.
+  - Perguntas em que o cancelar já era bloqueado ou já estava certo não mudam.
+  Os mapas não são alterados: o plugin corrige na hora de mostrar a pergunta.
+
+Como usar
+---------
+  node corrigir.js                    simula e mostra o que mudaria
+  node corrigir.js --gravar           grava no jogo instalado e no pacote (www/)
+  node corrigir.js --gravar --so-jogo grava só no jogo instalado (para testar)

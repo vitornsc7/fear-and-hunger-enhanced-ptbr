@@ -35,10 +35,14 @@ A ideia do patch é ser a forma mais completa de jogar Fear & Hunger em portugu�
 1. Baixe o arquivo `.zip` da versão mais recente em [Releases](https://github.com/vitornsc7/fear-and-hunger-enhanced-ptbr/releases) e extraia.
 2. Tenha o jogo **limpo**, sem outros mods. No Steam: *Propriedades → Arquivos instalados → Verificar integridade dos arquivos*.
 3. Faça um backup da pasta `www` do jogo, caso seja necessário voltar.
-4. Copie a pasta `www` do patch para dentro da pasta do jogo (`...\steamapps\common\Fear & Hunger\`) e aceite substituir os arquivos.
+4. Copie a pasta `www` e os arquivos `package.json` e `ptbr_janela.js` do patch para dentro da pasta do jogo (`...\steamapps\common\Fear & Hunger\`) e aceite substituir os arquivos. Os dois arquivos ficam ao lado do `Game.exe` e fazem o jogo abrir direto em tela cheia, sem a tela branca. Copie sempre os dois: sem o `ptbr_janela.js`, a janela do jogo não aparece.
 5. Abra o jogo normalmente.
 
-Para desinstalar: restaure o backup da pasta `www` ou verifique a integridade dos arquivos pelo Steam.
+**Usa o FPS boost (Lord Save FPS Boost)?** Instale o FPS boost primeiro e o patch depois. No lugar do `package.json` comum, use o que está na pasta `Para quem usa o FPS boost` do patch. Não use esse arquivo no jogo sem o FPS boost.
+
+**Já tem uma versão anterior do patch?** Feche o jogo e copie por cima, do mesmo jeito. Não precisa voltar ao jogo original. Só não apague a pasta `www` do jogo: o patch traz apenas os arquivos modificados, e os seus saves ficam em `www/save`.
+
+Para desinstalar: restaure o backup da pasta `www` e verifique a integridade dos arquivos pelo Steam.
 
 ---
 
@@ -184,6 +188,8 @@ Em *Opções → Geral → Resolução* dá para escolher a tela do jogo. A troc
 | **1280 x 800** | Para telas 16:10, como a do Steam Deck. O mapa ocupa a tela inteira e a interface (janelas, imagens, batalha) fica centralizada. As imagens que cobrem a tela (livros, Hexen, história do personagem, logo) são ampliadas até cobrir a altura, cortando um pouco das laterais. Em janela, a janela passa a ter 1280x800. |
 | **Original (816 x 624)** | A tela do jogo original. As imagens que o widescreen tinha redimensionado voltam ao tamanho original (as que têm texto foram traduzidas nesse tamanho também), o vídeo de abertura é o original e os ajustes feitos para o widescreen são desfeitos nesse modo. |
 
+O jogo já abre em tela cheia. Enquanto você não mexer na opção, ele escolhe a resolução pela proporção da tela: 1280x800 no Steam Deck e em outras telas 16:10, 1280x720 nas demais. Nas duas, as falas enchem a largura da caixa, e só ficam as quebras de propósito, como a do nome de quem fala.
+
 Como a tradução teve as quebras de linha refeitas para a largura do widescreen, no modo original as mensagens que não cabem na caixa são requebradas na largura certa (seguindo para a próxima página se precisar), e as mensagens rápidas longas usam uma fonte um pouco menor. Em qualquer resolução, descrições de itens e escolhas que não cabem na caixa são reajustadas (algumas descrições tinham 3 linhas e a última ficava cortada).
 
 Também foram corrigidos bugs do RPG Maker que só apareciam fora de 1280x720 (janelas que se apagavam umas às outras nos menus, imagens e batalha que não desciam junto com a interface, detecção de tela cheia invertida). Detalhes em [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao).
@@ -328,6 +334,7 @@ Também já estavam no jogo base.
 - **Cena do Nosramus nas Minas (nível 5)**: em uma das três versões do mapa, escolher "Se mostrar" em certo ponto fazia o personagem andar contra uma parede, e o jogo travava. Agora, se o caminho estiver bloqueado, o passo é pulado e a cena continua. A correção vale para as três versões e também para o passo do próprio Nosramus. Quem já travou precisa carregar um save anterior à cena.
 - **Escadas de Ma'habre**: em 8 pontos, quem passava pela beirada da escada saía dentro da parede do mapa seguinte e não conseguia mais andar. Agora sai no degrau certo. Quem já ficou preso precisa carregar um save anterior.
 - **Tela de erro na derrota**: se o grupo inteiro morria e o chefe ainda tinha um ataque programado, o jogo parava com "Cannot read properties of null (reading 'scope')" em vez de mostrar o fim de jogo. Acontecia com o Deus do medo e da fome, por exemplo. Corrigido pelo plugin `PTBR_Derrota.js`. Detalhes em [`scripts de montagem/derrota`](scripts%20de%20montagem/derrota).
+- **Cancelar respondia por você**: em algumas perguntas, o botão de cancelar (B ou bolinha) escolhia uma resposta, como a primeira da D'arce na introdução, *Cara ou coroa* (sempre Coroa) e os corpos no chão (Revistar). Agora ele vai para "Deixar" ou, se não houver uma opção assim, não faz nada. Corrigido pelo plugin `PTBR_Escolhas.js`. Detalhes em [`scripts de montagem/escolhas`](scripts%20de%20montagem/escolhas).
 - **Porta da cela do Le'garde (nível 7, Catacumbas)**: se o guarda de elite morresse bem em frente à porta, não dava mais para abri-la, porque o jogo sempre escolhia o corpo. Agora o corpo vai um quadrado para o lado. A outra cela do corredor tinha o mesmo problema e também foi corrigida. Se o corpo já estiver na frente da porta no seu save, saia do mapa e volte.
 
 ### Correções de inimigos
@@ -339,6 +346,9 @@ Estes bugs também são do jogo base:
 - **D'arce (inimiga)**: a *Guarda baixa* causada pelo Ataque com escudo não tinha efeito. Agora aumenta em 25% o dano físico recebido. O valor foi escolhido para este patch, já que o jogo não indica qual seria o pretendido.
 - **Valteil**: o *Talismã purificador* tirava a maldição dos Sussurros de Gro-goroth, mas a contagem para a morte continuava. Agora ele interrompe a contagem, como nas lutas contra os Vestígios de Gro-goroth. Cura um personagem por vez: para os outros amaldiçoados, a contagem recomeça.
 
+- **Perda de equilíbrio**: com as duas pernas cortadas, alguns guardas não perdiam o equilíbrio nem mostravam o alerta amarelo, porque o jogo olhava as pernas de outro guarda. Acontecia com três Guardas Moonless e com um dos guardas da balista.
+- **Habitante das cavernas**: em uma das fêmeas, cada corte contava para outra parte do corpo.
+
 ### Correções de texto do sistema
 
 - O atributo "Atacar", na tela de Equipar, agora é "Ataque".
@@ -346,6 +356,9 @@ Estes bugs também são do jogo base:
 - O nome da Alma anciã estava escrito "Alma anciâ".
 - Dois inimigos ainda apareciam em inglês na batalha: "Beheaded wizard" agora é "Mago degolado", e "Cave spider" é "Aranha das cavernas".
 - Nomes de armas com o gênero errado: "Estrela-d'alva amaldiçoada" e "Pecado Azul amaldiçoado".
+- Na Hexen, três botões tinham um nome diferente do da habilidade. Agora são "Corrida" (antes "Esquiva"), "Postura defensiva" (antes "Postura de defesa") e "Ataque ágil" (antes "Postura sagaz", que também aparecia em duas mensagens). "Grito de Guerra" agora é "Grito de guerra".
+- Ao pegar alguns frascos, o texto anunciava "Muco amarelo", "Líquido preto" ou "Líquido azul", nomes que não existem no inventário. Agora diz Frasco amarelo, Frasco preto e Frasco azul, os itens que você recebe.
+- O livro *Anathomia* agora se chama *Anatomia*, também no desenho da página.
 - "%1 foi drenado de..." tratava todos no masculino. Agora é "perdeu".
 - O mesmo nome aparecia com maiúsculas diferentes. Agora é sempre "Cobra-salmão", "Mãe das cavernas", "Torta de carne podre", "Machado amaldiçoado" e "Pecado Azul".
 - Sangramento e veneno geravam um erro invisível a cada turno, sobra do mod do Frapollo. O dano já saía certo e não muda.
@@ -381,6 +394,7 @@ Tudo precisa do [Node.js](https://nodejs.org). Os scripts trabalham sobre a past
 | [`scripts de montagem/itens no menu`](scripts%20de%20montagem/itens%20no%20menu) | Instala o plugin que usa comida, livros e outros itens sem fechar o menu. |
 | [`scripts de montagem/cama`](scripts%20de%20montagem/cama) | Instala o plugin que tira a moeda da cama quando os monstros dela já morreram. |
 | [`scripts de montagem/moeda`](scripts%20de%20montagem/moeda) | Instala o plugin que mostra a moeda do cara ou coroa no escuro. |
+| [`scripts de montagem/escolhas`](scripts%20de%20montagem/escolhas) | Instala o plugin que impede o botão de cancelar de responder pelo jogador. |
 | [`scripts de montagem/derrota`](scripts%20de%20montagem/derrota) | Instala o plugin que evita a tela de erro quando o grupo morre com um ataque do chefe ainda por vir. |
 | [`scripts de montagem/ultimo suspiro`](scripts%20de%20montagem/ultimo%20suspiro) | Instala o plugin do último suspiro dos inimigos. |
 | [`scripts de montagem/filtros`](scripts%20de%20montagem/filtros) | Conserta o plugin dos efeitos de filtro e instala o que centraliza os efeitos no widescreen. |
@@ -417,6 +431,7 @@ scripts de montagem/         scripts que montam e corrigem o pacote
   itens no menu/             comida e livros sem fechar o menu
   cama/                      cama sem moeda quando os monstros já morreram
   moeda/                     moeda do cara ou coroa visível no escuro
+  escolhas/                  o cancelar não responde mais pelo jogador
   derrota/                   sem tela de erro quando o grupo morre no meio do ataque do chefe
   ultimo suspiro/            aviso do último suspiro e morte na hora sem a cabeça
   filtros/                   efeitos de filtro funcionando no widescreen

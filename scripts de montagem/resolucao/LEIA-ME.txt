@@ -4,6 +4,27 @@ OPÇÃO DE RESOLUÇÃO (1280x720 / 1280x800 / Original 816x624)
 Adiciona "Resolução" em Configurações > Geral. A troca vale na hora e fica salva no config.
 Na tela de Opções, o cursor pula as linhas em branco.
 
+Ao abrir o jogo
+---------------
+  - O package.json (ao lado do Game.exe) abre a janela escondida, e o ptbr_janela.js, ao lado
+    dele, a mostra já em tela cheia e com a página preta. Sem isso, a tela fica branca por
+    uns 0,3 s. Os dois arquivos andam juntos: com o package.json e sem o ptbr_janela.js,
+    a janela não aparece.
+  - package.json é para o jogo normal (NW.js 0.29). package.fpsboost.json é para quem usa o
+    FPS boost (NW.js 0.107), com as opções dele. O corrigir.js escolhe pelo NW.js instalado.
+  - O "name" dos dois é diferente de propósito: ele define a pasta de perfil, e o NW.js
+    original mostra "Ocorreu um erro de perfil" se o perfil já foi usado pelo mais novo.
+  - Enquanto o jogador não mexer na opção, vale a resolução com a proporção mais perto da
+    tela: 1280x800 em telas 16:10 (Steam Deck), 1280x720 nas 16:9 e nas mais largas. A
+    original nunca é escolhida sozinha.
+  - Configurações antigas em 1280x720 contam como "não escolhida", porque não dá para saber.
+
+Quebra de linha em 1280
+-----------------------
+  - As linhas são enchidas até a largura da caixa. Ficam a quebra depois do nome de quem
+    fala, as listas, os versos e as lápides. Se a última linha ficar com uma palavra curta,
+    as outras estreitam um pouco.
+
 Como funciona em 1280x800
 -------------------------
   - A interface continua desenhada para 1280x720 e fica centralizada (40 px acima e abaixo):
@@ -12,7 +33,8 @@ Como funciona em 1280x800
   - Imagens: quando alguma imagem cobre a área inteira (blackscreen, livro, logo, Hexen,
     seleção de personagem, história do personagem), o conjunto todo de imagens é ampliado
     até cobrir os 800, cortando um pouco das laterais, sem distorcer. Assim tudo continua
-    alinhado entre si (texto do livro, contador da Hexen etc.).
+    alinhado entre si (texto do livro, contador da Hexen etc.). Se o fundo sumir antes das
+    outras imagens, elas continuam ampliadas até sumirem também.
   - Fundos de mapa (parallax), fundos de batalha e a tela de título também cobrem os 800.
   - No mapa, a caixa de mensagem encosta na borda real da tela, e escolhas, número e item
     acompanham. As mensagens rápidas (YEP_GabWindow) encostam embaixo no mapa e descem 40
