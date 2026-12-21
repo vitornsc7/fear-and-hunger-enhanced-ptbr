@@ -381,9 +381,32 @@
         this._battleField.setFrame(0, 0, Graphics.boxWidth, Graphics.boxHeight);
     };
 
+    var FUNDOS_COM_CORPO = { mines_oldknight: true, hydra: true };
+    var AJUSTE_X = -2;
+    var TOPO_TELA_ALTA = -24;
+    function encaixarCorpo(spriteset) {
+        var sp = spriteset._back2Sprite, b = sp.bitmap, campo = spriteset._battleField, margem = 32;
+        if (!b || !b.isReady() || b.width === 0) return;
+        var topo = Graphics.height > Graphics.boxHeight ? TOPO_TELA_ALTA : -margem;
+        sp.scale.set(1, 1);
+        sp.move(-campo.x - margem, -campo.y - margem, Graphics.width + margem * 2,
+            Math.min(Graphics.height + margem * 2, b.height + topo + margem));
+        sp.origin.x = (b.width - Graphics.width) / 2 - margem;
+        sp.origin.y = -margem - topo;
+        spriteset._enemySprites.forEach(function (inimigo) {
+            inimigo._homeX += AJUSTE_X;
+            inimigo._homeY += topo + margem - campo.y;
+            inimigo.updatePosition();
+        });
+    }
+
     var _locateBattleback = Spriteset_Battle.prototype.locateBattleback;
     Spriteset_Battle.prototype.locateBattleback = function () {
         _locateBattleback.call(this);
+        if (!modoOriginal() && FUNDOS_COM_CORPO[this.battleback2Name()]) {
+            encaixarCorpo(this);
+            return;
+        }
         if (Graphics.height === Graphics.boxHeight && Graphics.width === Graphics.boxWidth) return;
         var campo = this._battleField, margem = 32, W = Graphics.width, H = Graphics.height;
         [this._back1Sprite, this._back2Sprite].forEach(function (sp) {

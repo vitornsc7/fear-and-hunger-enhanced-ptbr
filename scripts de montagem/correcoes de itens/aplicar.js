@@ -53,7 +53,6 @@ const MAPA_GRO_GOROTH = "Map142.json",
 const TRORTUR = 17,
   S_BUCKMAN_ESCONDIDO = 2973,
   S_ENTREGAR_BUCKMAN = 2970,
-  // Conversas com o Buckman escondido, nas três variantes do andar.
   CONVERSAS_BUCKMAN = [
     [3, 248],
     [31, 101],
@@ -131,8 +130,9 @@ const GRAFIA = [
     ["Torta de Carne podre", "Torta de carne podre"],
     ["Pecado azul", "Pecado Azul"],
     ["Grito de Guerra", "Grito de guerra"],
-    // Não é só grafia: é a habilidade 66, que tinha outro nome em duas mensagens.
     ["Postura sagaz", "Ataque ágil"],
+    ["uma \\c[2]Mistura de ervas vermelhas", "\\c[2]Ervas vermelhas"],
+    ["Mistura de ervas vermelhas", "Ervas vermelhas"],
   ],
   ARQUIVOS_GRAFIA = [
     "Armors.json",
@@ -285,7 +285,6 @@ function armaduras(o, log) {
   return [{ k: `${TRAJE_DE_GUARDA}/note`, por: S(nota) }];
 }
 
-// A lista de armas é uma só, com as opções numeradas de 1 a 18.
 function amaldicoarArmas(o, log) {
   const ed = [],
     l = o[AMALDICOAR_ARMAS].list;

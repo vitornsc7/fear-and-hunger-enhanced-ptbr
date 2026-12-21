@@ -192,7 +192,9 @@ O jogo já abre em tela cheia. Enquanto você não mexer na opção, ele escolhe
 
 Como a tradução teve as quebras de linha refeitas para a largura do widescreen, no modo original as mensagens que não cabem na caixa são requebradas na largura certa (seguindo para a próxima página se precisar), e as mensagens rápidas longas usam uma fonte um pouco menor. Em qualquer resolução, descrições de itens e escolhas que não cabem na caixa são reajustadas (algumas descrições tinham 3 linhas e a última ficava cortada).
 
-Também foram corrigidos bugs do RPG Maker que só apareciam fora de 1280x720 (janelas que se apagavam umas às outras nos menus, imagens e batalha que não desciam junto com a interface, detecção de tela cheia invertida). Detalhes em [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao).
+Também foram corrigidos bugs do RPG Maker que só apareciam fora de 1280x720 (janelas que se apagavam umas às outras nos menus, imagens e batalha que não desciam junto com a interface, detecção de tela cheia invertida).
+
+Nas batalhas do **Velho cavaleiro** e da **Hidra humana**, o corpo do inimigo faz parte da imagem de fundo, e só a armadura e as cabeças são separadas. Em 1280x800 o fundo era ampliado e elas ficavam desencaixadas do corpo. Agora esses dois fundos não são ampliados, e as partes acompanham o desenho. Detalhes em [`scripts de montagem/resolucao`](scripts%20de%20montagem/resolucao).
 
 ---
 
@@ -304,8 +306,8 @@ Os das receitas e o da lista de amaldiçoar armas vieram da tradução; os outro
 
 - **Frasco vermelho**: em várias celas do andar 3, derreter a fechadura não gastava o frasco. Em uma delas, era abrir com a chave que gastava.
 - **Frasco amarelo**: é comida, mas só podia ser usado na batalha. Agora é usado pelo menu, como as outras comidas.
-- **Mistura de ervas vermelhas e azuis**: a cura usava o elemento Fogo. Agora não tem elemento.
-- **Receitas**: a Mistura de ervas vermelhas e azuis, o Ensopado diverso e A criação da vida II não pediam todos os ingredientes, porque uma palavra do código da receita tinha sido traduzida.
+- **Ervas vermelhas e azuis**: a cura usava o elemento Fogo. Agora não tem elemento.
+- **Receitas**: as Ervas vermelhas e azuis, o Ensopado diverso e A criação da vida II não pediam todos os ingredientes, porque uma palavra do código da receita tinha sido traduzida.
 - **Frasco azul infinito em Ma'habre**: no Distrito do templo, com *Domínio sobre insetos*, os insetos davam um Frasco azul a cada interação, sem limite. Agora dão só um, como nos outros mapas. Em um save em que o frasco já tinha sido pego, ainda dá para pegar mais um.
 - **Machado e Machado amaldiçoado**: causavam dano contundente, como as maças. Agora causam dano cortante: ficam mais fortes contra inimigos como o Guarda e o Prisioneiro, e mais fracos contra outros, como o Esqueleto e o Homem-lagarto.
 - **Claymore amaldiçoada**: usava a animação de ataque das espadas curtas. Agora usa a versão amaldiçoada do corte da Claymore, que já existia no jogo e não era usada.
@@ -354,6 +356,7 @@ Estes bugs também são do jogo base:
 - O atributo "Atacar", na tela de Equipar, agora é "Ataque".
 - As mensagens de vitória, de derrota e de ataque surpresa tratavam todos no masculino ("Cavaleira foi vitorioso!"). Agora servem para qualquer personagem ("Cavaleira venceu!").
 - O nome da Alma anciã estava escrito "Alma anciâ".
+- "Mistura de ervas vermelhas e verdes" e "Mistura de ervas vermelhas e azuis" agora são "Ervas vermelhas e verdes" e "Ervas vermelhas e azuis".
 - Dois inimigos ainda apareciam em inglês na batalha: "Beheaded wizard" agora é "Mago degolado", e "Cave spider" é "Aranha das cavernas".
 - Nomes de armas com o gênero errado: "Estrela-d'alva amaldiçoada" e "Pecado Azul amaldiçoado".
 - Na Hexen, três botões tinham um nome diferente do da habilidade. Agora são "Corrida" (antes "Esquiva"), "Postura defensiva" (antes "Postura de defesa") e "Ataque ágil" (antes "Postura sagaz", que também aparecia em duas mensagens). "Grito de Guerra" agora é "Grito de guerra".

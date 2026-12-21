@@ -386,7 +386,6 @@
     "efeitos": ["Reduz a fome em 90 pontos"],
     "fontes": {
       "locais": [
-        "minas",
         "minas-profundas",
         "mahabre",
         "antiga-cidade",
@@ -1818,7 +1817,6 @@
     "fontes": {
       "locais": [
         "entrada",
-        "patio",
         "minas",
         "minas-profundas",
         "matagal",
@@ -1953,9 +1951,9 @@
         "Eu tive a honra de ser um aprendiz do grande mago. Meu tempo com ele foi breve e só consegui arranhar a superfície do imenso conhecimento que ele possuía.",
         "Neste livro vou listar os segredos e feitiços que ele me confidenciou. Sobre como adquirir o conhecimento dessas magias de sangue e magias de flor - Você terá que buscar essa informação em outro lugar.",
         "Estas foram suas palavras:",
-        "Eu sei do 1º segredo de Gro-goroth: Se eu vir, pendurado em uma árvore, o cadáver de um homem morto, eu desejarei que sua alma seja atada de volta a seu cordão umbilical. E então aquele cadáver andará e falará novamente comigo.",
+        "Eu sei do 1º segredo de Gro-goroth: Se eu vir o cadáver de um homem pendurado em uma árvore, desejarei que sua alma seja atada de volta ao cordão umbilical. E então ele andará e falará novamente comigo.",
         "Eu sei do 1º segredo de Sylvian: Se eu espalhar minha semente dentro do útero de uma recém-falecida, a vida que resta naquele cadáver gerará um filho em meu nome. Um filho que terá uma vida de violência.",
-        "Eu sei do 2º segredo de Gro-goroth: O mundo minúsculo pelo qual sempre tive curiosidade torna-se compreensível para mim. Finalmente posso conversar com os insetos ao meu redor e fazer com que eles revelem seus segredos mais profundos.",
+        "Eu sei do 2º segredo de Gro-goroth: O mundo minúsculo que sempre me deu curiosidade torna-se compreensível para mim. Finalmente posso conversar com os insetos e fazer com que revelem seus segredos mais profundos.",
         "Eu sei do 2º segredo de Sylvian: Não preciso mais temer a separação daqueles que amo, pois podemos nos unir para sempre em um matrimônio carnal. Um ato de amor que cria uma bela união entre duas almas.",
         "Eu sei do 3º segredo de Gro-goroth: Por todo o mal que me fizeram, basta apontar o dedo e lançar a violência contra eles em seus gritos desesperados de remorso.",
         "Eu sei do 3º segredo de Sylvian: Como os seres humanos são criaturas simples guiadas por sentimentos e luxúria, posso facilmente controlar seus afetos da forma mais primitiva."
@@ -2546,7 +2544,6 @@
     "descricao": "Sementes pequenas, macias e moles.",
     "efeitos": [],
     "fontes": {
-      "locais": ["minas-profundas"],
       "inimigos": ["senhor-das-moscas"]
     }
   },
@@ -2869,9 +2866,9 @@
   {
     "id": "item:134",
     "tipo": "item",
-    "nome": "Mistura de ervas vermelhas e azuis",
+    "nome": "Ervas vermelhas e azuis",
     "en": "Mix of red and blue",
-    "endereco": "itens/mistura-de-ervas-vermelhas-e-azuis",
+    "endereco": "itens/ervas-vermelhas-e-azuis",
     "grupo": "Poções, ervas e bebidas",
     "icone": 295,
     "descricao": "Uma mistura de ervas especialmente potente.",
@@ -2883,9 +2880,9 @@
   {
     "id": "item:135",
     "tipo": "item",
-    "nome": "Mistura de ervas vermelhas e verdes",
+    "nome": "Ervas vermelhas e verdes",
     "en": "Mix of red and green",
-    "endereco": "itens/mistura-de-ervas-vermelhas-e-verdes",
+    "endereco": "itens/ervas-vermelhas-e-verdes",
     "grupo": "Poções, ervas e bebidas",
     "icone": 296,
     "descricao": "Uma mistura de ervas especialmente potente.",

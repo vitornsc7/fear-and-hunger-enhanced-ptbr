@@ -4,15 +4,17 @@ CORREÇÕES DE ITENS
 Corrige bugs de itens, armas, armaduras, inimigos, grupo e eventos de mapa. Os das receitas e o de
 amaldiçoar armas vieram da tradução; os outros já estavam no jogo:
 
-  - Mistura de ervas vermelhas e azuis (item 134): a cura estava marcada com o elemento
+  - Ervas vermelhas e azuis (item 134): a cura estava marcada com o elemento
     Fogo. Agora não tem elemento, como as outras curas.
+  - "Mistura de ervas vermelhas e azuis" (134) e "Mistura de ervas vermelhas e verdes" (135)
+    agora se chamam Ervas vermelhas e azuis e Ervas vermelhas e verdes.
   - Frasco amarelo (item 33): é comida, mas só podia ser usado na batalha. Agora é usado
     só pelo menu, como todas as outras comidas.
   - Frasco vermelho (item 54): em 11 escolhas de celas do andar 3 (mapas 6, 37, 59 e 172),
     derreter a fechadura não gastava o frasco. Agora gasta, como nas outras portas.
   - Mapa 6, evento 10: o comando que gasta o frasco estava na opção errada, e abrir a cela
     com a Chave da cela F3 gastava o Frasco vermelho. Foi para a opção certa.
-  - Receitas da Mistura de ervas vermelhas e azuis (134), do Ensopado diverso (63) e de
+  - Receitas das Ervas vermelhas e azuis (134), do Ensopado diverso (63) e de
     A criação da vida II (187): no código da receita, "item" tinha sido traduzido para
     "artigo". O jogo não reconhecia a linha e não pedia o ingrediente.
   - Frasco azul infinito (mapa 113, Antiga cidade - Distrito do templo, evento 127): com

@@ -36,6 +36,9 @@ Como funciona em 1280x800
     alinhado entre si (texto do livro, contador da Hexen etc.). Se o fundo sumir antes das
     outras imagens, elas continuam ampliadas até sumirem também.
   - Fundos de mapa (parallax), fundos de batalha e a tela de título também cobrem os 800.
+  - Exceção: nos fundos mines_oldknight (Velho cavaleiro) e hydra (Hidra humana), o corpo do
+    inimigo faz parte do desenho, e só a armadura e as cabeças são sprites. Esses fundos não
+    são ampliados, e os sprites acompanham o desenho (FUNDOS_COM_CORPO no plugin).
   - No mapa, a caixa de mensagem encosta na borda real da tela, e escolhas, número e item
     acompanham. As mensagens rápidas (YEP_GabWindow) encostam embaixo no mapa e descem 40
     na batalha.

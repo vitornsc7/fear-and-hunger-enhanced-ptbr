@@ -142,7 +142,7 @@ export const MECANICAS = [
     texto: [
       "Vale para todos: você, seus aliados e os inimigos. Quem perde uma perna anda mais devagar, e sem as duas só resta rastejar. **O que foi cortado não cresce de volta.**",
       "Com um braço só, não há arma de duas mãos nem escudo. Sem nenhum, não há arma, e a tocha se apaga.",
-      "Feridas podem infeccionar e matar. [[Erva verde]] e a [[Mistura de ervas vermelhas e verdes]] curam. Sem elas, resta a [[Serra de osso]].",
+      "Feridas podem infeccionar e matar. [[Erva verde]] e [[Ervas vermelhas e verdes]] curam. Sem elas, resta a [[Serra de osso]].",
     ],
   },
   {
